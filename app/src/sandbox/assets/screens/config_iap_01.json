@@ -1,0 +1,13 @@
+{
+  "iap_id": "IAP01",
+  "data": {
+    "bundle_price": {
+      "select_default": 0,
+      "id": [
+        "demo.premium.monthly",
+        "demo.premium.yearly"
+      ]
+    },
+    "btn_close_delay": 0
+  }
+}

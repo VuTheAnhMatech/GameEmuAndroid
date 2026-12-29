@@ -7,7 +7,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 
 @Dao
-abstract class HomePostDao {
+internal abstract class HomePostDao {
     @Query("SELECT * FROM home_posts ORDER BY position ASC")
     abstract suspend fun getAll(): List<HomePostEntity>
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameEmuAndroid Security"
+  short_description: "Audit GameEmuAndroid security and privacy."
+  default_prompt: "Use $gameemuandroid-security-review to audit this GameEmuAndroid area for security and privacy issues."

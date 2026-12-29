@@ -1,0 +1,32 @@
+[submodule "cores/vba-m"]
+	path = cores/vba-m
+	url = git@github.com:matechios/GameEmu-GBAMTCore.git
+	branch = android-engine-vba-m
+[submodule "cores/GBCMTCore"]
+	path = cores/GBCMTCore
+	url = git@github.com:matechios/GameEmu-GBCMTCore.git
+	branch = android
+[submodule "cores/GPGXMTCore"]
+	path = cores/GPGXMTCore
+	url = git@github.com:matechios/GameEmu-GPGXMTCore.git
+	branch = android
+[submodule "cores/MTCore"]
+	path = cores/MTCore
+	url = git@github.com:matechios/GameEmu-MTCore.git
+	branch = android
+[submodule "cores/MelonDSMTCore"]
+	path = cores/MelonDSMTCore
+	url = git@github.com:matechios/GameEmu-MelonDSMTCore.git
+	branch = android
+[submodule "cores/N64MTCore"]
+	path = cores/N64MTCore
+	url = git@github.com:matechios/GameEmu-N64MTCore.git
+	branch = android
+[submodule "cores/NESMTCore"]
+	path = cores/NESMTCore
+	url = git@github.com:matechios/GameEmu-NESMTCore.git
+	branch = android
+[submodule "cores/SNESMTCore"]
+	path = cores/SNESMTCore
+	url = git@github.com:matechios/GameEmu-SNESMTCore.git
+	branch = android

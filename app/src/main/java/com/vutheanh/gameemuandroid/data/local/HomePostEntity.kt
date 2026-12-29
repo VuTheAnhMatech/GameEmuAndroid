@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 import com.vutheanh.gameemuandroid.domain.model.HomePost
 
 @Entity(tableName = "home_posts")
-data class HomePostEntity(
+internal data class HomePostEntity(
     @PrimaryKey val id: Int,
     val title: String,
     val body: String,

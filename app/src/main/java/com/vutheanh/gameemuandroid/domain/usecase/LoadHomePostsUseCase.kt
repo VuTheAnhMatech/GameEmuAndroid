@@ -3,7 +3,7 @@ package com.vutheanh.gameemuandroid.domain.usecase
 import com.vutheanh.gameemuandroid.domain.model.HomePosts
 import com.vutheanh.gameemuandroid.domain.repository.HomePostRepository
 
-class LoadHomePostsUseCase(
+internal class LoadHomePostsUseCase(
     private val repository: HomePostRepository
 ) {
     suspend operator fun invoke(): HomePosts {

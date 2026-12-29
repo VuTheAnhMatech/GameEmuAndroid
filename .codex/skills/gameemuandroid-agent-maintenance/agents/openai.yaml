@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameEmuAndroid Agent Maintenance"
+  short_description: "Maintain GameEmuAndroid agent guidance."
+  default_prompt: "Use $gameemuandroid-agent-maintenance to update GameEmuAndroid AGENTS.md or skills and validate the setup."

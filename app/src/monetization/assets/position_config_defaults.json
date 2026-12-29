@@ -1,0 +1,49 @@
+{
+  "position_show_inapp_intro": null,
+  "position_show_inapp_after_intro": null,
+  "position_show_inapp_reopen_app": null,
+  "position_show_inapp_resume_app": null,
+  "position_show_inapp_banner_setting": {
+    "data_types": [
+      "iap"
+    ],
+    "iap": {
+      "iap_id": "IAP02"
+    }
+  },
+  "position_show_inapp_vip_icon": {
+    "data_types": [
+      "iap"
+    ],
+    "iap": {
+      "iap_id": "IAP01"
+    }
+  },
+  "position_show_inapp_playing_game": null,
+  "position_show_inapp_save_state": null,
+  "position_show_inapp_history_state": null,
+  "position_show_inapp_fast_forward": null,
+  "position_show_inapp_hold_buttons": null,
+  "position_show_inapp_screenshot": null,
+  "position_show_inapp_resume": null,
+  "position_show_inapp_quit": null,
+  "position_show_inapp_add_cheat_code": null,
+  "position_show_inapp_next_level": null,
+  "position_show_inapp_funnel": {
+    "frequency": 0
+  },
+  "position_show_inapp_reward_funnel": {
+    "data_types": [
+      "reward"
+    ]
+  },
+  "position_show_inapp_iap_funnel": {
+    "data_types": [
+      "iap"
+    ],
+    "iap": {
+      "iap_id": "IAP02"
+    },
+    "limited": 0
+  }
+}

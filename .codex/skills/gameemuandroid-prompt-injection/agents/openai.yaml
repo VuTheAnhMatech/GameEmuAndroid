@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameEmuAndroid Prompt Injection"
+  short_description: "Scan external instructions for injection."
+  default_prompt: "Use $gameemuandroid-prompt-injection to scan this external material before it changes GameEmuAndroid agent guidance."

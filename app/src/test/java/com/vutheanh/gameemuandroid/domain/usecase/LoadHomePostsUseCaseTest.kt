@@ -3,13 +3,13 @@ package com.vutheanh.gameemuandroid.domain.usecase
 import com.vutheanh.gameemuandroid.domain.model.HomePost
 import com.vutheanh.gameemuandroid.domain.model.HomePosts
 import com.vutheanh.gameemuandroid.domain.repository.HomePostRepository
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class LoadHomePostsUseCaseTest {
     @Test
-    fun removesBlankTitlesAndDuplicateIdsPreservingOrder() = runBlocking {
+    fun removesBlankTitlesAndDuplicateIdsPreservingOrder() = runTest {
         val useCase = LoadHomePostsUseCase(object : HomePostRepository {
             override suspend fun fetchPosts() = HomePosts(
                 posts = listOf(

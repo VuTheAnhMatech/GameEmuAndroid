@@ -1,0 +1,63 @@
+# Each Libretro core exports identical symbol names. Keep them in separate DSOs.
+set(CORES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../cores")
+set(NES "${CORES}/NESMTCore/nestopia")
+set(SNES "${CORES}/SNESMTCore/snes9x")
+set(MD "${CORES}/GPGXMTCore/Sources/GenesisPlusGX/Genesis-Plus-GX")
+set(GB "${CORES}/GBCMTCore/gambatte/libgambatte")
+set(DS "${CORES}/MelonDSMTCore/melonDS/src")
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+function(retro target root)
+    set(manifest "${root}/libretro/Makefile.common")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${manifest}")
+    file(READ "${manifest}" sources)
+    string(REGEX MATCHALL "/[a-zA-Z0-9_/.-]+[.]cpp" paths "${sources}")
+    list(TRANSFORM paths PREPEND "${root}")
+    add_library(${target} SHARED ${paths})
+    target_include_directories(${target} PRIVATE "${root}/libretro" "${root}")
+    target_compile_definitions(${target} PRIVATE __LIBRETRO__ HAVE_STDINT_H)
+    target_link_libraries(${target} PRIVATE z)
+endfunction()
+retro(emu_nes "${NES}")
+target_compile_definitions(emu_nes PRIVATE INLINE=inline HAVE_INTTYPES_H NST_NO_ZLIB)
+retro(emu_snes "${SNES}")
+target_include_directories(emu_snes PRIVATE "${SNES}/apu" "${SNES}/apu/bapu")
+target_compile_definitions(emu_snes PRIVATE HAVE_STRINGS_H RIGHTSHIFT_IS_SAR)
+
+set(md_dirs core core/z80 core/m68k core/ntsc core/sound core/input_hw core/cd_hw core/cart_hw core/cart_hw/svp)
+list(TRANSFORM md_dirs PREPEND "${MD}/")
+foreach(dir IN LISTS md_dirs)
+    file(GLOB files CONFIGURE_DEPENDS "${dir}/*.c")
+    list(APPEND md_sources ${files})
+endforeach()
+set(common "${MD}/libretro/libretro-common")
+add_library(emu_md SHARED ${md_sources} "${MD}/libretro/libretro.c" "${MD}/libretro/scrc32.c"
+    "${common}/streams/file_stream.c" "${common}/streams/file_stream_transforms.c"
+    "${common}/compat/fopen_utf8.c" "${common}/compat/compat_strl.c"
+    "${common}/encodings/encoding_utf.c" "${common}/vfs/vfs_implementation.c")
+target_include_directories(emu_md PRIVATE ${md_dirs} "${MD}/libretro" "${common}/include")
+target_compile_definitions(emu_md PRIVATE "INLINE=static inline" USE_16BPP_RENDERING LSB_FIRST
+    __LIBRETRO__ FRONTEND_SUPPORTS_RGB565 ALIGN_LONG ALIGN_WORD M68K_OVERCLOCK_SHIFT=20
+    Z80_OVERCLOCK_SHIFT=20 HAVE_LROUND HAVE_STDINT_H HAVE_SYS_PARAM_H BYTE_ORDER=LITTLE_ENDIAN)
+target_link_libraries(emu_md PRIVATE z m)
+
+file(GLOB gb_sources CONFIGURE_DEPENDS "${GB}/src/*.cpp" "${GB}/src/mem/*.cpp" "${GB}/src/sound/*.cpp" "${GB}/src/video/*.cpp")
+add_library(gambatte STATIC ${gb_sources} "${GB}/src/file/file.cpp")
+target_include_directories(gambatte PUBLIC "${GB}/include" "${GB}/../common" PRIVATE "${GB}/src")
+target_compile_definitions(gambatte PUBLIC HAVE_STDINT_H)
+
+# Build only the interpreter and software renderer. Avoid the Qt/SDL frontend and librt on Android.
+file(READ "${DS}/CMakeLists.txt" ds_manifest)
+string(REGEX MATCH "add_library[(]core STATIC[^)]+" ds_block "${ds_manifest}")
+string(REGEX MATCHALL "[a-zA-Z0-9_/.-]+[.](cpp|c)" ds_sources "${ds_block}")
+list(TRANSFORM ds_sources PREPEND "${DS}/")
+add_subdirectory("${DS}/teakra" teakra EXCLUDE_FROM_ALL)
+add_library(melonds STATIC ${ds_sources})
+target_include_directories(melonds PUBLIC "${DS}")
+target_compile_features(melonds PUBLIC cxx_std_17)
+target_link_libraries(melonds PRIVATE teakra)
+foreach(target emu_nes emu_snes emu_md gambatte melonds)
+    target_compile_options(${target} PRIVATE -O2 -fno-strict-aliasing -fwrapv)
+endforeach()
+target_compile_options(emu_nes PRIVATE -Wno-c++11-narrowing)
+target_compile_definitions(melonds PRIVATE MELONDS_VERSION="0.9.5")

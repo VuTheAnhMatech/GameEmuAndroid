@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameEmuAndroid Review"
+  short_description: "Review GameEmuAndroid source quality."
+  default_prompt: "Use $gameemuandroid-compose-review to review this GameEmuAndroid change for correctness and quality."

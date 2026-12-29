@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameEmuAndroid Architecture"
+  short_description: "Build GameEmuAndroid MVVM, Koin and data layers."
+  default_prompt: "Use $gameemuandroid-architecture to implement this non-UI GameEmuAndroid change using Clean Architecture, MVVM and Koin."

@@ -1,15 +1,17 @@
 package com.vutheanh.gameemuandroid.data.remote
 
+import com.vutheanh.gameemuandroid.core.network.PublicEndpoint
 import com.squareup.moshi.JsonClass
 import retrofit2.http.GET
 
-interface HomePostApi {
+internal interface HomePostApi {
+    @PublicEndpoint
     @GET("posts")
     suspend fun fetchPosts(): List<HomePostDto>
 }
 
 @JsonClass(generateAdapter = true)
-data class HomePostDto(
+internal data class HomePostDto(
     val id: Int,
     val title: String,
     val body: String

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tokens are bound to this device's keystore, so nothing is backed up or transferred. -->
+<!-- Không sao lưu, không chuyển sang máy mới: journal của PaymentKit và bộ đếm FlowKit chỉ đúng trên máy đã ghi. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />

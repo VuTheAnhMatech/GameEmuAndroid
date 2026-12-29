@@ -5,7 +5,7 @@ import com.vutheanh.gameemuandroid.data.local.HomePostDao
 import com.vutheanh.gameemuandroid.data.local.HomePostEntity
 import com.vutheanh.gameemuandroid.data.remote.HomePostApi
 import com.vutheanh.gameemuandroid.data.remote.HomePostDto
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -28,7 +28,7 @@ class RoomHomePostRepositoryTest {
         override suspend fun fetchPosts() = result()
     }
 
-    @Test fun cachesRemotePostsInServerOrder() = runBlocking {
+    @Test fun cachesRemotePostsInServerOrder() = runTest {
         val dao = FakeDao()
         val result = RoomHomePostRepository(api { listOf(HomePostDto(9, "A", ""), HomePostDto(1, "B", "")) }, dao)
             .fetchPosts()
@@ -37,7 +37,7 @@ class RoomHomePostRepositoryTest {
         assertEquals(listOf(9, 1), dao.getAll().map(HomePostEntity::id))
     }
 
-    @Test fun fallsBackToCacheWhenOffline() = runBlocking {
+    @Test fun fallsBackToCacheWhenOffline() = runTest {
         val dao = FakeDao(listOf(HomePostEntity(9, "A", "", position = 0), HomePostEntity(1, "B", "", position = 1)))
         val result = RoomHomePostRepository(api { throw IOException("offline") }, dao).fetchPosts()
 
@@ -46,7 +46,7 @@ class RoomHomePostRepositoryTest {
     }
 
     @Test(expected = NetworkError.NoInternet::class)
-    fun surfacesTypedErrorWhenOfflineWithoutCache(): Unit = runBlocking {
+    fun surfacesTypedErrorWhenOfflineWithoutCache(): Unit = runTest {
         RoomHomePostRepository(api { throw IOException("offline") }, FakeDao()).fetchPosts()
     }
 }

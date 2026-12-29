@@ -6,7 +6,7 @@ package com.vutheanh.gameemuandroid.core.network
  */
 @Target(AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
-annotation class PublicEndpoint
+internal annotation class PublicEndpoint
 
 internal fun okhttp3.Request.isPublicEndpoint(): Boolean =
     tag(retrofit2.Invocation::class.java)?.method()?.isAnnotationPresent(PublicEndpoint::class.java) == true

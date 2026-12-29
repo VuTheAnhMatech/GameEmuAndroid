@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameEmuAndroid Router"
+  short_description: "Route ambiguous GameEmuAndroid work."
+  default_prompt: "Use $gameemuandroid-android to find the right GameEmuAndroid skill for this task."

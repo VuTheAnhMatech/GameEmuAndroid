@@ -4,7 +4,7 @@ import java.io.IOException
 import java.net.SocketTimeoutException
 import retrofit2.HttpException
 
-sealed class NetworkError(message: String, cause: Throwable? = null) : RuntimeException(message, cause) {
+internal sealed class NetworkError(message: String, cause: Throwable? = null) : RuntimeException(message, cause) {
     data object InvalidUrl : NetworkError("Invalid URL")
     data object NoInternet : NetworkError("No internet connection")
     data object Timeout : NetworkError("The request timed out")

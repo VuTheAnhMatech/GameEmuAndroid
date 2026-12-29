@@ -1,0 +1,1 @@
+-keep class com.vutheanh.gameemuandroid.emulator.NativeGba { native <methods>; }

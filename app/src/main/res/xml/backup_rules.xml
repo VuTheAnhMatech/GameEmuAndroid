@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 11 and lower. Mirrors data_extraction_rules.xml: nothing is backed up. -->
+<!-- Android 11 trở xuống. Giống data_extraction_rules.xml: không sao lưu gì. -->
 <full-backup-content>
     <exclude domain="root" />
     <exclude domain="file" />

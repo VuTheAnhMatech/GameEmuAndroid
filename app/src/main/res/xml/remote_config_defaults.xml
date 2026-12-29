@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giá trị dùng khi chưa fetch được. Mỗi key trong RemoteConfigKey cần một entry, trừ nhóm Position (FlowKit) và Ad (AdKit): mặc định nằm trong assets của SDK. -->
+<defaultsMap>
+    <entry>
+        <key>config_dialog_push_update</key>
+        <value>false</value>
+    </entry>
+    <entry>
+        <key>config_show_status_data</key>
+        <value>{"game_library":[{"name":"All","item":[{"no":"others","type":"free"}]}]}</value>
+    </entry>
+</defaultsMap>

@@ -8,9 +8,8 @@ import com.vutheanh.gameemuandroid.domain.model.HomePost
 import com.vutheanh.gameemuandroid.domain.model.HomePosts
 import com.vutheanh.gameemuandroid.domain.repository.HomePostRepository
 import kotlinx.coroutines.CancellationException
-import javax.inject.Inject
 
-class RoomHomePostRepository @Inject constructor(
+internal class RoomHomePostRepository(
     private val api: HomePostApi,
     private val dao: HomePostDao
 ) : HomePostRepository {
@@ -21,7 +20,10 @@ class RoomHomePostRepository @Inject constructor(
             HomePosts(remote, isFromCache = false)
         } catch (error: CancellationException) {
             throw error
-        } catch (error: Throwable) {
+        } catch (error: Exception) {
+            if (error !is java.io.IOException && (error !is retrofit2.HttpException || error.code() < 500)) {
+                throw NetworkError.from(error)
+            }
             val cached = dao.getAll().map(HomePostEntity::toDomain)
             if (cached.isNotEmpty()) HomePosts(cached, isFromCache = true) else throw NetworkError.from(error)
         }

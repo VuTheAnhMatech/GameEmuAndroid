@@ -1,7 +1,38 @@
+# Gradle and Kotlin generated files
 .gradle/
-**/build/
-!gradle/wrapper/gradle-wrapper.jar
-/local.properties
-/.idea/
+.kotlin/
+build/
+
+# Android Studio and local SDK settings
+gradle/gradle-daemon-jvm.properties
+.idea/
 *.iml
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+*.hprof
+
+# Local credentials and signing files
+.env
+.env.*
+!.env.example
+keystore.properties
+*.jks
+*.keystore
+
+# Operating system files
 .DS_Store
+Thumbs.db
+
+# Build outputs
+/app/release/
+output.json
+*.apk
+*.aab
+*.log
+
+# SDK nội bộ do plugin mt-sdks clone theo tag
+.sdks/
+/app/monetization/
+/artifacts/
