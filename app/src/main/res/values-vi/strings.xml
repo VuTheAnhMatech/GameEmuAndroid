@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">GameEmuAndroid</string>
+    <string name="tab_home">Trang chủ</string>
+    <string name="tab_search">Tìm kiếm</string>
+    <string name="tab_settings">Cài đặt</string>
+    <string name="tab_placeholder">Bắt đầu xây dựng tab này tại đây.</string>
+    <string name="common_retry">Thử lại</string>
+    <string name="common_error">Đã có lỗi xảy ra</string>
+    <string name="error_no_internet">Không có kết nối Internet</string>
+    <string name="error_timeout">Yêu cầu đã hết thời gian chờ</string>
+    <string name="error_server">Máy chủ đang gặp sự cố. Vui lòng thử lại sau.</string>
+    <string name="session_expired">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</string>
+</resources>
