@@ -1,0 +1,1090 @@
+{
+ "name": "nds_04",
+ "identifier": "com.retrogame.gameclassic.emuconsole.skin.ds.nds-04",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.ds",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "mappingSize": {
+      "width": 390,
+      "height": 844
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 19,
+        "y": 644.9536,
+        "width": 160,
+        "height": 164
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 315.2129,
+        "y": 694.7451,
+        "width": 59,
+        "height": 63
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 262.4668,
+        "y": 748.0234,
+        "width": 59,
+        "height": 63
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "x"
+       ],
+       "frame": {
+        "x": 262.4668,
+        "y": 642,
+        "width": 59,
+        "height": 63
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "y"
+       ],
+       "frame": {
+        "x": 209.1885,
+        "y": 694.7451,
+        "width": 59,
+        "height": 63
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "l"
+       ],
+       "frame": {
+        "x": 19.5,
+        "y": 579,
+        "width": 131,
+        "height": 36
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "r"
+       ],
+       "frame": {
+        "x": 240.166,
+        "y": 579,
+        "width": 131,
+        "height": 36
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 183,
+        "y": 767,
+        "width": 28,
+        "height": 28
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 183,
+        "y": 807,
+        "width": 28,
+        "height": 28
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 183,
+        "y": 627,
+        "width": 28,
+        "height": 28
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": {
+        "x": "touchScreenX",
+        "y": "touchScreenY"
+       },
+       "frame": {
+        "x": 23.5045,
+        "y": 318.541,
+        "width": 342.9907,
+        "height": 257.243
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      }
+     ],
+     "screens": [
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 192
+       },
+       "outputFrame": {
+        "x": 23.5045,
+        "y": 42.2153,
+        "width": 342.9907,
+        "height": 257.243
+       }
+      },
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 192,
+        "width": 256,
+        "height": 192
+       },
+       "outputFrame": {
+        "x": 23.5045,
+        "y": 318.541,
+        "width": 342.9907,
+        "height": 257.243
+       }
+      }
+     ],
+     "translucent": false,
+     "buttons": [
+      {
+       "action": "l",
+       "hitbox": {
+        "x": 19.5,
+        "y": 579,
+        "width": 131,
+        "height": 36
+       },
+       "normal": {
+        "image": "sprite0.webp",
+        "frame": {
+         "x": 19.5,
+         "y": 579.0,
+         "width": 131.0,
+         "height": 36.0
+        }
+       },
+       "pressed": {
+        "image": "sprite1.webp",
+        "frame": {
+         "x": 19.5,
+         "y": 579.0,
+         "width": 131.0,
+         "height": 36.0981
+        }
+       },
+       "inputs": [
+        "l"
+       ]
+      },
+      {
+       "action": "r",
+       "hitbox": {
+        "x": 240.166,
+        "y": 579,
+        "width": 131,
+        "height": 36
+       },
+       "normal": {
+        "image": "sprite2.webp",
+        "frame": {
+         "x": 240.166,
+         "y": 579.0,
+         "width": 131.0,
+         "height": 36.0
+        }
+       },
+       "pressed": {
+        "image": "sprite3.webp",
+        "frame": {
+         "x": 240.166,
+         "y": 579.0,
+         "width": 131.0,
+         "height": 36.0977
+        }
+       },
+       "inputs": [
+        "r"
+       ]
+      },
+      {
+       "action": "dpad",
+       "hitbox": {
+        "x": 19,
+        "y": 644.9536,
+        "width": 160,
+        "height": 164
+       },
+       "normal": {
+        "image": "sprite4.webp",
+        "frame": {
+         "x": 19.0,
+         "y": 644.9536,
+         "width": 160.0,
+         "height": 164.0
+        }
+       },
+       "pressed": {
+        "image": "sprite5.webp",
+        "frame": {
+         "x": 19.0,
+         "y": 644.9536,
+         "width": 160.0,
+         "height": 164.0
+        }
+       },
+       "inputs": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ]
+      },
+      {
+       "action": "x",
+       "hitbox": {
+        "x": 262.4668,
+        "y": 642,
+        "width": 59,
+        "height": 63
+       },
+       "normal": {
+        "image": "sprite6.webp",
+        "frame": {
+         "x": 262.4668,
+         "y": 642.0,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "pressed": {
+        "image": "sprite7.webp",
+        "frame": {
+         "x": 262.4668,
+         "y": 642.0,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "inputs": [
+        "x"
+       ]
+      },
+      {
+       "action": "y",
+       "hitbox": {
+        "x": 209.1885,
+        "y": 694.7451,
+        "width": 59,
+        "height": 63
+       },
+       "normal": {
+        "image": "sprite8.webp",
+        "frame": {
+         "x": 209.1885,
+         "y": 694.7451,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "pressed": {
+        "image": "sprite9.webp",
+        "frame": {
+         "x": 209.1885,
+         "y": 694.7451,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "inputs": [
+        "y"
+       ]
+      },
+      {
+       "action": "a",
+       "hitbox": {
+        "x": 315.2129,
+        "y": 694.7451,
+        "width": 59,
+        "height": 63
+       },
+       "normal": {
+        "image": "sprite10.webp",
+        "frame": {
+         "x": 315.2129,
+         "y": 694.7451,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "pressed": {
+        "image": "sprite11.webp",
+        "frame": {
+         "x": 315.2129,
+         "y": 694.7451,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "inputs": [
+        "a"
+       ]
+      },
+      {
+       "action": "b",
+       "hitbox": {
+        "x": 262.4668,
+        "y": 748.0234,
+        "width": 59,
+        "height": 63
+       },
+       "normal": {
+        "image": "sprite12.webp",
+        "frame": {
+         "x": 262.4668,
+         "y": 748.0234,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "pressed": {
+        "image": "sprite13.webp",
+        "frame": {
+         "x": 262.4668,
+         "y": 748.0234,
+         "width": 59.0,
+         "height": 63.0
+        }
+       },
+       "inputs": [
+        "b"
+       ]
+      },
+      {
+       "action": "menu",
+       "hitbox": {
+        "x": 183,
+        "y": 627,
+        "width": 28,
+        "height": 28
+       },
+       "normal": {
+        "image": "sprite14.webp",
+        "frame": {
+         "x": 183.0,
+         "y": 627.0,
+         "width": 28.0,
+         "height": 28.2354
+        }
+       },
+       "pressed": {
+        "image": "sprite15.webp",
+        "frame": {
+         "x": 183.0,
+         "y": 627.0,
+         "width": 28.0,
+         "height": 28.0
+        }
+       },
+       "inputs": [
+        "menu"
+       ]
+      },
+      {
+       "action": "start",
+       "hitbox": {
+        "x": 183,
+        "y": 767,
+        "width": 28,
+        "height": 28
+       },
+       "normal": {
+        "image": "sprite14.webp",
+        "frame": {
+         "x": 183.0,
+         "y": 767.0,
+         "width": 28.0,
+         "height": 28.2354
+        }
+       },
+       "pressed": {
+        "image": "sprite15.webp",
+        "frame": {
+         "x": 183.0,
+         "y": 767.0,
+         "width": 28.0,
+         "height": 28.0
+        }
+       },
+       "inputs": [
+        "start"
+       ]
+      },
+      {
+       "action": "select",
+       "hitbox": {
+        "x": 183,
+        "y": 807,
+        "width": 28,
+        "height": 28
+       },
+       "normal": {
+        "image": "sprite14.webp",
+        "frame": {
+         "x": 183.0,
+         "y": 807.0,
+         "width": 28.0,
+         "height": 28.2354
+        }
+       },
+       "pressed": {
+        "image": "sprite15.webp",
+        "frame": {
+         "x": 183.0,
+         "y": 807.0,
+         "width": 28.0,
+         "height": 28.0
+        }
+       },
+       "inputs": [
+        "select"
+       ]
+      }
+     ]
+    },
+    "landscape": {
+     "assets": {
+      "large": "landscape.webp"
+     },
+     "mappingSize": {
+      "width": 844,
+      "height": 390
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 53.0,
+        "y": 249.4004,
+        "width": 137.1703,
+        "height": 140.5995
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 741.1284,
+        "y": 293.2432,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 697.2857,
+        "y": 337.5284,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "x"
+       ],
+       "frame": {
+        "x": 697.2857,
+        "y": 249.4004,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "y"
+       ],
+       "frame": {
+        "x": 653.0,
+        "y": 293.2432,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "l"
+       ],
+       "frame": {
+        "x": 266.3848,
+        "y": 214.0684,
+        "width": 113.4426,
+        "height": 31.1751
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "r"
+       ],
+       "frame": {
+        "x": 463.9995,
+        "y": 214.0684,
+        "width": 113.4426,
+        "height": 31.1751
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 387.0161,
+        "y": 297.2022,
+        "width": 29.0967,
+        "height": 29.0967
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 497.0322,
+        "y": 297.2022,
+        "width": 29.0967,
+        "height": 29.0967
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 280.0,
+        "y": 297.2022,
+        "width": 29.0967,
+        "height": 29.0967
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": {
+        "x": "touchScreenX",
+        "y": "touchScreenY"
+       },
+       "frame": {
+        "x": 447.8841,
+        "y": 13.4414,
+        "width": 267.4945,
+        "height": 200.6209
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      }
+     ],
+     "screens": [
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 192
+       },
+       "outputFrame": {
+        "x": 129.1409,
+        "y": 13.4414,
+        "width": 267.4945,
+        "height": 200.6209
+       }
+      },
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 192,
+        "width": 256,
+        "height": 192
+       },
+       "outputFrame": {
+        "x": 447.8841,
+        "y": 13.4414,
+        "width": 267.4945,
+        "height": 200.6209
+       }
+      }
+     ],
+     "translucent": false,
+     "buttons": [
+      {
+       "action": "l",
+       "hitbox": {
+        "x": 266.3848,
+        "y": 214.0684,
+        "width": 113.4426,
+        "height": 31.1751
+       },
+       "normal": {
+        "image": "sprite0.webp",
+        "frame": {
+         "x": 266.3848,
+         "y": 214.0684,
+         "width": 113.4426,
+         "height": 31.1751
+        }
+       },
+       "pressed": {
+        "image": "sprite1.webp",
+        "frame": {
+         "x": 266.3848,
+         "y": 214.0684,
+         "width": 113.4426,
+         "height": 31.2601
+        }
+       },
+       "inputs": [
+        "l"
+       ]
+      },
+      {
+       "action": "r",
+       "hitbox": {
+        "x": 463.9995,
+        "y": 214.0684,
+        "width": 113.4426,
+        "height": 31.1751
+       },
+       "normal": {
+        "image": "sprite2.webp",
+        "frame": {
+         "x": 463.9995,
+         "y": 214.0684,
+         "width": 113.4426,
+         "height": 31.1751
+        }
+       },
+       "pressed": {
+        "image": "sprite3.webp",
+        "frame": {
+         "x": 463.9995,
+         "y": 214.0684,
+         "width": 113.4426,
+         "height": 31.2597
+        }
+       },
+       "inputs": [
+        "r"
+       ]
+      },
+      {
+       "action": "x",
+       "hitbox": {
+        "x": 697.2857,
+        "y": 249.4004,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "normal": {
+        "image": "sprite6.webp",
+        "frame": {
+         "x": 697.2857,
+         "y": 249.4004,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "pressed": {
+        "image": "sprite7.webp",
+        "frame": {
+         "x": 697.2857,
+         "y": 249.4004,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "inputs": [
+        "x"
+       ]
+      },
+      {
+       "action": "y",
+       "hitbox": {
+        "x": 653.0,
+        "y": 293.2432,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "normal": {
+        "image": "sprite8.webp",
+        "frame": {
+         "x": 653.0,
+         "y": 293.2432,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "pressed": {
+        "image": "sprite9.webp",
+        "frame": {
+         "x": 653.0,
+         "y": 293.2432,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "inputs": [
+        "y"
+       ]
+      },
+      {
+       "action": "a",
+       "hitbox": {
+        "x": 741.1284,
+        "y": 293.2432,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "normal": {
+        "image": "sprite10.webp",
+        "frame": {
+         "x": 741.1284,
+         "y": 293.2432,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "pressed": {
+        "image": "sprite11.webp",
+        "frame": {
+         "x": 741.1284,
+         "y": 293.2432,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "inputs": [
+        "a"
+       ]
+      },
+      {
+       "action": "b",
+       "hitbox": {
+        "x": 697.2857,
+        "y": 337.5284,
+        "width": 49.0416,
+        "height": 52.3664
+       },
+       "normal": {
+        "image": "sprite12.webp",
+        "frame": {
+         "x": 697.2857,
+         "y": 337.5284,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "pressed": {
+        "image": "sprite13.webp",
+        "frame": {
+         "x": 697.2857,
+         "y": 337.5284,
+         "width": 49.0416,
+         "height": 52.3664
+        }
+       },
+       "inputs": [
+        "b"
+       ]
+      },
+      {
+       "action": "dpad",
+       "hitbox": {
+        "x": 53.0,
+        "y": 249.4004,
+        "width": 137.1703,
+        "height": 140.5995
+       },
+       "normal": {
+        "image": "sprite4.webp",
+        "frame": {
+         "x": 53.0,
+         "y": 249.4004,
+         "width": 137.1703,
+         "height": 140.5995
+        }
+       },
+       "pressed": {
+        "image": "sprite5.webp",
+        "frame": {
+         "x": 53.0,
+         "y": 249.4004,
+         "width": 137.1703,
+         "height": 140.5995
+        }
+       },
+       "inputs": [
+        "up",
+        "down",
+        "left",
+        "right"
+       ]
+      },
+      {
+       "action": "menu",
+       "hitbox": {
+        "x": 280.0,
+        "y": 297.2022,
+        "width": 29.0967,
+        "height": 29.0967
+       },
+       "normal": {
+        "image": "sprite14.webp",
+        "frame": {
+         "x": 280.0,
+         "y": 297.2022,
+         "width": 29.0967,
+         "height": 29.3413
+        }
+       },
+       "pressed": {
+        "image": "sprite15.webp",
+        "frame": {
+         "x": 280.0,
+         "y": 297.2022,
+         "width": 29.0967,
+         "height": 29.0967
+        }
+       },
+       "inputs": [
+        "menu"
+       ]
+      },
+      {
+       "action": "start",
+       "hitbox": {
+        "x": 387.0161,
+        "y": 297.2022,
+        "width": 29.0967,
+        "height": 29.0967
+       },
+       "normal": {
+        "image": "sprite14.webp",
+        "frame": {
+         "x": 387.0161,
+         "y": 297.2022,
+         "width": 29.0967,
+         "height": 29.3413
+        }
+       },
+       "pressed": {
+        "image": "sprite15.webp",
+        "frame": {
+         "x": 387.0161,
+         "y": 297.2022,
+         "width": 29.0967,
+         "height": 29.0967
+        }
+       },
+       "inputs": [
+        "start"
+       ]
+      },
+      {
+       "action": "select",
+       "hitbox": {
+        "x": 497.0322,
+        "y": 297.2022,
+        "width": 29.0967,
+        "height": 29.0967
+       },
+       "normal": {
+        "image": "sprite14.webp",
+        "frame": {
+         "x": 497.0322,
+         "y": 297.2022,
+         "width": 29.0967,
+         "height": 29.3413
+        }
+       },
+       "pressed": {
+        "image": "sprite15.webp",
+        "frame": {
+         "x": 497.0322,
+         "y": 297.2022,
+         "width": 29.0967,
+         "height": 29.0967
+        }
+       },
+       "inputs": [
+        "select"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "sourceSHA256": "d4d16e02ff06897fcd2096389951fd0659e7653af5f52ea4fd553cfab20229b1",
+ "sourceVersion": 4
+}

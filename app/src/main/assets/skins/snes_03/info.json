@@ -1,0 +1,507 @@
+{
+ "name": "snes_03",
+ "identifier": "mt.snesskins.1",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.snes",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 10,
+        "y": 90,
+        "width": 138,
+        "height": 100
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 213,
+        "y": 135,
+        "width": 50,
+        "height": 40
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 173,
+        "y": 159,
+        "width": 50,
+        "height": 40
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "y"
+       ],
+       "frame": {
+        "x": 166,
+        "y": 114,
+        "width": 50,
+        "height": 40
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "x"
+       ],
+       "frame": {
+        "x": 204,
+        "y": 89,
+        "width": 50,
+        "height": 40
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "l"
+       ],
+       "frame": {
+        "x": 245,
+        "y": 64,
+        "width": 50,
+        "height": 40
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "r"
+       ],
+       "frame": {
+        "x": 250,
+        "y": 108,
+        "width": 50,
+        "height": 40
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "y",
+        "x",
+        "l"
+       ],
+       "frame": {
+        "x": 182,
+        "y": 57,
+        "width": 60,
+        "height": 30
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "b",
+        "a",
+        "r"
+       ],
+       "frame": {
+        "x": 227,
+        "y": 178,
+        "width": 60,
+        "height": 30
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 137,
+        "y": 50,
+        "width": 25,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 98,
+        "y": 50,
+        "width": 25,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "toggleFastForward"
+       ],
+       "frame": {
+        "x": 59,
+        "y": 50,
+        "width": 25,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 22,
+        "y": 50,
+        "width": 25,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "quickSave"
+       ],
+       "frame": {
+        "x": 190,
+        "y": 4,
+        "width": 65,
+        "height": 12
+       }
+      },
+      {
+       "inputs": [
+        "quickLoad"
+       ],
+       "frame": {
+        "x": 60,
+        "y": 4,
+        "width": 65,
+        "height": 12
+       }
+      }
+     ],
+     "mappingSize": {
+      "width": 320,
+      "height": 240
+     },
+     "extendedEdges": {
+      "top": 7,
+      "bottom": 7,
+      "left": 7,
+      "right": 7
+     }
+    },
+    "landscape": {
+     "assets": {
+      "large": "landscape.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 42,
+        "y": 158,
+        "width": 140,
+        "height": 140
+       },
+       "extendedEdges": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 20
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 679,
+        "y": 214,
+        "width": 55,
+        "height": 55
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 632,
+        "y": 255,
+        "width": 55,
+        "height": 55
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "x"
+       ],
+       "frame": {
+        "x": 669,
+        "y": 143,
+        "width": 55,
+        "height": 55
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "y"
+       ],
+       "frame": {
+        "x": 622,
+        "y": 184,
+        "width": 55,
+        "height": 55
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "l"
+       ],
+       "frame": {
+        "x": 716,
+        "y": 101,
+        "width": 55,
+        "height": 55
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "r"
+       ],
+       "frame": {
+        "x": 725,
+        "y": 174,
+        "width": 55,
+        "height": 55
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "y",
+        "x",
+        "l"
+       ],
+       "frame": {
+        "x": 640,
+        "y": 98,
+        "width": 66,
+        "height": 43
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "b",
+        "a",
+        "r"
+       ],
+       "frame": {
+        "x": 690,
+        "y": 272,
+        "width": 66,
+        "height": 43
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 152,
+        "y": 36,
+        "width": 20,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 96,
+        "y": 36,
+        "width": 20,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 39,
+        "y": 36,
+        "width": 20,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "toggleFastForward"
+       ],
+       "frame": {
+        "x": 641,
+        "y": 36,
+        "width": 20,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "quickLoad"
+       ],
+       "frame": {
+        "x": 698,
+        "y": 36,
+        "width": 20,
+        "height": 10
+       }
+      },
+      {
+       "inputs": [
+        "quickSave"
+       ],
+       "frame": {
+        "x": 754,
+        "y": 36,
+        "width": 20,
+        "height": 10
+       }
+      }
+     ],
+     "gameScreenFrame": {
+      "x": 201,
+      "y": 2,
+      "width": 410,
+      "height": 359
+     },
+     "mappingSize": {
+      "width": 812,
+      "height": 375
+     },
+     "extendedEdges": {
+      "top": 15,
+      "bottom": 15,
+      "left": 15,
+      "right": 15
+     },
+     "translucent": false
+    }
+   }
+  }
+ },
+ "sourceSHA256": "39cacc9d8d4f74a84b8e0f057c8d62a19bd28c5c96c8e8db7feddd6ad7e51ffe",
+ "sourceVersion": 3
+}

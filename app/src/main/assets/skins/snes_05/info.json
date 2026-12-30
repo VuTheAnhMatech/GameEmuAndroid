@@ -1,0 +1,496 @@
+{
+ "name": "snes_05",
+ "identifier": "mt.snesskins.3",
+ "_comment": "Made by Stanley Sy (starvingartist) • https://starvingartist.deviantart.com",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.snes",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "items": [
+      {
+       "asset": {
+        "normal": "dpad.pdf"
+       },
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 23,
+        "y": 555,
+        "width": 121,
+        "height": 121
+       },
+       "extendedEdges": {
+        "top": 10,
+        "bottom": 10,
+        "left": 10,
+        "right": 10
+       }
+      },
+      {
+       "frame": {
+        "x": 240,
+        "y": 535,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "x"
+       ],
+       "asset": {
+        "normal": "btn-purple-light.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 294,
+        "y": 581,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "a"
+       ],
+       "asset": {
+        "normal": "btn-purple-dark.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 239,
+        "y": 627,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "b"
+       ],
+       "asset": {
+        "normal": "btn-purple-dark.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 186,
+        "y": 581,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "y"
+       ],
+       "asset": {
+        "normal": "btn-purple-light.pdf"
+       }
+      },
+      {
+       "asset": {
+        "normal": "l1.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 34,
+        "width": 126,
+        "x": 10,
+        "y": 477
+       },
+       "inputs": [
+        "l1"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "r1.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 34,
+        "width": 126,
+        "x": 238,
+        "y": 477
+       },
+       "inputs": [
+        "r1"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "select-start.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 14,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 43,
+        "width": 48,
+        "x": 130,
+        "y": 713
+       },
+       "inputs": [
+        "select"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "select-start.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 14,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 43,
+        "width": 48,
+        "x": 195,
+        "y": 713
+       },
+       "inputs": [
+        "start"
+       ]
+      },
+      {
+       "frame": {
+        "x": 40,
+        "y": 426,
+        "width": 50,
+        "height": 19
+       },
+       "inputs": [
+        "quickSave"
+       ],
+       "asset": {
+        "normal": "shortcut.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 285,
+        "y": 426,
+        "width": 50,
+        "height": 19
+       },
+       "inputs": [
+        "quickLoad"
+       ],
+       "asset": {
+        "normal": "shortcut.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 13,
+        "y": 126,
+        "width": 348,
+        "height": 261
+       },
+       "inputs": [
+        "fastForward"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "menu-portrait.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 5,
+        "left": 5,
+        "right": 5,
+        "top": 5
+       },
+       "frame": {
+        "height": 32,
+        "width": 33,
+        "x": 170,
+        "y": 422
+       },
+       "inputs": [
+        "menu"
+       ]
+      }
+     ],
+     "mappingSize": {
+      "width": 375,
+      "height": 812
+     },
+     "screens": [
+      {
+       "outputFrame": {
+        "x": 13,
+        "y": 126,
+        "width": 348,
+        "height": 261
+       }
+      }
+     ],
+     "translucent": false
+    },
+    "landscape": {
+     "assets": {
+      "large": "landscape.webp"
+     },
+     "items": [
+      {
+       "asset": {
+        "normal": "dpad.pdf"
+       },
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 49,
+        "y": 118,
+        "width": 121,
+        "height": 121
+       },
+       "extendedEdges": {
+        "top": 10,
+        "bottom": 10,
+        "left": 10,
+        "right": 10
+       }
+      },
+      {
+       "frame": {
+        "x": 676,
+        "y": 98,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "x"
+       ],
+       "asset": {
+        "normal": "btn-purple-light.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 729,
+        "y": 145,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "a"
+       ],
+       "asset": {
+        "normal": "btn-purple-dark.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 674,
+        "y": 192,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "b"
+       ],
+       "asset": {
+        "normal": "btn-purple-dark.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 621,
+        "y": 145,
+        "width": 73,
+        "height": 73
+       },
+       "inputs": [
+        "y"
+       ],
+       "asset": {
+        "normal": "btn-purple-light.pdf"
+       }
+      },
+      {
+       "asset": {
+        "normal": "l1.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 34,
+        "width": 126,
+        "x": 27,
+        "y": 26
+       },
+       "inputs": [
+        "l1"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "r1.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 34,
+        "width": 126,
+        "x": 658,
+        "y": 26
+       },
+       "inputs": [
+        "r1"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "select-start.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 14,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 43,
+        "width": 48,
+        "x": 136,
+        "y": 295
+       },
+       "inputs": [
+        "select"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "select-start.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 14,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "frame": {
+        "height": 43,
+        "width": 48,
+        "x": 633,
+        "y": 295
+       },
+       "inputs": [
+        "start"
+       ]
+      },
+      {
+       "frame": {
+        "x": 286,
+        "y": 342,
+        "width": 50,
+        "height": 19
+       },
+       "inputs": [
+        "quickSave"
+       ],
+       "asset": {
+        "normal": "shortcut.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 477,
+        "y": 342,
+        "width": 50,
+        "height": 19
+       },
+       "inputs": [
+        "quickLoad"
+       ],
+       "asset": {
+        "normal": "shortcut.pdf"
+       }
+      },
+      {
+       "frame": {
+        "x": 198,
+        "y": 21,
+        "width": 416,
+        "height": 312
+       },
+       "inputs": [
+        "fastForward"
+       ]
+      },
+      {
+       "asset": {
+        "normal": "menu-landscape.pdf"
+       },
+       "extendedEdges": {
+        "bottom": 5,
+        "left": 5,
+        "right": 5,
+        "top": 5
+       },
+       "frame": {
+        "height": 35,
+        "width": 34,
+        "x": 32,
+        "y": 311
+       },
+       "inputs": [
+        "menu"
+       ]
+      }
+     ],
+     "mappingSize": {
+      "width": 812,
+      "height": 375
+     },
+     "screens": [
+      {
+       "outputFrame": {
+        "height": 312,
+        "width": 416,
+        "x": 198,
+        "y": 21
+       }
+      }
+     ],
+     "translucent": false
+    }
+   }
+  }
+ },
+ "_lastModified": 1756009165570,
+ "sourceSHA256": "8e231f87e072fe4731418c611d4250d31a32cb6b05d6a0c60a5dc32288746c0c",
+ "sourceVersion": 3
+}

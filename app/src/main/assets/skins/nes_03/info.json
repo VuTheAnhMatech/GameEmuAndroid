@@ -1,0 +1,359 @@
+{
+ "name": "nes_03",
+ "identifier": "mt.nesskins.1",
+ "_comment": "Designed by HZN (HoriZon) (Designer & Developer) • https://ko-fi.com/hzn_designs",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.nes",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 26,
+        "y": 530,
+        "width": 111,
+        "height": 111
+       },
+       "extendedEdges": {
+        "top": 15,
+        "bottom": 15,
+        "left": 15,
+        "right": 15
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 242,
+        "y": 552,
+        "width": 56,
+        "height": 56
+       },
+       "extendedEdges": {
+        "right": 10
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 171,
+        "y": 552,
+        "width": 56,
+        "height": 56
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 245,
+        "y": 658,
+        "width": 37,
+        "height": 13
+       },
+       "extendedEdges": {
+        "top": 15,
+        "bottom": 15,
+        "left": 15,
+        "right": 15
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 180,
+        "y": 658,
+        "width": 37,
+        "height": 13
+       },
+       "extendedEdges": {
+        "top": 15,
+        "bottom": 15,
+        "left": 15,
+        "right": 15
+       }
+      },
+      {
+       "inputs": [
+        "fastForward"
+       ],
+       "frame": {
+        "x": 19,
+        "y": 686,
+        "width": 24,
+        "height": 24
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "quickSave"
+       ],
+       "frame": {
+        "x": 190,
+        "y": 420,
+        "width": 65,
+        "height": 30
+       }
+      },
+      {
+       "inputs": [
+        "quickLoad"
+       ],
+       "frame": {
+        "x": 60,
+        "y": 420,
+        "width": 65,
+        "height": 30
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 19,
+        "y": 660,
+        "width": 24,
+        "height": 24
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      }
+     ],
+     "gameScreenFrame": {
+      "x": -12,
+      "y": 80,
+      "width": 344,
+      "height": 300
+     },
+     "mappingSize": {
+      "width": 320,
+      "height": 736
+     },
+     "extendedEdges": {
+      "top": 7,
+      "bottom": 7,
+      "left": 7,
+      "right": 7
+     }
+    },
+    "landscape": {
+     "assets": {
+      "large": "landscape.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 30,
+        "y": 199,
+        "width": 161,
+        "height": 161
+       },
+       "extendedEdges": {
+        "left": 30,
+        "top": 20,
+        "right": 20,
+        "bottom": 20
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 707,
+        "y": 228,
+        "width": 75,
+        "height": 75
+       },
+       "extendedEdges": {
+        "bottom": 0,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 632,
+        "y": 285,
+        "width": 75,
+        "height": 75
+       },
+       "extendedEdges": {
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "a",
+        "b"
+       ],
+       "frame": {
+        "x": 707,
+        "y": 303,
+        "width": 75,
+        "height": 57
+       },
+       "extendedEdges": {
+        "top": 0,
+        "left": 0,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 416,
+        "y": 335,
+        "width": 73,
+        "height": 26
+       },
+       "extendedEdges": {
+        "left": 10
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 323,
+        "y": 335,
+        "width": 73,
+        "height": 26
+       },
+       "extendedEdges": {
+        "right": 10
+       }
+      },
+      {
+       "inputs": [
+        "quickSave"
+       ],
+       "frame": {
+        "x": 90,
+        "y": 15,
+        "width": 20,
+        "height": 20
+       }
+      },
+      {
+       "inputs": [
+        "quickLoad"
+       ],
+       "frame": {
+        "x": 35,
+        "y": 15,
+        "width": 20,
+        "height": 20
+       }
+      },
+      {
+       "inputs": [
+        "toggleFastForward"
+       ],
+       "frame": {
+        "x": 210,
+        "y": 0,
+        "width": 390,
+        "height": 210
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 722,
+        "y": 15,
+        "width": 60,
+        "height": 20
+       }
+      }
+     ],
+     "screens": [
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 320
+       },
+       "outputFrame": {
+        "x": -102,
+        "y": -42,
+        "width": 1016,
+        "height": 514
+       }
+      },
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 375
+       },
+       "outputFrame": {
+        "x": 186,
+        "y": 0,
+        "width": 440,
+        "height": 375
+       }
+      }
+     ],
+     "mappingSize": {
+      "width": 812,
+      "height": 375
+     },
+     "extendedEdges": {
+      "top": 15,
+      "bottom": 15,
+      "left": 15,
+      "right": 15
+     },
+     "translucent": true
+    }
+   }
+  }
+ },
+ "sourceSHA256": "49e10a35132850ddcba3a27d666f595e39c2e21fc94d9c2f439017870e2971b7",
+ "sourceVersion": 3
+}

@@ -1,0 +1,232 @@
+{
+ "name": "Standard",
+ "identifier": "com.gem.genesis.standard",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.genesis",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 25,
+        "y": 70,
+        "width": 99,
+        "height": 99
+       },
+       "extendedEdges": {
+        "top": 25,
+        "bottom": 25,
+        "left": 25,
+        "right": 25
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 167,
+        "y": 132,
+        "width": 41,
+        "height": 41
+       },
+       "extendedEdges": {
+        "right": 2
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 212,
+        "y": 108,
+        "width": 41,
+        "height": 41
+       },
+       "extendedEdges": {
+        "left": 2,
+        "right": 3
+       }
+      },
+      {
+       "inputs": [
+        "c"
+       ],
+       "frame": {
+        "x": 258,
+        "y": 90,
+        "width": 41,
+        "height": 41
+       },
+       "extendedEdges": {
+        "left": 2,
+        "right": 21
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 178,
+        "y": 48,
+        "width": 47,
+        "height": 28
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 10,
+        "y": 219,
+        "width": 22,
+        "height": 22
+       },
+       "extendedEdges": {
+        "right": 30
+       }
+      }
+     ],
+     "mappingSize": {
+      "width": 320,
+      "height": 274
+     },
+     "extendedEdges": {
+      "top": 10,
+      "bottom": 10,
+      "left": 10,
+      "right": 10
+     }
+    },
+    "landscape": {
+     "assets": {
+      "large": "landscape.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 50,
+        "y": 188,
+        "width": 99,
+        "height": 99
+       },
+       "extendedEdges": {
+        "top": 30,
+        "bottom": 35,
+        "left": 50,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 515,
+        "y": 250,
+        "width": 41,
+        "height": 41
+       },
+       "extendedEdges": {
+        "left": 20,
+        "right": 2
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 560,
+        "y": 226,
+        "width": 41,
+        "height": 41
+       },
+       "extendedEdges": {
+        "left": 2,
+        "right": 3
+       }
+      },
+      {
+       "inputs": [
+        "c"
+       ],
+       "frame": {
+        "x": 606,
+        "y": 208,
+        "width": 41,
+        "height": 41
+       },
+       "extendedEdges": {
+        "left": 2,
+        "right": 50
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 314,
+        "y": 284,
+        "width": 65,
+        "height": 25
+       },
+       "extendedEdges": {
+        "bottom": 12
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 29,
+        "y": 14,
+        "width": 65,
+        "height": 25
+       },
+       "extendedEdges": {
+        "top": 15,
+        "left": 30
+       }
+      }
+     ],
+     "mappingSize": {
+      "width": 693,
+      "height": 320
+     },
+     "extendedEdges": {
+      "top": 10,
+      "bottom": 10,
+      "left": 10,
+      "right": 10
+     },
+     "translucent": true
+    }
+   }
+  }
+ },
+ "sourceSHA256": "1ead082b962e908a54a9fafd03c6d7373bef2be21b56b8afec3ba99a8fd1e7ac",
+ "sourceVersion": 1
+}

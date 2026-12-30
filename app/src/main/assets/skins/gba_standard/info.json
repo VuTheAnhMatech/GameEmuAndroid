@@ -1,0 +1,304 @@
+{
+ "name": "Standard",
+ "identifier": "com.gem.gba.standard",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.gba",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 8,
+        "y": 604,
+        "width": 170,
+        "height": 170
+       },
+       "extendedEdges": {
+        "top": 15,
+        "bottom": 15,
+        "left": 15,
+        "right": 15
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 311,
+        "y": 612,
+        "width": 81,
+        "height": 81
+       },
+       "extendedEdges": {
+        "right": 22
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 230,
+        "y": 687,
+        "width": 81,
+        "height": 81
+       }
+      },
+      {
+       "inputs": [
+        "l"
+       ],
+       "frame": {
+        "x": 12,
+        "y": 529,
+        "width": 123,
+        "height": 37
+       }
+      },
+      {
+       "inputs": [
+        "r"
+       ],
+       "frame": {
+        "x": 279,
+        "y": 529,
+        "width": 123,
+        "height": 37
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 225,
+        "y": 804,
+        "width": 26,
+        "height": 26
+       },
+       "extendedEdges": {
+        "bottom": 66
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 156,
+        "y": 804,
+        "width": 26,
+        "height": 26
+       },
+       "extendedEdges": {
+        "bottom": 66
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 12,
+        "y": 804,
+        "width": 26,
+        "height": 26
+       },
+       "extendedEdges": {
+        "left": 12,
+        "bottom": 66
+       }
+      }
+     ],
+     "screens": [
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 349,
+        "height": 233
+       },
+       "outputFrame": {
+        "x": 25,
+        "y": 177,
+        "width": 367,
+        "height": 245
+       }
+      }
+     ],
+     "mappingSize": {
+      "width": 414,
+      "height": 896
+     },
+     "extendedEdges": {
+      "top": 7,
+      "bottom": 7,
+      "left": 7,
+      "right": 7
+     }
+    },
+    "landscape": {
+     "assets": {
+      "large": "landscape.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 60,
+        "y": 231,
+        "width": 131,
+        "height": 131
+       },
+       "extendedEdges": {
+        "left": 15,
+        "top": 15,
+        "right": 15,
+        "bottom": 15
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 670,
+        "y": 242,
+        "width": 64,
+        "height": 64
+       },
+       "extendedEdges": {
+        "bottom": 0,
+        "right": 78
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 604,
+        "y": 295,
+        "width": 64,
+        "height": 64
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 16,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "l"
+       ],
+       "frame": {
+        "x": 224,
+        "y": 248,
+        "width": 104,
+        "height": 31
+       }
+      },
+      {
+       "inputs": [
+        "r"
+       ],
+       "frame": {
+        "x": 484,
+        "y": 248,
+        "width": 104,
+        "height": 31
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 428,
+        "y": 334,
+        "width": 49,
+        "height": 23
+       },
+       "extendedEdges": {
+        "left": 18
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 332,
+        "y": 334,
+        "width": 49,
+        "height": 23
+       },
+       "extendedEdges": {
+        "right": 18
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 60,
+        "y": 18,
+        "width": 49,
+        "height": 23
+       }
+      }
+     ],
+     "screens": [
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 293,
+        "height": 214
+       },
+       "outputFrame": {
+        "x": 243,
+        "y": 0,
+        "width": 325,
+        "height": 238
+       }
+      }
+     ],
+     "mappingSize": {
+      "width": 812,
+      "height": 375
+     },
+     "extendedEdges": {
+      "top": 15,
+      "bottom": 15,
+      "left": 15,
+      "right": 15
+     },
+     "translucent": true
+    }
+   }
+  }
+ },
+ "sourceSHA256": "c38f52e19f295d07096d9cc0c36b0e8f9fea7b3f52d3d3dff71dc91ca70f9d4d",
+ "sourceVersion": 1
+}

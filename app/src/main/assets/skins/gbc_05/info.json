@@ -1,0 +1,163 @@
+{
+ "name": "gbc_05",
+ "identifier": "mt.gbcskins.3",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.gbc",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 45,
+        "y": 1635,
+        "width": 480,
+        "height": 480
+       },
+       "extendedEdges": {
+        "top": 30,
+        "bottom": 30,
+        "left": 30,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 1010,
+        "y": 1605,
+        "width": 230,
+        "height": 230
+       },
+       "extendedEdges": {
+        "top": 30,
+        "bottom": 30,
+        "left": 30,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 700,
+        "y": 1780,
+        "width": 230,
+        "height": 230
+       },
+       "extendedEdges": {
+        "top": 30,
+        "bottom": 30,
+        "left": 30,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 710,
+        "y": 2305,
+        "width": 255,
+        "height": 190
+       },
+       "extendedEdges": {
+        "top": 30,
+        "bottom": 80,
+        "left": 30,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 380,
+        "y": 2305,
+        "width": 255,
+        "height": 190
+       },
+       "extendedEdges": {
+        "top": 30,
+        "bottom": 30,
+        "left": 30,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 523,
+        "y": 1400,
+        "width": 245,
+        "height": 70
+       },
+       "extendedEdges": {
+        "top": 30,
+        "bottom": 30,
+        "left": 30,
+        "right": 30
+       }
+      },
+      {
+       "inputs": [
+        "toggleFastForward"
+       ],
+       "frame": {
+        "x": 165,
+        "y": 300,
+        "width": 960,
+        "height": 864
+       }
+      }
+     ],
+     "screens": [
+      {
+       "inputFrame": {
+        "x": 0,
+        "y": 0,
+        "width": 160,
+        "height": 144
+       },
+       "outputFrame": {
+        "x": 165,
+        "y": 300,
+        "width": 960,
+        "height": 864
+       }
+      }
+     ],
+     "mappingSize": {
+      "width": 1290,
+      "height": 2797
+     },
+     "extendedEdges": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+     }
+    }
+   }
+  }
+ },
+ "sourceSHA256": "beb9a173c9677c8a0d673793f8f2a2954928cb122ea00f1dbbe0876266453353",
+ "sourceVersion": 4
+}

@@ -1,0 +1,338 @@
+{
+ "name": "nes_04",
+ "identifier": "mt.nesskins.2",
+ "_comment": "Designed by HZN (HoriZon) (Designer & Developer) • https://ko-fi.com/hzn_designs",
+ "gameTypeIdentifier": "com.retrogame.gameclassic.emuconsole.game.nes",
+ "debug": false,
+ "representations": {
+  "iphone": {
+   "standard": {
+    "portrait": {
+     "assets": {
+      "large": "portrait.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 27,
+        "y": 530,
+        "width": 111,
+        "height": 111
+       },
+       "extendedEdges": {
+        "top": 15,
+        "bottom": 15,
+        "left": 15,
+        "right": 15
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 242,
+        "y": 558,
+        "width": 56,
+        "height": 56
+       },
+       "extendedEdges": {
+        "right": 10
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 171,
+        "y": 558,
+        "width": 56,
+        "height": 56
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 251,
+        "y": 678,
+        "width": 37,
+        "height": 13
+       },
+       "extendedEdges": {
+        "top": 15,
+        "bottom": 15,
+        "left": 15,
+        "right": 15
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 180,
+        "y": 678,
+        "width": 37,
+        "height": 13
+       },
+       "extendedEdges": {
+        "top": 15,
+        "bottom": 15,
+        "left": 15,
+        "right": 15
+       }
+      },
+      {
+       "inputs": [
+        "fastForward"
+       ],
+       "frame": {
+        "x": 148,
+        "y": 462,
+        "width": 24,
+        "height": 24
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "quickSave"
+       ],
+       "frame": {
+        "x": 190,
+        "y": 396,
+        "width": 65,
+        "height": 25
+       }
+      },
+      {
+       "inputs": [
+        "quickLoad"
+       ],
+       "frame": {
+        "x": 60,
+        "y": 396,
+        "width": 65,
+        "height": 25
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 15,
+        "y": 679,
+        "width": 26,
+        "height": 26
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      }
+     ],
+     "gameScreenFrame": {
+      "x": -12,
+      "y": 80,
+      "width": 344,
+      "height": 295
+     },
+     "mappingSize": {
+      "width": 320,
+      "height": 736
+     },
+     "extendedEdges": {
+      "top": 7,
+      "bottom": 7,
+      "left": 7,
+      "right": 7
+     }
+    },
+    "landscape": {
+     "assets": {
+      "large": "landscape.webp"
+     },
+     "items": [
+      {
+       "inputs": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+       },
+       "frame": {
+        "x": 32,
+        "y": 172,
+        "width": 150,
+        "height": 150
+       },
+       "extendedEdges": {
+        "left": 0
+       }
+      },
+      {
+       "inputs": [
+        "a"
+       ],
+       "frame": {
+        "x": 712,
+        "y": 234,
+        "width": 60,
+        "height": 60
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "b"
+       ],
+       "frame": {
+        "x": 629,
+        "y": 234,
+        "width": 60,
+        "height": 60
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "start"
+       ],
+       "frame": {
+        "x": 726,
+        "y": 46,
+        "width": 50,
+        "height": 40
+       }
+      },
+      {
+       "inputs": [
+        "select"
+       ],
+       "frame": {
+        "x": 644,
+        "y": 46,
+        "width": 50,
+        "height": 40
+       }
+      },
+      {
+       "inputs": [
+        "menu"
+       ],
+       "frame": {
+        "x": 29,
+        "y": 322,
+        "width": 30,
+        "height": 30
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "fastForward"
+       ],
+       "frame": {
+        "x": 45,
+        "y": 53,
+        "width": 28,
+        "height": 28
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "quickLoad"
+       ],
+       "frame": {
+        "x": 89,
+        "y": 53,
+        "width": 28,
+        "height": 28
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      },
+      {
+       "inputs": [
+        "quickSave"
+       ],
+       "frame": {
+        "x": 137,
+        "y": 53,
+        "width": 28,
+        "height": 28
+       },
+       "extendedEdges": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+       }
+      }
+     ],
+     "gameScreenFrame": {
+      "x": 192,
+      "y": 15,
+      "width": 428,
+      "height": 345
+     },
+     "mappingSize": {
+      "width": 812,
+      "height": 370
+     },
+     "extendedEdges": {
+      "top": 0,
+      "bottom": 0,
+      "left": 15,
+      "right": 15
+     },
+     "translucent": false
+    }
+   }
+  }
+ },
+ "sourceSHA256": "11d70e1baa20a5d8a83b05021c38d699b4d3401cadc18e823e91fa51f8215625",
+ "sourceVersion": 3
+}
