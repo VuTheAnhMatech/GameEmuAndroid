@@ -1,0 +1,28 @@
+<resources>
+    <string name="iap_title_one">UPGRADE TO PREMIUM</string>
+    <string name="iap_title_two">UNLOCK PREMIUM FEATURES</string>
+    <string name="iap_gameplay">Unlimited gameplay</string>
+    <string name="iap_speed">Fast forward and speed controls</string>
+    <string name="iap_save">Quick save and load</string>
+    <string name="iap_skins">Consoles and skins</string>
+    <string name="iap_noads">No ads</string>
+    <string name="iap_trial">Enable free trial</string>
+    <string name="iap_trial_enabled">Free trial enabled</string>
+    <plurals name="iap_trial_days">
+        <item quantity="one">%1$d day free, then %2$s</item>
+        <item quantity="other">%1$d days free, then %2$s</item>
+    </plurals>
+    <string name="iap_trial_cta">TRY FOR FREE</string>
+    <string name="iap_continue">CONTINUE</string>
+    <string name="iap_renewal">Renews automatically until canceled.</string>
+    <string name="iap_sandbox_renewal">Simulated subscription. No charges or renewals.</string>
+    <string name="iap_all">View all plans</string>
+    <string name="iap_less">Show selected plan</string>
+    <string name="iap_terms">Terms of use</string>
+    <string name="iap_restore">Restore</string>
+    <string name="iap_privacy">Privacy policy</string>
+    <string name="iap_demo_month">Premium Monthly</string>
+    <string name="iap_demo_month_price">$2.99 / month</string>
+    <string name="iap_demo_year">Premium Yearly</string>
+    <string name="iap_demo_year_price">$24.99 / year</string>
+</resources>

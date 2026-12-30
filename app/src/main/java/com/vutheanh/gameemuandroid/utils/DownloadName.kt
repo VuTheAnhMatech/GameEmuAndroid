@@ -1,5 +1,6 @@
 package com.vutheanh.gameemuandroid.utils
 
+import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.domain.model.GameDownload
 import com.vutheanh.gameemuandroid.domain.usecase.webHost
 import com.vutheanh.gameemuandroid.emulator.Console
@@ -11,7 +12,7 @@ private val plainName = Regex("""(?i)(?:^|;)\s*filename\s*=\s*(?:"([^"]+)"|([^;]
 
 internal fun isGameFile(name: String): Boolean {
     val ext = name.substringAfterLast('.', "")
-    return ext.equals("zip", true) || Console.forExtension(ext) != null
+    return isSkinFile(name) || ext.equals("zip", true) || Console.forExtension(ext) != null
 }
 
 internal fun downloadRequest(url: String, disposition: String?, size: Long): GameDownload? {

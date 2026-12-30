@@ -1,6 +1,7 @@
 package com.vutheanh.gameemuandroid.data.sdk
 
 import android.content.Context
+import com.vutheanh.gameemuandroid.R
 import com.codez.flowkit.FlowKit
 import com.codez.paymentkit.Consumption
 import com.codez.paymentkit.DeliveryJournal
@@ -14,12 +15,18 @@ import com.codez.paymentkit.StorePurchaseResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.emptyFlow
 
-internal fun paymentConfiguration(@Suppress("UNUSED_PARAMETER") context: Context) = sandboxBilling()
+internal fun paymentConfiguration(context: Context) = sandboxBilling(
+    context.getString(R.string.iap_demo_month), context.getString(R.string.iap_demo_month_price),
+    context.getString(R.string.iap_demo_year), context.getString(R.string.iap_demo_year_price)
+)
 
-internal fun sandboxBilling(): FlowKit.PaymentConfiguration {
+internal fun sandboxBilling(
+    monthly: String = "Premium Monthly", monthlyPrice: String = "$2.99 / month",
+    yearly: String = "Premium Yearly", yearlyPrice: String = "$24.99 / year"
+): FlowKit.PaymentConfiguration {
     val catalog = listOf(
-        PaymentProduct("demo.premium.monthly", "Premium Monthly", "$2.99 / month", ProductType.AUTO_RENEWABLE),
-        PaymentProduct("demo.premium.yearly", "Premium Yearly", "$24.99 / year", ProductType.AUTO_RENEWABLE)
+        PaymentProduct("demo.premium.monthly", monthly, monthlyPrice, ProductType.AUTO_RENEWABLE),
+        PaymentProduct("demo.premium.yearly", yearly, yearlyPrice, ProductType.AUTO_RENEWABLE)
     )
     return FlowKit.PaymentConfiguration.Custom(
         products = catalog.associate { it.id to it.type },
@@ -64,3 +71,6 @@ private class SandboxJournal : DeliveryJournal {
     }
     override suspend fun unfinished() = records.values.filterNot(DeliveryRecord::consumed)
 }
+
+// Only the sandbox simulates an introductory period. It never charges or renews.
+internal fun trialDaysFor(id: String): Int? = if (id == "demo.premium.monthly") 3 else null

@@ -2,7 +2,9 @@ package com.vutheanh.gameemuandroid.data.sdk
 
 import com.vutheanh.gameemuandroid.domain.PaywallSession
 import com.vutheanh.gameemuandroid.domain.ProductChoice
+import com.vutheanh.gameemuandroid.domain.PurchaseLabel
 import com.codez.flowkit.PaywallBinding
+import com.codez.paymentkit.ProductType
 import com.codez.paymentkit.PaymentException
 import com.codez.paymentkit.PaymentKit
 
@@ -14,6 +16,9 @@ internal class SDKPaywallSession(
     override val title = binding.paywall.title
     override val benefits = binding.paywall.benefits.orEmpty()
     override val selectedId = ids.getOrNull(binding.paywall.selectedIndex ?: 0)
+    override val button = binding.paywall.cta?.let { PurchaseLabel(it.text, it.color, it.fontSize) }
+    override val trialButton = binding.paywall.ctaTrial?.let { PurchaseLabel(it.text, it.color, it.fontSize) }
+    override val buttonColors = binding.paywall.colors.orEmpty()
     override val canWatchAd = binding.canWatchAd
     override val watchOnly = binding.paywall.isWatchAdsOnly
     override val busy = binding.isBusy
@@ -23,7 +28,11 @@ internal class SDKPaywallSession(
 
     override suspend fun products(): List<ProductChoice> = try {
         val catalog = payment.products().products.associateBy { it.id }
-        ids.mapNotNull { id -> catalog[id]?.let { ProductChoice(id, it.title, it.displayPrice) } }
+        ids.distinct().mapNotNull { id ->
+            val product = catalog[id]?.takeIf { it.displayPrice.isNotBlank() } ?: return@mapNotNull null
+            ProductChoice(id, product.title, product.displayPrice, product.type == ProductType.AUTO_RENEWABLE,
+                trialDays = trialDaysFor(id))
+        }
     } catch (_: PaymentException) {
         emptyList()
     }

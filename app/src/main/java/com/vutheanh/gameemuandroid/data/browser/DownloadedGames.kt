@@ -1,5 +1,6 @@
 package com.vutheanh.gameemuandroid.data.browser
 
+import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.data.RomFiles
 import com.vutheanh.gameemuandroid.domain.usecase.ImportReport
 import com.vutheanh.gameemuandroid.emulator.Console
@@ -16,6 +17,7 @@ private const val MAX_ARCHIVE = 512 * MIB
 
 internal fun downloadLimit(name: String): Long {
     val ext = name.substringAfterLast('.', "")
+    if (isSkinFile(name)) return com.vutheanh.gameemuandroid.data.skins.MAX_SKIN_BYTES
     if (ext.equals("zip", true)) return MAX_ARCHIVE
     return (Console.forExtension(ext)?.maxMiB ?: throw IOException()) * MIB
 }

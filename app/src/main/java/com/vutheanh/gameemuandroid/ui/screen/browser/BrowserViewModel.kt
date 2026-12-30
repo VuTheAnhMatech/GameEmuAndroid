@@ -40,6 +40,7 @@ internal data class BrowserUiState(
     val query: String = "",
     val page: String? = null,
     val navigation: Long = 0,
+    val historyPaused: Boolean = false,
     val history: List<BrowserVisit> = emptyList(),
     val panel: BrowserPanel? = null,
     val pending: GameDownload? = null,
@@ -86,7 +87,11 @@ internal class BrowserViewModel(private val games: BrowseGames) : ViewModel() {
         state.update { if (it.page == null) it else it.copy(page = url, query = url) }
     }
 
-    fun record(url: String, title: String?) = historyChange { games.visit(url, title) }
+    fun pauseHistory(paused: Boolean) = state.update { it.copy(historyPaused = paused) }
+
+    fun record(url: String, title: String?) {
+        if (!state.value.historyPaused) historyChange { games.visit(url, title) }
+    }
     fun remove(url: String?) = historyChange { games.remove(url) }
 
     private fun historyChange(change: suspend () -> Unit) {

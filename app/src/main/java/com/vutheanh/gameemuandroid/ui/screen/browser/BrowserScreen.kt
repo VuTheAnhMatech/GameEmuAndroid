@@ -4,6 +4,7 @@ import android.text.format.Formatter
 import android.webkit.CookieManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,14 +24,19 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.BrowserVisit
+import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.domain.usecase.webHost
+import com.vutheanh.gameemuandroid.emulator.Console
 import com.vutheanh.gameemuandroid.ui.components.CollectEffects
 import com.vutheanh.gameemuandroid.ui.components.GameHeader
+import com.vutheanh.gameemuandroid.ui.theme.GamePalette
+import com.vutheanh.gameemuandroid.ui.theme.GameShapes
 
 private enum class Shortcut(val label: Int, val url: String, val image: Int) {
     Games(R.string.browser_indie, "https://itch.io/games/tag-homebrew", R.drawable.img_cover_1),
@@ -40,7 +46,7 @@ private enum class Shortcut(val label: Int, val url: String, val image: Int) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun BrowserScreen(viewModel: BrowserViewModel, settings: () -> Unit, library: () -> Unit) {
+internal fun BrowserScreen(viewModel: BrowserViewModel, settings: () -> Unit, skins: (Console) -> Unit, library: () -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val focus = LocalFocusManager.current
@@ -54,7 +60,7 @@ internal fun BrowserScreen(viewModel: BrowserViewModel, settings: () -> Unit, li
     if (state.page == null) {
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
             GameHeader(settings) { BrowserActions(state, viewModel::panel) }
-            BrowserStart(state, viewModel::edit, ::open)
+            BrowserStart(state, viewModel::edit, viewModel::pauseHistory, ::open)
         }
     } else {
         WebPage(state, viewModel)
@@ -69,7 +75,7 @@ internal fun BrowserScreen(viewModel: BrowserViewModel, settings: () -> Unit, li
                 .padding(horizontal = 16.dp).padding(bottom = 16.dp).imePadding()) {
                 when (panel) {
                     BrowserPanel.History -> HistoryPanel(state.history, ::open, viewModel::remove)
-                    BrowserPanel.Downloads -> DownloadsPanel(state.downloads, viewModel) {
+                    BrowserPanel.Downloads -> DownloadsPanel(state.downloads, viewModel, { viewModel.panel(null); skins(it) }) {
                         viewModel.panel(null)
                         library()
                     }
@@ -80,13 +86,13 @@ internal fun BrowserScreen(viewModel: BrowserViewModel, settings: () -> Unit, li
     state.pending?.let { file ->
         AlertDialog(
             onDismissRequest = viewModel::dismiss,
-            title = { Text(stringResource(R.string.browser_prompt)) },
+            title = { Text(stringResource(if (isSkinFile(file.filename)) R.string.skin_download else R.string.browser_prompt)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(file.filename, style = MaterialTheme.typography.titleMedium)
                     Text(webHost(file.url).orEmpty(), color = MaterialTheme.colorScheme.primary)
                     if (file.size > 0) Text(Formatter.formatShortFileSize(context, file.size))
-                    Text(stringResource(R.string.browser_rights))
+                    Text(stringResource(if (isSkinFile(file.filename)) R.string.skin_import_hint else R.string.browser_rights))
                 }
             },
             confirmButton = {
@@ -118,7 +124,9 @@ internal fun BrowserActions(state: BrowserUiState, show: (BrowserPanel) -> Unit)
 internal fun AddressField(query: String, edit: (String) -> Unit, compact: Boolean = false, open: (String) -> Unit) {
     OutlinedTextField(
         value = query, onValueChange = edit, singleLine = true,
-        shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.fillMaxWidth(),
+        shape = GameShapes.pill, modifier = Modifier.fillMaxWidth(),
+        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = GamePalette.edge,
+            unfocusedContainerColor = GamePalette.glass, focusedContainerColor = GamePalette.glass),
         placeholder = { Text(stringResource(R.string.browser_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = if (compact) null else ({ Icon(painterResource(R.drawable.ic_search), null) }),
         trailingIcon = {
@@ -141,10 +149,11 @@ internal fun BrowserVisit.matches(query: String) =
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun BrowserStart(state: BrowserUiState, edit: (String) -> Unit, open: (String) -> Unit) {
+private fun BrowserStart(state: BrowserUiState, edit: (String) -> Unit, pauseHistory: (Boolean) -> Unit,
+                         open: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val term = state.query.trim()
-    val recent = state.history.filter { it.matches(term) }.take(3)
+    val recent = if (state.historyPaused) emptyList() else state.history.filter { it.matches(term) }.take(3)
     val compact = WindowInsets.isImeVisible || term.isNotEmpty()
     LazyColumn(
         Modifier.widthIn(max = 600.dp).fillMaxSize(),
@@ -153,8 +162,12 @@ private fun BrowserStart(state: BrowserUiState, edit: (String) -> Unit, open: (S
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (!compact) item {
-            Icon(painterResource(R.drawable.ic_browser), null, Modifier.size(72.dp), tint = colors.primary)
-            Text(stringResource(R.string.find_game), style = MaterialTheme.typography.headlineSmall)
+            Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                Icon(painterResource(R.drawable.img_parity_browser), null, Modifier.size(96.dp),
+                    tint = if (state.historyPaused) colors.primary else colors.onSurfaceVariant)
+                Text(stringResource(R.string.find_game), style = MaterialTheme.typography.titleLarge)
+            }
         }
         item(key = "address") { AddressField(state.query, edit, open = open) }
         if (term.isNotEmpty() && '.' !in term && ':' !in term) {
@@ -167,22 +180,42 @@ private fun BrowserStart(state: BrowserUiState, edit: (String) -> Unit, open: (S
             }
         }
         if (term.isEmpty()) {
+            item {
+                Surface(checked = state.historyPaused, onCheckedChange = pauseHistory,
+                    shape = MaterialTheme.shapes.large, color = GamePalette.glass, contentColor = colors.onSurface) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(stringResource(R.string.browser_no_log), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(if (state.historyPaused) R.string.browser_no_log_note else R.string.browser_notice),
+                                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        }
+                        Switch(state.historyPaused, onCheckedChange = null)
+                    }
+                }
+            }
             item { SectionTitle(R.string.quick_links) }
-            items(Shortcut.entries) { link ->
-                Surface(onClick = { open(link.url) }, shape = MaterialTheme.shapes.medium,
-                    color = colors.surfaceContainer) {
-                    Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Surface(shape = MaterialTheme.shapes.small) {
-                            Image(painterResource(link.image), null, Modifier.size(70.dp, 46.dp),
-                                contentScale = ContentScale.Crop)
+            item {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val columns = if (maxWidth < 320.dp) 2 else 3
+                    val cardWidth = (maxWidth - 10.dp * (columns - 1)) / columns
+                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp), maxItemsInEachRow = columns) {
+                        Shortcut.entries.forEach { link ->
+                            Surface(onClick = { open(link.url) }, shape = MaterialTheme.shapes.large,
+                                modifier = Modifier.width(cardWidth).heightIn(min = 158.dp),
+                                border = BorderStroke(.75.dp, GamePalette.edge),
+                                color = GamePalette.glass, contentColor = colors.onSurface) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Image(painterResource(link.image), null, Modifier.fillMaxWidth().height(64.dp),
+                                        contentScale = ContentScale.Crop)
+                                    Text(webHost(link.url).orEmpty(), Modifier.padding(top = 12.dp),
+                                        style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(stringResource(link.label), Modifier.padding(6.dp), textAlign = TextAlign.Center,
+                                        style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                                }
+                            }
                         }
-                        Column(Modifier.weight(1f)) {
-                            Text(stringResource(link.label), style = MaterialTheme.typography.titleMedium)
-                            Text(webHost(link.url).orEmpty(), style = MaterialTheme.typography.bodySmall,
-                                color = colors.onSurfaceVariant)
-                        }
-                        Icon(painterResource(R.drawable.ic_chevron_right), null)
                     }
                 }
             }
@@ -190,10 +223,6 @@ private fun BrowserStart(state: BrowserUiState, edit: (String) -> Unit, open: (S
         if (recent.isNotEmpty()) {
             item { SectionTitle(R.string.browser_recent) }
             items(recent) { VisitRow(it, open) }
-        }
-        if (term.isEmpty()) item {
-            Text(stringResource(R.string.browser_notice), style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant)
         }
     }
 }

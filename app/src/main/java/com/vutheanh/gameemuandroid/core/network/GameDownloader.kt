@@ -22,6 +22,7 @@ internal class GameDownloader(
         .followSslRedirects(false)
         .readTimeout(45, TimeUnit.SECONDS)
         .build(),
+    private val allowRedirects: Boolean = true,
     userAgent: () -> String? = { null }
 ) {
     private val browserAgent by lazy(userAgent)
@@ -44,6 +45,7 @@ internal class GameDownloader(
                 val work = async(Dispatchers.IO) {
                     call.execute().use { response ->
                         if (response.isRedirect) {
+                            if (!allowRedirects) throw IOException("Unexpected redirect")
                             val location = response.header("Location") ?: throw IOException()
                             request.url.resolve(location)?.toString() ?: throw IOException()
                         } else {

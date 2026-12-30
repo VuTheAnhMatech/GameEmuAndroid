@@ -1,5 +1,6 @@
 package com.vutheanh.gameemuandroid.ui.components
 
+import android.graphics.Matrix
 import android.graphics.SurfaceTexture
 import android.media.MediaPlayer
 import android.view.Surface
@@ -51,7 +52,12 @@ private class MovieListener(private val view: TextureView, private val movie: In
             try { media.setSurface(surface) } finally { surface.release() }
             media.setVolume(0f, 0f)
             media.isLooping = true
-            media.setOnPreparedListener { if (it === player) it.start() }
+            media.setOnPreparedListener {
+                if (it === player) {
+                    crop(it, view.width, view.height)
+                    it.start()
+                }
+            }
             media.setOnErrorListener { source, _, _ ->
                 if (source === player) release()
                 true
@@ -68,7 +74,17 @@ private class MovieListener(private val view: TextureView, private val movie: In
         if (player != null) view.alpha = 1f
     }
 
-    override fun onSurfaceTextureSizeChanged(texture: SurfaceTexture, width: Int, height: Int) = Unit
+    private fun crop(media: MediaPlayer, width: Int, height: Int) {
+        if (width <= 0 || height <= 0 || media.videoWidth <= 0 || media.videoHeight <= 0) return
+        val ratio = media.videoWidth.toFloat() / media.videoHeight * height / width
+        view.setTransform(Matrix().apply {
+            setScale(maxOf(1f, ratio), maxOf(1f, 1f / ratio), width / 2f, height / 2f)
+        })
+    }
+
+    override fun onSurfaceTextureSizeChanged(texture: SurfaceTexture, width: Int, height: Int) {
+        player?.let { crop(it, width, height) }
+    }
     override fun onSurfaceTextureDestroyed(texture: SurfaceTexture): Boolean {
         release()
         return true

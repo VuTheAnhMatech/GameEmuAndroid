@@ -1,5 +1,7 @@
 package com.vutheanh.gameemuandroid.ui.screen.browser
 
+import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import android.text.format.Formatter
 import android.webkit.CookieManager
 import androidx.compose.foundation.clickable
@@ -82,7 +84,7 @@ internal fun VisitRow(visit: BrowserVisit, open: (String) -> Unit, action: @Comp
 }
 
 @Composable
-internal fun DownloadsPanel(downloads: List<Transfer>, model: BrowserViewModel, library: () -> Unit) {
+internal fun DownloadsPanel(downloads: List<Transfer>, model: BrowserViewModel, skins: (Console) -> Unit, library: () -> Unit) {
     PanelHeading(R.string.browser_downloads, R.string.browser_clear_done,
         downloads.any { !it.active }, model::clearFinished)
     LazyColumn(contentPadding = PaddingValues(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -90,7 +92,7 @@ internal fun DownloadsPanel(downloads: List<Transfer>, model: BrowserViewModel, 
         if (downloads.any(Transfer::active)) item {
             Text(stringResource(R.string.browser_session), style = MaterialTheme.typography.bodySmall)
         }
-        if (downloads.any { it.phase == DownloadPhase.Complete }) item {
+        if (downloads.any { it.phase == DownloadPhase.Complete && !isSkinFile(it.request.filename) }) item {
             AppButton(stringResource(R.string.to_library), library, Modifier.fillMaxWidth(), R.drawable.ic_library)
         }
         items(downloads, key = { it.request.url }) { row ->
@@ -99,6 +101,9 @@ internal fun DownloadsPanel(downloads: List<Transfer>, model: BrowserViewModel, 
                     Text(row.request.filename, style = MaterialTheme.typography.titleMedium)
                     Text(webHost(row.request.url).orEmpty(), style = MaterialTheme.typography.bodySmall)
                     TransferStatus(row)
+                    row.report?.skinSystem?.let { system ->
+                        AppButton(stringResource(R.string.skin_to_list), { skins(system) }, Modifier.fillMaxWidth(), R.drawable.ic_skins)
+                    }
                     if (row.cancellable) {
                         TextButton({ model.cancel(row.request.url) }, Modifier.align(Alignment.End)) {
                             Text(stringResource(R.string.cancel_action))
@@ -137,7 +142,7 @@ private fun TransferStatus(row: Transfer) {
         DownloadPhase.Queued -> Text(stringResource(R.string.browser_queued))
         DownloadPhase.Cancelled -> Text(stringResource(R.string.browser_cancelled))
         DownloadPhase.Failed -> Text(stringResource(if (row.report == null) R.string.browser_failed
-            else R.string.browser_rejected), color = colors.error)
+            else if (isSkinFile(row.request.filename)) R.string.skin_invalid else R.string.browser_rejected), color = colors.error)
         DownloadPhase.Complete -> Text(stringResource(R.string.import_done), color = colors.primary)
     }
     row.report?.let {

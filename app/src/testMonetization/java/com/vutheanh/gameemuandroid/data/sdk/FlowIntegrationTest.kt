@@ -40,6 +40,63 @@ class FlowIntegrationTest {
         override suspend fun showAd(dataType: FlowAdType, position: String) = adCompleted(dataType, result)
     }
 
+    @Test fun paywallDefaultsAndRemoteOverridesUseTheSandboxCatalog() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val presenter = Presenter()
+            FlowKit(presenter, sandboxBilling(), readAsset = { path ->
+                val profile = if (path.startsWith("screens/")) "sandbox" else "monetization"
+                File("src/$profile/assets/$path").readText()
+            }).use { flow ->
+                val access = SDKFeatureAccess(flow)
+                val vip = async { access.authorize(AccessPoint.Upgrade) }
+                runCurrent()
+                val first = SDKPaywallSession(checkNotNull(presenter.presentedPaywall), flow.payment)
+                val plans = first.products()
+                assertEquals("demo.premium.monthly", first.selectedId)
+                assertEquals(listOf(3, null), plans.map { it.trialDays })
+                assertTrue(plans.all { it.recurring && it.price.isNotBlank() })
+                // Optional positions allow dismissal without granting a purchase.
+                first.close()
+                assertTrue(vip.await())
+
+                val settings = async { access.authorize(AccessPoint.SettingsBanner) }
+                runCurrent()
+                assertEquals("IAP02", presenter.presentedPaywall?.paywall?.id)
+                val second = SDKPaywallSession(checkNotNull(presenter.presentedPaywall), flow.payment)
+                assertEquals("demo.premium.yearly", second.selectedId)
+                second.close()
+                assertTrue(settings.await())
+
+                flow.update(AccessPoint.Upgrade.position, """
+                    {"data_types":["iap"],"iap":{"iap_id":"IAP01","data":{
+                      "title":"Custom","benefit":["One","Two"],
+                      "bundle_price":{"select_default":1,"id":["unknown","demo.premium.monthly"]},
+                      "cta":{"text":"Join","font_size":24,"color":"#111111"},
+                      "cta_trial":{"text":"Try"},"creative":{"cta_color":["#112233","#445566"]}
+                    }}}
+                """.trimIndent())
+                val customized = async { access.authorize(AccessPoint.Upgrade) }
+                runCurrent()
+                val custom = SDKPaywallSession(checkNotNull(presenter.presentedPaywall), flow.payment)
+                assertEquals("Custom", custom.title)
+                assertEquals(listOf("One", "Two"), custom.benefits)
+                assertEquals(plans, custom.products())
+                assertEquals("demo.premium.yearly", custom.selectedId)
+                assertEquals("Join", custom.button?.text)
+                assertEquals(24, custom.button?.fontSize)
+                assertEquals("#111111", custom.button?.color)
+                assertEquals("Try", custom.trialButton?.text)
+                assertEquals(listOf("#112233", "#445566"), custom.buttonColors)
+                custom.close()
+                assertTrue(customized.await())
+                assertEquals(RestoreResult.NothingOwned, access.restore())
+            }
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     @Test fun bundledPositionsAndRealFlowKitGates() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         try {

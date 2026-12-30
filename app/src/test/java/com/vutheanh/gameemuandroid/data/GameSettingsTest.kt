@@ -32,6 +32,27 @@ class GameSettingsTest {
         assertFalse(startup.firstOpen.first())
     }
 
+    @Test fun speedPersistsPerSystemIncludingUnlimitedAndSharedGameBoy() = runTest {
+        val store = PreferenceDataStoreFactory.create(scope = backgroundScope) { File(folder.root, "app.preferences_pb") }
+        val settings = GameSettings(StoredGamePreferences(store))
+        settings.setSpeed(Console.GBA, 0)
+        settings.setSpeed(requireNotNull(Console.forExtension("gbc")), 4)
+        settings.finishGuide()
+        val saved = GameSettings(StoredGamePreferences(store)).current()
+        assertEquals(0, saved.speedFor(Console.GBA))
+        assertEquals(4, saved.speedFor(requireNotNull(Console.forExtension("gb"))))
+        assertEquals(1, saved.speedFor(Console.NES))
+        settings.setSpeed(Console.GBA, 1)
+        assertEquals(1, settings.current().speedFor(Console.GBA))
+        assertEquals(4, settings.current().speedFor(Console.GB))
+    }
+
+    @Test fun invalidSpeedsFallBackToNormal() {
+        val invalid = GamePreferences(speeds = mapOf(Console.GBA to -1, Console.NES to 5))
+        assertEquals(1, invalid.speedFor(Console.GBA))
+        assertEquals(GamePreferences(), invalid.checked())
+    }
+
     @Test fun limitsNamesByCodePointAndRejectsControlCharacters() {
         val limit = "🎮".repeat(24)
         assertEquals(limit, playerName(limit))

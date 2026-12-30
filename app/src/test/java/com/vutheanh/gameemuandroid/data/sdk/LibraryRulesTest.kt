@@ -1,5 +1,6 @@
 package com.vutheanh.gameemuandroid.data.sdk
 
+import com.vutheanh.gameemuandroid.emulator.Console
 import com.vutheanh.gameemuandroid.domain.AccessPoint
 import com.vutheanh.gameemuandroid.domain.AccessTier
 import com.vutheanh.gameemuandroid.domain.FeatureAccess
@@ -38,6 +39,42 @@ class LibraryRulesTest {
         assertEquals(listOf(AccessPoint.PremiumGame, AccessPoint.RewardedGame, AccessPoint.FreeGame), calls)
         owned.value = true
         assertEquals(AccessTier.Free, library.badge(1).first())
+    }
+
+    @Test fun skinGroupsRespectAliasesAndUseFlowKitForEveryDecision() = runTest {
+        rules.update(config)
+        rules.update("""{"skins":[
+            {"name":"Nintendo DS","item":[{"no":"1","type":"reward"},{"no":"others","type":"vip"}]},
+            {"name":"Game Boy Color","item":[{"no":"others","type":"free"}]}
+        ]}""")
+        assertEquals(AccessTier.Vip, library.badge(1).first())
+        assertEquals(AccessTier.Reward, library.skinBadge(Console.DS, 1).first())
+        assertEquals(AccessTier.Vip, library.skinBadge(Console.DS, 2).first())
+        assertEquals(AccessTier.Free, library.skinBadge(Console.GB, 2).first())
+        assertEquals(emptyList<AccessPoint>(), calls)
+        rules.update("""{"skins":[{"name":"nds","item":[{"no":"1","type":"free"}]}]}""")
+        assertFalse(library.authorizeSkin(Console.DS, 1))
+        assertFalse(library.authorizeSkin(Console.DS, 2))
+        assertFalse(library.authorizeSkin(Console.GB, 1))
+        assertEquals(listOf(AccessPoint.RewardedSkin, AccessPoint.PremiumSkin, AccessPoint.FreeSkin), calls)
+        owned.value = true
+        assertEquals(AccessTier.Free, library.skinBadge(Console.DS, 2).first())
+        owned.value = false
+        rules.update(null)
+        assertEquals(AccessTier.Free, library.skinBadge(Console.DS, 2).first())
+    }
+
+    @Test fun incompleteGroupsDoNotDiscardValidSiblingsOrOverrideEarlierRules() = runTest {
+        rules.update("""{"skins":[{"name":"GBA","item":[{"no":"others","type":"vip"}]}]}""")
+        rules.update("""{"game_library":[{"name":"All","item":[{"no":"others","type":"reward"}]}],
+            "skins":[{"name":"GBA","item":[{"type":"free"}]},
+            {"name":"Genesis Beta","item":[{"no":"others","type":"reward"}]},
+            {"name":"DS","item":[{"no":"others","type":"vip"}]},
+            {"name":"NDS","item":[{"no":"others","type":"free"}]}]}""")
+        assertEquals(AccessTier.Reward, library.badge(1).first())
+        assertEquals(AccessTier.Vip, library.skinBadge(Console.GBA, 2).first())
+        assertEquals(AccessTier.Reward, library.skinBadge(Console.GENESIS, 1).first())
+        assertEquals(AccessTier.Free, library.skinBadge(Console.DS, 1).first())
     }
 
     @Test fun invalidOverridesKeepLastValidGroupAndRemovalResetsIt() = runTest {

@@ -1,9 +1,13 @@
 package com.vutheanh.gameemuandroid.ui.screen.settings
 
 import android.os.Build
+import androidx.compose.animation.core.*
+import androidx.compose.ui.graphics.graphicsLayer
+import com.vutheanh.gameemuandroid.ui.components.PlayOnTvRow
+import com.vutheanh.gameemuandroid.ui.theme.GameType
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -13,10 +17,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.text.style.TextOverflow
-import com.vutheanh.gameemuandroid.domain.model.GamePreferences
-import com.vutheanh.gameemuandroid.domain.model.playerName
-import com.vutheanh.gameemuandroid.ui.components.profileAvatar
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -25,12 +25,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.RestoreResult
+import com.vutheanh.gameemuandroid.domain.model.GamePreferences
+import com.vutheanh.gameemuandroid.domain.model.playerName
 import com.vutheanh.gameemuandroid.ui.components.AppButton
 import com.vutheanh.gameemuandroid.ui.components.AppButtonStyle
+import com.vutheanh.gameemuandroid.ui.components.GameRow
+import com.vutheanh.gameemuandroid.ui.components.GroupPanel
+import com.vutheanh.gameemuandroid.ui.components.RoundAction
+import com.vutheanh.gameemuandroid.ui.components.gameBackdrop
+import com.vutheanh.gameemuandroid.ui.components.profileAvatar
+import com.vutheanh.gameemuandroid.ui.theme.GamePalette
+import com.vutheanh.gameemuandroid.ui.theme.GameShapes
 import com.vutheanh.gameemuandroid.utils.UrlHelper
 import kotlin.math.roundToInt
 
@@ -51,15 +61,17 @@ internal fun SettingsScreen(viewModel: SettingsViewModel, privacyOptions: @Compo
         }
     }
     panel?.let { current ->
-        ModalBottomSheet(onDismissRequest = close, sheetState = rememberBottomSheetState(
-            initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
-        )) {
+        ModalBottomSheet(onDismissRequest = close, containerColor = GamePalette.sheet, shape = GameShapes.sheet,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            sheetState = rememberBottomSheetState(
+                initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+            )) {
             Column(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 600.dp).fillMaxWidth()
                 .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(current.title), Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-                    IconButton(close) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.back)) }
+                    RoundAction(R.drawable.ic_close, stringResource(R.string.back), onClick = close)
                 }
                 when (current) {
                     SettingsPanel.Profile -> EditProfile(prefs) { name, avatar ->
@@ -83,14 +95,15 @@ internal fun SettingsScreen(viewModel: SettingsViewModel, privacyOptions: @Compo
         }
     }
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.gameBackdrop(),
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.tab_settings)) },
-                navigationIcon = {
-                    IconButton(back) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
-                }
-            )
+            Box(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center) {
+                RoundAction(R.drawable.ic_back, stringResource(R.string.back), Modifier.align(Alignment.CenterStart), back)
+                Text(stringResource(R.string.tab_settings), style = MaterialTheme.typography.titleLarge)
+            }
         }
     ) { insets ->
         Box(
@@ -101,8 +114,9 @@ internal fun SettingsScreen(viewModel: SettingsViewModel, privacyOptions: @Compo
                 modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Surface(onClick = { panel = SettingsPanel.Profile }, shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Surface(onClick = { panel = SettingsPanel.Profile }, shape = GameShapes.panel,
+                    color = GamePalette.glass, contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = BorderStroke(.75.dp, GamePalette.edge)) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         Image(painterResource(profileAvatar(prefs.avatar)), null, Modifier.size(60.dp))
@@ -112,7 +126,7 @@ internal fun SettingsScreen(viewModel: SettingsViewModel, privacyOptions: @Compo
                             Text(stringResource(R.string.profile_edit), color = MaterialTheme.colorScheme.primary,
                                 style = MaterialTheme.typography.labelLarge)
                         }
-                        Icon(painterResource(R.drawable.ic_chevron_right), null)
+                        Icon(painterResource(R.drawable.img_gem_profileedit), null, Modifier.size(24.dp))
                     }
                 }
                 if (uiState.enabled) {
@@ -121,7 +135,7 @@ internal fun SettingsScreen(viewModel: SettingsViewModel, privacyOptions: @Compo
                         CircularProgressIndicator()
                     } else {
                         if (!uiState.premium) {
-                            AppButton(stringResource(R.string.pay_upgrade), viewModel::upgrade, buttonModifier)
+                            PremiumBanner(viewModel::upgrade)
                         }
                         AppButton(
                             stringResource(R.string.pay_restore), viewModel::restore,
@@ -137,16 +151,17 @@ internal fun SettingsScreen(viewModel: SettingsViewModel, privacyOptions: @Compo
                     }
                 }
                 GameControls(prefs, viewModel::edit) { panel = it }
+                GroupPanel { PlayOnTvRow(last = true) }
                 Section(R.string.support_heading) {
                     val subject = stringResource(R.string.app_name)
                     val noEmail = stringResource(R.string.no_email, SUPPORT_EMAIL)
-                    SettingLink(R.string.contact_support) {
+                    GameRow(R.drawable.img_gem_contact, stringResource(R.string.contact_support)) {
                         if (!UrlHelper.sendEmail(context, SUPPORT_EMAIL, subject)) {
                             Toast.makeText(context, noEmail, Toast.LENGTH_LONG).show()
                         }
                     }
-                    SettingLink(R.string.privacy_heading) { panel = SettingsPanel.Privacy }
-                    SettingLink(R.string.terms_heading) { panel = SettingsPanel.Terms }
+                    GameRow(R.drawable.img_gem_privacy, stringResource(R.string.privacy_heading)) { panel = SettingsPanel.Privacy }
+                    GameRow(R.drawable.img_gem_terms, stringResource(R.string.terms_heading), last = true) { panel = SettingsPanel.Terms }
                 }
                 Text(stringResource(R.string.system_settings), style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary)
@@ -206,7 +221,7 @@ private fun EditProfile(prefs: GamePreferences, save: (String, Int) -> Unit) {
                 group.forEach { id ->
                     Surface(selected = avatar == id, onClick = { avatar = id },
                         modifier = Modifier.weight(1f).aspectRatio(1f),
-                        shape = MaterialTheme.shapes.large,
+                        shape = GameShapes.pill,
                         color = if (avatar == id) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh) {
                         Image(painterResource(profileAvatar(id)), stringResource(R.string.avatar_number, id), Modifier.padding(5.dp))
                     }
@@ -221,10 +236,10 @@ private fun EditProfile(prefs: GamePreferences, save: (String, Int) -> Unit) {
 
 @Composable
 private fun PlayerPicker(selected: Int, select: (Int) -> Unit) {
-    Column(Modifier.selectableGroup()) {
+    GroupPanel(Modifier.selectableGroup()) {
         for (number in 1..4) {
             Row(Modifier.fillMaxWidth().selectable(selected == number, role = Role.RadioButton) { select(number) }
-                .heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically) {
+                .heightIn(min = 54.dp).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.player_number, number), Modifier.weight(1f))
                 RadioButton(selected == number, onClick = null)
             }
@@ -236,19 +251,7 @@ private fun PlayerPicker(selected: Int, select: (Int) -> Unit) {
 @Composable
 private fun Section(title: Int, content: @Composable ColumnScope.() -> Unit) {
     Text(stringResource(title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), content = content)
-    }
-}
-
-@Composable
-private fun SettingLink(title: Int, detail: String? = null, click: () -> Unit) {
-    Row(Modifier.clickable(onClick = click).heightIn(min = 54.dp).padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(title), Modifier.weight(1f))
-        if (detail != null) Text(detail, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
-        Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(18.dp))
-    }
+    GroupPanel(content = content)
 }
 
 @Composable
@@ -264,9 +267,10 @@ private fun Toggle(title: Int, checked: Boolean, update: (Boolean) -> Unit) {
 private fun GameControls(prefs: GamePreferences, edit: ((GamePreferences) -> GamePreferences) -> Unit,
                          open: (SettingsPanel) -> Unit) {
     Section(R.string.game_controls) {
-        SettingLink(R.string.touch_controller, stringResource(R.string.player_number, prefs.touchPlayer)) { open(SettingsPanel.Touch) }
-        SettingLink(R.string.physical_controller, stringResource(R.string.player_number, prefs.padPlayer)) { open(SettingsPanel.Pad) }
-        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+        GameRow(R.drawable.img_gem_hold, stringResource(R.string.touch_controller),
+            stringResource(R.string.player_number, prefs.touchPlayer)) { open(SettingsPanel.Touch) }
+        GameRow(R.drawable.img_gem_controllericon, stringResource(R.string.physical_controller),
+            stringResource(R.string.player_number, prefs.padPlayer)) { open(SettingsPanel.Pad) }
         val opacityLabel = stringResource(R.string.controller_opacity)
         val slider = key(prefs.opacity) { rememberSliderState(value = prefs.opacity / 100f) }
         Column(Modifier.padding(horizontal = 16.dp).padding(top = 14.dp)) {
@@ -282,5 +286,28 @@ private fun GameControls(prefs: GamePreferences, edit: ((GamePreferences) -> Gam
         Toggle(R.string.haptics, prefs.buttonHaptics) { on -> edit { it.copy(buttonHaptics = on) } }
         Toggle(R.string.stick_vibration, prefs.stickHaptics) { on -> edit { it.copy(stickHaptics = on) } }
         Toggle(R.string.silent_mode, prefs.respectSilent) { on -> edit { it.copy(respectSilent = on) } }
+    }
+}
+
+@Composable
+private fun PremiumBanner(upgrade: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val title = stringResource(R.string.premium_gaming)
+    val shift = rememberInfiniteTransition(label = "diamond").animateFloat(
+        -3f, 3f, infiniteRepeatable(tween(1450), RepeatMode.Reverse), label = "float")
+    Surface(onClick = upgrade, shape = MaterialTheme.shapes.large, color = GamePalette.warm,
+        border = BorderStroke(1.dp, colors.primary)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(title, style = GameType.action(title), color = GamePalette.light)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.pay_upgrade), Modifier.weight(1f, fill = false),
+                        style = MaterialTheme.typography.labelLarge, color = colors.primary)
+                    Icon(painterResource(R.drawable.img_gem_chevron), null, Modifier.size(16.dp), tint = colors.primary)
+                }
+            }
+            Image(painterResource(R.drawable.img_parity_premium_gem), null,
+                Modifier.size(68.dp, 85.dp).graphicsLayer { translationY = shift.value.dp.toPx() })
+        }
     }
 }

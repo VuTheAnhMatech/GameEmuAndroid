@@ -14,6 +14,9 @@ import com.vutheanh.gameemuandroid.data.sdk.SDKPaywallSession
 import com.vutheanh.gameemuandroid.ui.components.AppButton
 import com.vutheanh.gameemuandroid.ui.components.AppButtonStyle
 import com.vutheanh.gameemuandroid.ui.components.PaywallContent
+import com.vutheanh.gameemuandroid.ui.components.PremiumPaywall
+import com.vutheanh.gameemuandroid.ui.components.PremiumLayout
+import com.vutheanh.gameemuandroid.ui.theme.LibraryTheme
 import com.codez.adkit.AdKit
 import com.codez.adkit.AdResult
 import com.codez.adkit.ShowOptions
@@ -24,10 +27,16 @@ import com.codez.flowkit.ui.PaywallScreen
 import com.codez.paymentkit.PaymentKit
 import kotlinx.coroutines.launch
 
-private class Paywall(override val id: String, private val payment: () -> PaymentKit) : PaywallScreen {
+internal class Paywall(private val layout: PremiumLayout, private val payment: () -> PaymentKit) : PaywallScreen {
+    override val id = layout.name
+
     @Composable
     override fun Content(binding: PaywallBinding) {
-        PaywallContent(remember(binding) { SDKPaywallSession(binding, payment()) })
+        val session = remember(binding) { SDKPaywallSession(binding, payment()) }
+        LibraryTheme {
+            if (binding.paywall.isDialog) PaywallContent(session)
+            else PremiumPaywall(layout, session)
+        }
     }
 }
 
@@ -38,7 +47,7 @@ internal class SdkPresenter(
     private val ads: AdKit,
     private val maxPositions: Map<String, Set<String>>,
     payment: () -> PaymentKit
-) : FlowKitPresenter(Paywall("IAP01", payment), Paywall("IAP02", payment)), AppPresenter {
+) : FlowKitPresenter(Paywall(PremiumLayout.IAP01, payment), Paywall(PremiumLayout.IAP02, payment)), AppPresenter {
     override suspend fun startAds() {
         ads.start()
     }

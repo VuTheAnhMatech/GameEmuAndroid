@@ -2,8 +2,6 @@ package com.vutheanh.gameemuandroid.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,7 +13,7 @@ import com.vutheanh.gameemuandroid.R
 @Composable
 internal fun GameHeader(settings: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp).heightIn(min = 64.dp),
+        Modifier.fillMaxWidth().padding(start = 18.dp, end = 14.dp).heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.weight(1f)) {
@@ -23,8 +21,6 @@ internal fun GameHeader(settings: () -> Unit, actions: @Composable RowScope.() -
                 Modifier.widthIn(max = 218.dp).fillMaxWidth())
         }
         actions()
-        IconButton(settings) {
-            Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.tab_settings))
-        }
+        RoundAction(R.drawable.img_gem_settings, stringResource(R.string.tab_settings), onClick = settings)
     }
 }

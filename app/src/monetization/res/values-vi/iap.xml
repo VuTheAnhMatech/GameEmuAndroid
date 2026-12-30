@@ -1,0 +1,27 @@
+<resources>
+    <string name="iap_title_one">NÂNG CẤP PREMIUM</string>
+    <string name="iap_title_two">MỞ KHÓA TÍNH NĂNG PREMIUM</string>
+    <string name="iap_gameplay">Chơi game không giới hạn</string>
+    <string name="iap_speed">Tua nhanh và chỉnh tốc độ</string>
+    <string name="iap_save">Lưu và tải nhanh</string>
+    <string name="iap_skins">Hệ máy và skin tay cầm</string>
+    <string name="iap_noads">Không quảng cáo</string>
+    <string name="iap_trial">Bật dùng thử miễn phí</string>
+    <string name="iap_trial_enabled">Đã bật dùng thử miễn phí</string>
+    <plurals name="iap_trial_days">
+        <item quantity="other">Miễn phí %1$d ngày, sau đó %2$s</item>
+    </plurals>
+    <string name="iap_trial_cta">Dùng thử miễn phí</string>
+    <string name="iap_continue">Tiếp tục</string>
+    <string name="iap_renewal">Gói tự động gia hạn cho đến khi bạn hủy.</string>
+    <string name="iap_sandbox_renewal">Gói mô phỏng, không thu phí hay gia hạn.</string>
+    <string name="iap_all">Xem tất cả gói</string>
+    <string name="iap_less">Chỉ hiện gói đã chọn</string>
+    <string name="iap_terms">Điều khoản</string>
+    <string name="iap_restore">Khôi phục</string>
+    <string name="iap_privacy">Quyền riêng tư</string>
+    <string name="iap_demo_month">Gói tháng</string>
+    <string name="iap_demo_month_price">2,99 USD/tháng</string>
+    <string name="iap_demo_year">Gói năm</string>
+    <string name="iap_demo_year_price">24,99 USD/năm</string>
+</resources>

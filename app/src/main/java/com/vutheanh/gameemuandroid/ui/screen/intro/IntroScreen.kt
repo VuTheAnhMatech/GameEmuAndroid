@@ -3,6 +3,10 @@ package com.vutheanh.gameemuandroid.ui.screen.intro
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import com.vutheanh.gameemuandroid.ui.components.GlowAction
+import com.vutheanh.gameemuandroid.ui.components.gameBackdrop
+import com.vutheanh.gameemuandroid.ui.theme.GamePalette
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -54,7 +58,8 @@ internal fun IntroScreen(viewModel: IntroViewModel, onFinished: () -> Unit) {
     }
     BackHandler(index > 0) { go(index - 1) }
 
-    Scaffold { insets ->
+    Scaffold(Modifier.gameBackdrop(), containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0f),
+        contentColor = MaterialTheme.colorScheme.onSurface) { insets ->
         Column(Modifier.fillMaxSize().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -74,8 +79,15 @@ internal fun IntroScreen(viewModel: IntroViewModel, onFinished: () -> Unit) {
                 BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 22.dp), contentAlignment = Alignment.Center) {
                     val wide = maxWidth >= 620.dp && maxHeight < 500.dp
                     val art: @Composable () -> Unit = {
-                        if (page.movie == 0) ConsoleGrid(state.console, wide, viewModel::select)
-                        else IntroVideo(page.movie, page.image, pageIndex == pager.settledPage,
+                        if (page.movie == 0) {
+                            Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge)) {
+                                IntroVideo(R.raw.intro_1, R.drawable.img_intro_1, pageIndex == pager.settledPage,
+                                    Modifier.matchParentSize())
+                                Box(Modifier.background(GamePalette.canvas.copy(.76f)).padding(12.dp)) {
+                                    ConsoleGrid(state.console, wide, viewModel::select)
+                                }
+                            }
+                        } else IntroVideo(page.movie, page.image, pageIndex == pager.settledPage,
                             Modifier.fillMaxWidth().aspectRatio(1.44f).clip(MaterialTheme.shapes.extraLarge))
                     }
                     val description: @Composable () -> Unit = {
@@ -99,11 +111,10 @@ internal fun IntroScreen(viewModel: IntroViewModel, onFinished: () -> Unit) {
                     }
                 }
             }
-            Button(onClick = { if (last) viewModel.finish() else go(index + 1) },
-                modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp).heightIn(min = 54.dp),
-                enabled = !state.saving && !pager.isScrollInProgress) {
-                Text(stringResource(if (last) R.string.intro_start else R.string.guide_next))
-            }
+            GlowAction(stringResource(if (last) R.string.intro_start else R.string.guide_next),
+                { if (last) viewModel.finish() else go(index + 1) },
+                Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(20.dp),
+                enabled = !state.saving && !pager.isScrollInProgress)
         }
     }
 }
@@ -121,11 +132,14 @@ private fun ConsoleGrid(selected: Console, wide: Boolean, select: (Console) -> U
                     val active = selected == console
                     Surface(selected = active, onClick = { select(console) }, modifier = Modifier.weight(1f),
                         shape = MaterialTheme.shapes.large,
-                        color = if (active) colors.primary else colors.surfaceContainerHigh,
-                        contentColor = if (active) colors.onPrimary else colors.onSurface) {
+                        border = androidx.compose.foundation.BorderStroke(if (active) 2.dp else 1.dp,
+                            if (active) colors.primary else GamePalette.edge),
+                        color = if (active) colors.primaryContainer else GamePalette.sheet.copy(.72f),
+                        contentColor = if (active) colors.primary else colors.onSurface) {
                         Column(Modifier.padding(vertical = if (wide) 6.dp else 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             Image(painterResource(consoleArt(console)), null, Modifier.size(if (wide) 44.dp else 56.dp))
-                            Text(if (console == Console.GB) "GB / GBC" else console.name, style = MaterialTheme.typography.labelLarge)
+                            Text(if (console == Console.GB) stringResource(R.string.intro_gb) else console.name,
+                                style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
                         }
                     }
                 }

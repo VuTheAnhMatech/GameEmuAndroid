@@ -113,6 +113,7 @@ android {
         }
         buildTypes.getByName(variant).manifestPlaceholders["admobAppId"] = appId
         sources.manifest.srcFile("src/monetization/AndroidManifest.xml")
+        sources.res.directories.add("src/monetization/res")
         sources.kotlin.directories.addAll(listOf("src/monetization/java", "src/$profile/java"))
         sources.assets.directories.addAll(listOf("src/monetization/assets", assets.path))
         if (debug) sourceSets.getByName("testDebug").kotlin.directories.add("src/testMonetization/java")
@@ -155,6 +156,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.datastore.preferences)

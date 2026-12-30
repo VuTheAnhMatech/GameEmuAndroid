@@ -22,6 +22,7 @@ internal class StoredGamePreferences(private val store: DataStore<Preferences>) 
     private val favorite = stringPreferencesKey("intro_console")
     private val intro = booleanPreferencesKey("intro_complete")
     private val guide = booleanPreferencesKey("guide_complete")
+    private val speeds = Console.entries.associateWith { intPreferencesKey("speed_" + it.name) }
     private val defaults = GamePreferences()
 
     private fun read(p: Preferences) = GamePreferences(
@@ -35,7 +36,8 @@ internal class StoredGamePreferences(private val store: DataStore<Preferences>) 
         stickHaptics = p[stick] ?: defaults.stickHaptics,
         favorite = Console.entries.find { it.name == p[favorite] } ?: defaults.favorite,
         introComplete = p[intro] ?: false,
-        guideComplete = p[guide] ?: false
+        guideComplete = p[guide] ?: false,
+        speeds = speeds.mapNotNull { (console, key) -> p[key]?.let { console to it } }.toMap()
     ).checked()
 
     override val values = store.data.map(::read).distinctUntilChanged().catch {
@@ -56,6 +58,10 @@ internal class StoredGamePreferences(private val store: DataStore<Preferences>) 
             p[favorite] = next.favorite.name
             p[intro] = next.introComplete
             p[guide] = next.guideComplete
+            speeds.forEach { (console, key) ->
+                val speed = next.speeds[console]
+                if (speed == null) p.remove(key) else p[key] = speed
+            }
         }
     }
 }

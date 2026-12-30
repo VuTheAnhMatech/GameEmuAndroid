@@ -9,6 +9,7 @@ import com.vutheanh.gameemuandroid.ui.screen.player.PlayerViewModel
 import com.vutheanh.gameemuandroid.ui.screen.settings.SettingsViewModel
 import com.vutheanh.gameemuandroid.ui.screen.splash.SplashViewModel
 import com.vutheanh.gameemuandroid.utils.AppInfo
+import com.vutheanh.gameemuandroid.ui.screen.skins.SkinsViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -41,9 +42,11 @@ internal val browserModule = module {
     viewModelOf(::BrowserViewModel)
 }
 
+internal val skinsModule = module { viewModelOf(::SkinsViewModel) }
+
 internal val playerModule = module {
     single { PlayerSessionFactory(androidContext()) }
     viewModelOf(::PlayerViewModel)
 }
 
-internal val featureModules = listOf(splashModule, introModule, mainModule, settingsModule, homeModule, browserModule, playerModule)
+internal val featureModules = listOf(splashModule, introModule, mainModule, settingsModule, homeModule, browserModule, skinsModule, playerModule)

@@ -164,6 +164,9 @@ internal fun WebPage(state: BrowserUiState, model: BrowserViewModel) {
                 Icon(painterResource(R.drawable.ic_reload), stringResource(R.string.browser_reload))
             }
         }
+        if (state.historyPaused) Text(stringResource(R.string.browser_paused),
+            Modifier.align(Alignment.CenterHorizontally), style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.primary)
         if (!session.failed && session.loading in 1..99) {
             LinearProgressIndicator({ session.loading / 100f }, Modifier.fillMaxWidth())
         }

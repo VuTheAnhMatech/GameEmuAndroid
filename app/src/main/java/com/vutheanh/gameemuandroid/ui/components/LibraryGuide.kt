@@ -1,6 +1,10 @@
 package com.vutheanh.gameemuandroid.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import com.vutheanh.gameemuandroid.ui.theme.GamePalette
+import com.vutheanh.gameemuandroid.ui.theme.GameShapes
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -30,6 +34,7 @@ import com.vutheanh.gameemuandroid.R
 internal enum class GuideTarget(val title: Int, val hint: Int) {
     Import(R.string.import_rom, R.string.guide_import),
     Add(R.string.add_game, R.string.guide_add),
+    Skins(R.string.tab_skins, R.string.guide_skins),
     Browser(R.string.tab_browser, R.string.guide_browser),
     Help(R.string.tutorial, R.string.guide_help)
 }
@@ -130,7 +135,8 @@ internal fun GameTutorial(close: () -> Unit, browse: () -> Unit, files: () -> Un
     var index by rememberSaveable { mutableIntStateOf(0) }
     val page = instructions[index]
     val last = index == instructions.lastIndex
-    ModalBottomSheet(onDismissRequest = close, sheetState = rememberBottomSheetState(
+    ModalBottomSheet(onDismissRequest = close, containerColor = GamePalette.sheet,
+        contentColor = MaterialTheme.colorScheme.onSurface, shape = GameShapes.sheet, sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))) {
         Column(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 540.dp).fillMaxWidth()
             .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 20.dp),
@@ -154,11 +160,20 @@ internal fun GameTutorial(close: () -> Unit, browse: () -> Unit, files: () -> Un
                 }
             }
             Text(stringResource(page.title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            Text(stringResource(page.body), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            if (!last) Button({ index++ }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.guide_next)) }
+            Row(Modifier.fillMaxWidth().background(GamePalette.glass, MaterialTheme.shapes.large).padding(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.drawable.img_parity_bot), null, Modifier.size(60.dp))
+                Text(stringResource(page.body), color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium)
+            }
+            if (!last) GlowAction(stringResource(R.string.guide_next), { index++ }, Modifier.fillMaxWidth())
             AppButton(stringResource(if (last) R.string.import_rom else R.string.find_game),
                 if (last) files else browse, Modifier.fillMaxWidth(), icon = page.icon, style = AppButtonStyle.Secondary)
-            TextButton(replay) { Text(stringResource(R.string.tutorial_replay)) }
+            TextButton(replay) {
+                Icon(painterResource(R.drawable.ic_help), null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.tutorial_replay))
+            }
         }
     }
 }

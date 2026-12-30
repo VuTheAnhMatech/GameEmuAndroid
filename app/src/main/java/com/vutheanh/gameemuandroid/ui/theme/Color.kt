@@ -148,3 +148,17 @@ internal val LibraryColors = DarkColors.copy(
     surfaceContainer = Color(0xFF212228),
     surfaceContainerHigh = Color(0xFF2B2C32)
 )
+
+internal object GamePalette {
+    val warm = Color(0xFF221801)
+    val canvas = Color(0xFF11100E)
+    val sheet = Color(0xFF17181C)
+    val glass = Color.White.copy(alpha = .065f)
+    val edge = Color.White.copy(alpha = .16f)
+    val divider = Color.White.copy(alpha = .075f)
+    val ink = Color(0xFF442508)
+    val amber = Color(0xFFFFA71C)
+    val light = Color(0xFFFFF2A8)
+    val card = Color(0xFF161514)
+    val glows = listOf(Color(0xFFFFCF5F), Color(0xC7018DFF), Color(0xC7FF5F97))
+}

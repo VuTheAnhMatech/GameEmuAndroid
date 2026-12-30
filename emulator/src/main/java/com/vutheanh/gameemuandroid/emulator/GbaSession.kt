@@ -52,6 +52,9 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
     private val stylus = AtomicInteger(-1)
     private val bounds = Rect()
     private var surface: SurfaceHolder? = null
+    private var lowerSurface: SurfaceHolder? = null
+    private var splitScreens = false
+    private val source = Rect()
     private var audio: AudioTrack? = null
     private var active = false
     private var running = false
@@ -111,13 +114,17 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         stylus.set(if (x in 0..255 && y in 0..191) y * 256 + x else -1)
     }
 
-    fun attach(holder: SurfaceHolder) = worker.execute {
-        surface = holder
+    fun attach(holder: SurfaceHolder, split: Boolean = false, lower: Boolean = false) = worker.execute {
+        if (lower) lowerSurface = holder else {
+            surface = holder
+            splitScreens = split
+        }
         draw()
         reconcile()
     }
 
     fun detach(holder: SurfaceHolder) = worker.execute {
+        if (lowerSurface === holder) lowerSurface = null
         if (surface === holder) {
             surface = null
             reconcile()
@@ -278,11 +285,19 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
     private fun draw() {
         val holder = surface ?: return
         val current = bitmap ?: return
+        if (splitScreens && console == Console.DS) {
+            drawScreen(holder, current, 0, current.height / 2)
+            lowerSurface?.let { drawScreen(it, current, current.height / 2, current.height) }
+        } else drawScreen(holder, current, 0, current.height)
+    }
+
+    private fun drawScreen(holder: SurfaceHolder, current: Bitmap, top: Int, bottom: Int) {
         if (holder.surface?.isValid != true) return
         val canvas = holder.lockCanvas() ?: return
         try {
             bounds.set(0, 0, canvas.width, canvas.height)
-            canvas.drawBitmap(current, null, bounds, null)
+            source.set(0, top, current.width, bottom)
+            canvas.drawBitmap(current, source, bounds, null)
         } finally {
             holder.unlockCanvasAndPost(canvas)
         }

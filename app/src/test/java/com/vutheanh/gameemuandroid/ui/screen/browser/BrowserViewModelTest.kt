@@ -91,6 +91,17 @@ class BrowserViewModelTest {
         assertEquals(DownloadPhase.Complete, model.uiState.value.downloads.first().phase)
     }
 
+    @Test fun pausingHistorySkipsNewVisitsAndKeepsEarlierOnes() = runTest(dispatcher) {
+        model.record("https://one.test", null)
+        model.pauseHistory(true)
+        model.start()
+        model.record("https://two.test", null)
+        model.pauseHistory(false)
+        model.record("https://three.test", null)
+        runCurrent()
+        assertEquals(listOf("one.test", "three.test"), repo.visits.map { it.title })
+    }
+
     @Test fun omitsSensitiveVisits() = runTest(dispatcher) {
         model.record("https://example.test/?access_token=secret", "Private")
         model.record("https://example.test/#secret", "Private")

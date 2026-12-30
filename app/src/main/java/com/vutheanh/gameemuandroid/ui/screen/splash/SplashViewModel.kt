@@ -24,8 +24,9 @@ internal class SplashViewModel(
     init {
         viewModelScope.launch {
             prepareApp()
-            access.authorize(AccessPoint.Intro) // Optional presentation, never block app entry.
-            _uiState.value = SplashUiState(isReady = true, showIntro = !settings.current().introComplete)
+            val onboarding = !settings.current().introComplete
+            access.authorize(if (onboarding) AccessPoint.Intro else AccessPoint.ReopenApp)
+            _uiState.value = SplashUiState(isReady = true, showIntro = onboarding)
         }
     }
 }

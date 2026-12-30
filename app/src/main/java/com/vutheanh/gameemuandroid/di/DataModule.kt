@@ -1,6 +1,9 @@
 package com.vutheanh.gameemuandroid.di
 
 import android.webkit.WebSettings
+import com.vutheanh.gameemuandroid.data.skins.LocalSkinRepository
+import com.vutheanh.gameemuandroid.domain.repository.SkinRepository
+import com.vutheanh.gameemuandroid.domain.usecase.GameSkins
 import androidx.room.Room
 import com.vutheanh.gameemuandroid.data.StoredGamePreferences
 import com.vutheanh.gameemuandroid.domain.repository.GamePreferencesRepository
@@ -43,12 +46,15 @@ import retrofit2.Retrofit
 /** Repo và service dùng chung cho nhiều tính năng. Mỗi thứ khai báo đúng một lần, ở đây. */
 internal val dataModule = module {
     single { AppInfo(androidContext()) }
-    single { FileCartridgeRepository(androidContext()) }
+    single { FileCartridgeRepository(androidContext(), get()) }
     single<CartridgeRepository> { get<FileCartridgeRepository>() }
+    single { LocalSkinRepository(androidContext(), get()) }
+    single<SkinRepository> { get<LocalSkinRepository>() }
+    factory { GameSkins(get()) }
     single<BrowserRepository> {
         val context = androidContext()
         val downloader = GameDownloader { WebSettings.getDefaultUserAgent(context) }
-        LocalBrowserRepository(context, get(), get(), downloader)
+        LocalBrowserRepository(context, get(), get(), downloader, get())
     }
     factory { BrowseGames(get()) }
     factory { OpenCartridgeUseCase(get()) }

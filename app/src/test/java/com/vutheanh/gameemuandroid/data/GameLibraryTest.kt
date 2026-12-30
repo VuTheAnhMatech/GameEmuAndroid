@@ -17,12 +17,24 @@ class GameLibraryTest {
         override fun remember(cart: Cartridge) = error("unexpected launch")
         override suspend fun remove(ids: Set<String>) = error("unexpected removal")
         override suspend fun editSave(id: String, slot: Long, name: String?) = error("unexpected edit")
-        override suspend fun importRom(source: String) = when (source) {
+        override suspend fun importFile(source: String) = when (source) {
             "invalid" -> throw IOException()
             "denied" -> throw SecurityException()
-            "duplicate" -> false
-            else -> true
+            "duplicate" -> ImportReport(duplicates = 1)
+            "pack.zip" -> ImportReport(added = 2, duplicates = 1, rejected = 1)
+            "skin" -> ImportReport(added = 1, skinsAdded = 1, skinSystem = com.vutheanh.gameemuandroid.emulator.Console.GBA)
+            else -> ImportReport(added = 1)
         }
+    }
+
+    @Test fun mixedImportCountsEntriesRatherThanArchives() = runTest {
+        val report = GameLibrary(repository).importFiles(listOf("skin", "pack.zip", "rom", "invalid")) {}
+        assertEquals(4, report.added)
+        assertEquals(3, report.gamesAdded)
+        assertEquals(1, report.skinsAdded)
+        assertEquals(1, report.duplicates)
+        assertEquals(2, report.rejected)
+        assertEquals(com.vutheanh.gameemuandroid.emulator.Console.GBA, report.skinSystem)
     }
 
     @Test fun importContinuesAfterInvalidOrInaccessibleDocuments() = runTest {

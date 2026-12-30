@@ -11,7 +11,9 @@ internal data class LibraryGame(
     val lastPlayed: Long,
     val saves: List<GameSave>
 ) {
-    val resumeSlot get() = saves.firstOrNull()?.slot
+    // A manual or quick save is an explicit choice in History, never the implicit resume target.
+    val resumeSave get() = saves.firstOrNull { it.automatic } ?: saves.firstOrNull { it.slot == -1L }
+    val resumeSlot get() = resumeSave?.slot
 }
 
 internal data class GameSave(
@@ -21,4 +23,10 @@ internal data class GameSave(
     val thumbnail: File?
 ) {
     val automatic get() = slot == 0L
+    val quick get() = slot == QUICK_SLOT
+
+    companion object {
+        // Separate from the legacy (-1), automatic (0) and timestamp-based manual slots.
+        const val QUICK_SLOT = Long.MAX_VALUE
+    }
 }

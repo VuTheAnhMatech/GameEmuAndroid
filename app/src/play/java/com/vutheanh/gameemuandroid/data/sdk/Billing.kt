@@ -15,3 +15,6 @@ internal fun paymentConfiguration(context: Context): FlowKit.PaymentConfiguratio
         basePlanIds = plans.keys().asSequence().associateWith { plans.getString(it) }
     )
 }
+
+// Current PaymentKit checks out the base plan only, without an introductory offer token.
+internal fun trialDaysFor(@Suppress("UNUSED_PARAMETER") id: String): Int? = null

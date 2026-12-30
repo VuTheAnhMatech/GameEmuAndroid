@@ -4,18 +4,24 @@ import android.content.Context
 import android.provider.OpenableColumns
 import android.util.AtomicFile
 import androidx.core.net.toUri
+import com.vutheanh.gameemuandroid.data.browser.downloadLimit
+import com.vutheanh.gameemuandroid.data.browser.importDownloaded
+import com.vutheanh.gameemuandroid.data.skins.LocalSkinRepository
+import com.vutheanh.gameemuandroid.data.skins.copySkin
 import com.vutheanh.gameemuandroid.domain.model.Cartridge
+import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.domain.repository.CartridgeRepository
+import com.vutheanh.gameemuandroid.domain.usecase.ImportReport
 import com.vutheanh.gameemuandroid.emulator.Console
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.security.MessageDigest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-internal class FileCartridgeRepository(private val context: Context) : CartridgeRepository {
+internal class FileCartridgeRepository(private val context: Context, private val skins: LocalSkinRepository) : CartridgeRepository {
     private val files = context.filesDir
     internal val library = RomFiles(files)
     override suspend fun list() = withContext(Dispatchers.IO) { library.list() }
@@ -28,7 +34,7 @@ internal class FileCartridgeRepository(private val context: Context) : Cartridge
         library.editSave(id, slot, name)
     }
 
-    override suspend fun importRom(source: String): Boolean = withContext(Dispatchers.IO) {
+    override suspend fun importFile(source: String): ImportReport = withContext(Dispatchers.IO) {
         val uri = source.toUri()
         if (uri.scheme != "content") throw IOException()
         val resolver = context.contentResolver
@@ -38,8 +44,30 @@ internal class FileCartridgeRepository(private val context: Context) : Cartridge
                 val index = it.getColumnIndex(column)
                 if (index >= 0 && it.moveToFirst()) it.getString(index) else null
             } ?: uri.lastPathSegment.orEmpty()
-            resolver.openInputStream(uri)?.use { library.add(name, it) } ?: throw IOException()
+            val skin = isSkinFile(name)
+            val limit = downloadLimit(name)
+            val input = resolver.openInputStream(uri) ?: throw IOException()
+            input.use {
+                if (!skin && !name.endsWith(".zip", true)) {
+                    if (library.add(name, input)) ImportReport(added = 1) else ImportReport(duplicates = 1)
+                } else {
+                    // ZipFile needs random access. Never use the provider's display name as a path.
+                    val archive = File.createTempFile("import-", ".part", context.cacheDir)
+                    try {
+                        archive.outputStream().use { output -> input.copySkin(output, limit) }
+                        if (skin) {
+                            val result = skins.install(archive)
+                            if (result.duplicate) ImportReport(duplicates = 1, skinSystem = result.skin.system)
+                            else ImportReport(added = 1, skinsAdded = 1, skinSystem = result.skin.system)
+                        } else library.importDownloaded(archive, name)
+                    } finally {
+                        archive.delete()
+                    }
+                }
+            }
         } catch (error: IllegalArgumentException) {
+            throw IOException(error)
+        } catch (error: android.database.SQLException) {
             throw IOException(error)
         } catch (error: UnsupportedOperationException) {
             throw IOException(error)

@@ -1,5 +1,6 @@
 package com.vutheanh.gameemuandroid.data.browser
 
+import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -18,7 +19,8 @@ import java.io.IOException
 internal class LocalBrowserRepository(
     private val context: Context, store: DataStore<Preferences>,
     private val cartridges: FileCartridgeRepository,
-    private val downloader: GameDownloader
+    private val downloader: GameDownloader,
+    private val skins: com.vutheanh.gameemuandroid.data.skins.LocalSkinRepository
 ) : BrowserRepository {
     private val visits = BrowserHistory(store)
     // One repository per process. Clean incomplete transfers left by process death.
@@ -46,7 +48,11 @@ internal class LocalBrowserRepository(
             }
             ensureActive()
             try {
-                cartridges.library.importDownloaded(temp, request.filename)
+                if (isSkinFile(request.filename)) {
+                    val result = skins.install(temp)
+                    if (result.duplicate) ImportReport(duplicates = 1, skinSystem = result.skin.system)
+                    else ImportReport(added = 1, skinsAdded = 1, skinSystem = result.skin.system)
+                } else cartridges.library.importDownloaded(temp, request.filename)
             } catch (_: IOException) {
                 ImportReport(rejected = 1)
             }

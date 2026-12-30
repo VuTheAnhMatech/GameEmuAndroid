@@ -1,7 +1,5 @@
 package com.vutheanh.gameemuandroid.ui.screen.player
 
-import com.vutheanh.gameemuandroid.domain.model.GamePreferences
-import com.vutheanh.gameemuandroid.domain.usecase.GameSettings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vutheanh.gameemuandroid.R
@@ -9,24 +7,27 @@ import com.vutheanh.gameemuandroid.domain.AccessPoint
 import com.vutheanh.gameemuandroid.domain.FeatureAccess
 import com.vutheanh.gameemuandroid.domain.GameLibraryAccess
 import com.vutheanh.gameemuandroid.domain.model.GameCheat
+import com.vutheanh.gameemuandroid.domain.model.GamePreferences
+import com.vutheanh.gameemuandroid.domain.model.GameSave
 import com.vutheanh.gameemuandroid.domain.model.LibraryGame
+import com.vutheanh.gameemuandroid.domain.usecase.GameLibrary
+import com.vutheanh.gameemuandroid.domain.usecase.GameSettings
+import com.vutheanh.gameemuandroid.domain.usecase.OpenCartridgeUseCase
 import com.vutheanh.gameemuandroid.domain.usecase.PlayerTools
 import com.vutheanh.gameemuandroid.domain.usecase.activeCodes
-import com.vutheanh.gameemuandroid.emulator.Key
-import com.vutheanh.gameemuandroid.domain.usecase.GameLibrary
-import com.vutheanh.gameemuandroid.domain.usecase.OpenCartridgeUseCase
 import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.emulator.Key
 import com.vutheanh.gameemuandroid.ui.components.CartridgeEvent
 import com.vutheanh.gameemuandroid.ui.components.PlayerSessionFactory
+import java.io.IOException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.IOException
 
-internal enum class PlayerPanel { Game, Pause, History, Speed, Restart, Cheats, Hold }
+internal enum class PlayerPanel { Game, Pause, History, Speed, Restart, Cheats, Hold, Skins }
 
 internal data class PlayerUiState(
     val game: LibraryGame? = null,
@@ -59,6 +60,42 @@ internal class PlayerViewModel(
     val effects = messages.receiveAsFlow()
     val session = sessions.create { event -> viewModelScope.launch { onEvent(event) } }
     private var started = false
+    private var parked = false
+
+    // This ViewModel stays attached to its saved Player entry. No second native owner.
+    fun park(): Boolean {
+        val state = uiState.value
+        if (state.panel != PlayerPanel.Pause || state.busy || !state.playing) return false
+        parked = true
+        session.setActive(false)
+        return true
+    }
+
+    private suspend fun allowedSpeed(rate: Int, current: Int = 1): Int {
+        if (rate == 1 || rate == current || access.authorize(AccessPoint.FastForward)) return rate
+        messages.trySend(R.string.pay_required)
+        return 1
+    }
+
+    private fun returnToGame(id: String) {
+        parked = false
+        perform(AccessPoint.Resume) {
+            val before = uiState.value
+            val latest = games.game(id)
+            val prefs = settings.current()
+            val codes = tools.read(id, before.console)
+            val rate = prefs.speedFor(before.console)
+            val speed = allowedSpeed(rate, before.speed)
+            if (before.codes != codes && !session.setCodes(codes.activeCodes())) {
+                messages.trySend(R.string.cheat_error)
+                _uiState.update { it.copy(busy = false) }
+                return@perform
+            }
+            session.setSpeed(speed)
+            _uiState.update { it.copy(game = latest, preferences = prefs, speed = speed,
+                codes = codes, busy = false, panel = PlayerPanel.Game) }
+        }
+    }
 
     private fun onEvent(event: CartridgeEvent) {
         when (event) {
@@ -95,16 +132,17 @@ internal class PlayerViewModel(
         it.copy(playing = false, busy = false, failure = reason, panel = PlayerPanel.Game)
     }
 
-    fun start(id: String, slot: Long?, speed: Int) {
+    fun start(id: String, requestedSlot: Long?, restoring: Boolean) {
+        if (parked) return returnToGame(id)
         if (started) return
         started = true
         _uiState.update { it.copy(busy = true) }
         viewModelScope.launch {
             try {
                 val game = games.game(id)
+                val slot = if (restoring) game.resumeSlot ?: requestedSlot else requestedSlot
                 if (!library.authorize(game.position) || !access.authorize(AccessPoint.PlayingGame) ||
-                    (slot != null && !access.authorize(AccessPoint.HistoryState)) ||
-                    (speed != 1 && !access.authorize(AccessPoint.FastForward))) {
+                    (slot != null && !access.authorize(AccessPoint.HistoryState))) {
                     fail(R.string.pay_required)
                     return@launch
                 }
@@ -120,6 +158,7 @@ internal class PlayerViewModel(
                     emptyList()
                 }
                 val preferences = settings.current()
+                val speed = allowedSpeed(preferences.speedFor(system))
                 _uiState.update { it.copy(game = game, speed = speed, codes = codes, preferences = preferences) }
                 session.setSpeed(speed)
                 open(id, slot)
@@ -135,6 +174,36 @@ internal class PlayerViewModel(
         val prefs = state.preferences
         session.open(cart.file, cart.digest, slot, state.codes.activeCodes(), prefs.touchPlayer - 1,
             prefs.padPlayer - 1) { openCartridge.remember(cart) }
+    }
+
+    fun quickSave() = perform(AccessPoint.SaveState) { session.save(GameSave.QUICK_SLOT) }
+
+    fun quickLoad() {
+        if (_uiState.value.game?.saves?.any { it.quick } == true) load(GameSave.QUICK_SLOT)
+        else messages.trySend(R.string.load_error)
+    }
+
+    private var holdRequest: Any? = null
+    private var speedBoost = false
+
+    fun holdSpeed(pressed: Boolean) {
+        if (!pressed) {
+            holdRequest = null
+            if (speedBoost) session.setSpeed(_uiState.value.speed)
+            speedBoost = false
+            return
+        }
+        if (!_uiState.value.active || _uiState.value.speed != 1 || holdRequest != null) return
+        val request = Any()
+        holdRequest = request
+        viewModelScope.launch {
+            val allowed = access.authorize(AccessPoint.FastForward)
+            if (holdRequest !== request || !_uiState.value.active) return@launch
+            if (allowed) {
+                speedBoost = true
+                session.setSpeed(2)
+            } else messages.trySend(R.string.pay_required)
+        }
     }
 
     fun pause() {
@@ -172,9 +241,18 @@ internal class PlayerViewModel(
 
     fun load(slot: Long) = perform(AccessPoint.HistoryState) { session.load(slot) }
 
-    fun speed(value: Int) = perform(if (value == 1) null else AccessPoint.FastForward) {
+    fun speed(value: Int, resume: Boolean = false) = perform(if (value == 1) null else AccessPoint.FastForward) {
+        if (!resume) {
+            try {
+                settings.setSpeed(uiState.value.console, value)
+            } catch (_: IOException) {
+                messages.trySend(R.string.preference_error)
+                _uiState.update { it.copy(busy = false) }
+                return@perform
+            }
+        }
         session.setSpeed(value)
-        _uiState.update { it.copy(speed = value, panel = PlayerPanel.Pause, busy = false) }
+        _uiState.update { it.copy(speed = value, panel = if (resume) PlayerPanel.Game else PlayerPanel.Pause, busy = false) }
     }
 
     fun restart() = perform(AccessPoint.PlayingGame) { game ->
@@ -237,7 +315,7 @@ internal class PlayerViewModel(
         }
     }
 
-    fun quit() = perform(null) {
+    fun quit() = perform(AccessPoint.Quit) {
         session.close {
             viewModelScope.launch {
                 _uiState.update { it.copy(playing = false, busy = false, finished = true, panel = PlayerPanel.Game) }

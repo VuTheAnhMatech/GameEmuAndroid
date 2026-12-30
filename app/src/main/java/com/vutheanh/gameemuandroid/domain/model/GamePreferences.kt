@@ -13,14 +13,18 @@ internal data class GamePreferences(
     val stickHaptics: Boolean = true,
     val favorite: Console = Console.GB,
     val introComplete: Boolean = false,
-    val guideComplete: Boolean = false
+    val guideComplete: Boolean = false,
+    val speeds: Map<Console, Int> = emptyMap()
 ) {
+    fun speedFor(console: Console) = speeds[console]?.takeIf { it in 0..4 } ?: 1
+
     fun checked(): GamePreferences = copy(
         name = playerName(name) ?: "NewPlayer",
         avatar = avatar.takeIf { it in 1..20 } ?: 1,
         touchPlayer = touchPlayer.takeIf { it in 1..4 } ?: 1,
         padPlayer = padPlayer.takeIf { it in 1..4 } ?: 1,
-        opacity = opacity.coerceIn(0, 100)
+        opacity = opacity.coerceIn(0, 100),
+        speeds = speeds.filterValues { it in 0..4 }
     )
 }
 

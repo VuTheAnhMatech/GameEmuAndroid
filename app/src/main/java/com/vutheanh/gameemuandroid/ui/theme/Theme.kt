@@ -45,3 +45,9 @@ internal fun LibraryTheme(content: @Composable () -> Unit) {
         MaterialTheme(colorScheme = LibraryColors, content = content)
     }
 }
+
+internal object GameShapes {
+    val pill = androidx.compose.foundation.shape.CircleShape
+    val panel = RoundedCornerShape(32.dp)
+    val sheet = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+}

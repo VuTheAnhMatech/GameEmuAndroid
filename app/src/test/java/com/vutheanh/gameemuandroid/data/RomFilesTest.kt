@@ -74,6 +74,23 @@ class RomFilesTest {
         assertEquals(0L, files.list().single().resumeSlot)
     }
 
+    @Test fun resumeUsesAutomaticThenLegacyEvenIfManualOrQuickSaveIsNewer() {
+        val files = RomFiles(root)
+        files.add("test.gba", rom(7).inputStream())
+        val id = files.list().single().id
+        val dir = File(root, "saves").apply { mkdirs() }
+        val old = File(dir, "$id.state").apply { writeText("legacy") }
+        val auto = File(dir, "$id.0.state").apply { writeText("automatic") }
+        File(dir, "$id.42.state").writeText("manual")
+        File(dir, "$id.${Long.MAX_VALUE}.state").writeText("quick")
+        assertEquals(0L, files.list().single().resumeSlot)
+        assertTrue(auto.delete())
+        assertEquals(-1L, files.list().single().resumeSlot)
+        assertTrue(old.delete())
+        assertNull(files.list().single().resumeSlot)
+        assertEquals(2, files.list().single().saves.size)
+    }
+
     @Test fun rejectsBadInputsAndCannotUseLabelsAsPaths() {
         val files = RomFiles(root)
         assertThrows(IOException::class.java) { files.add("bad.gba", byteArrayOf(1).inputStream()) }
