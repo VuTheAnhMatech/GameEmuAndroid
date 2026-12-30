@@ -9,6 +9,20 @@ Sources of truth: README "SDK nội bộ" and "FlowKit, AdKit" (table of files),
 SDK's README on GitHub (Matech-Android2/FlowKit, AdKit-Core, AdKit-Admob, AdKit-AppLovin,
 PaymentKit). Use JDK 21, Kotlin 2.5+, compileSdk 37.1 and minSdk 26. Use SSH for SDK builds.
 
+## Required SDKs for IAP and IAA
+
+Use the five Matech-Android2 repositories listed above for all monetization, including
+UI migrations. FlowKit evaluates positions and Remote Config rules. Its PaymentKit
+dependency handles purchases, restore and verified entitlements. AdKit-Core and
+the AdKit-Admob and AdKit-AppLovin adapters handle ad delivery and reward results.
+
+- Keep app changes to UI, configuration and calls through the existing SDK adapters.
+  Never implement parallel flow rules, billing, entitlement checks or ad delivery in
+  the app. Never bypass the SDKs with direct Play Billing, AdMob or MAX calls.
+- If a pinned SDK lacks a capability, report the gap and the affected feature.
+  Do not simulate it in production or write a replacement. Keep existing sandbox
+  stores, sample prices and simulated trials confined to debug and tests.
+
 ## Profiles and wiring
 
 - Read the README and available guides at the selected tags before changing the integrations.

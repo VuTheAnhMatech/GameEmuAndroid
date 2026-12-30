@@ -1,11 +1,23 @@
 ---
 name: gameemuandroid-iap-flow
-description: Build or edit GameEmuAndroid paywalls and monetized positions with FlowKit - position JSON rules (frequency, limited, funnels, reward dialogs, ad types), screen JSON, PaywallScreen UIs, presenter ad mapping, triggers, restore and Remote Config overrides. Primary skill for all IAP and per-position ad UI. Requires the SDKs to be on (see sdk-integration).
+description: Build or edit GameEmuAndroid paywalls and monetized positions with FlowKit - position JSON rules (frequency, limited, funnels, reward dialogs, ad types), screen JSON, PaywallScreen UIs, presenter ad mapping, triggers, restore and Remote Config overrides. Primary skill for IAP, IAA, purchases, restore and per-position ad UI. Requires the SDKs to be on (see sdk-integration).
 ---
 
 # GameEmuAndroid IAP Flow
 
 Sources of truth: FlowKit README (sections 2-5) and `templates/README.md` (JSON fields and scenarios).
+
+## Required SDK calls
+
+Follow the SDK policy in [sdk-integration](../gameemuandroid-sdk-integration/SKILL.md#required-sdks-for-iap-and-iaa).
+Keep custom paywalls and migrated screens on the existing FlowKit, PaymentKit and AdKit
+path. Report missing SDK support instead of implementing a fallback in the app.
+
+- Route feature access through `FeatureAccess.authorize` → `flow.trigger`.
+- Use `SDKPaywallSession` for `binding.purchase`, `binding.restore` and `binding.watchAd`.
+  Use `flow.payment` for the catalog and verified Premium status. UI selection, dismissal
+  and a successful authorization alone never prove ownership.
+- Route ads through `SdkPresenter.showAd` and AdKit. Never grant a reward on dismissal.
 
 ## Positions
 
@@ -26,12 +38,13 @@ Sources of truth: FlowKit README (sections 2-5) and `templates/README.md` (JSON 
 ## Paywall screens
 
 - One instance implementing `PaywallScreen` per screen ID (`IAP02` → `assets/screens/config_iap_02.json`),
-  registered in `SdkPresenter`. Render via `SDKPaywallSession` and `PaywallContent`: products, `isBusy`, `paymentError`,
+  registered in `SdkPresenter`. Use `PremiumPaywall` for full screens and `PaywallContent` for dialogs.
+  Both render state from `SDKPaywallSession`, including products, `isBusy`, `paymentError`,
   `isPaymentPending`, `canClose` (also blocks Back), `canWatchAd`, `restore()`.
 - Use theme tokens and string resources for fixed UI text; marketing text comes from screen JSON.
 - Products: every id in screen JSON must be in the matching sandbox or Play catalog. Use the store display price and
-  verified entitlements. PaymentKit selects base pricing. Choose `basePlanIds` for multiple plans
-  in standalone PaymentKit. Handle pending, cancelled, already subscribed and on-hold outcomes.
+  verified entitlements. PaymentKit selects base pricing. Only display real trial offers
+  when the SDK confirms eligibility and supports checkout for that offer. Handle pending, cancelled, already subscribed and on-hold outcomes.
   Restore via `flowKit.payment.restorePurchases()` outside the paywall. Check snapshot `isStale`.
 
 ## Ads per position

@@ -29,21 +29,33 @@ Bản thử nghiệm nằm ở `app/build/outputs/apk/dev/debug/app-dev-debug.ap
 
 ## Sử dụng
 
-- Trong tab **Game**, chọn **+ → Nhập từ tệp**. Có thể chọn nhiều ROM đã giải nén. App báo số game mới, tệp trùng nội dung và tệp không hỗ trợ. Các thẻ game hiển thị ảnh mặc định theo hệ máy trước khi có ảnh từ lần lưu.
-- Tìm theo tên, đuôi tệp hoặc hệ máy. Chạm vào thẻ để chơi, tiếp tục từ bản lưu mới nhất, xem lịch sử, đặt tốc độ hoặc chơi lại. Nhấn giữ để chọn và gỡ nhiều game. Gỡ game chỉ xóa bản ROM trong ứng dụng. Nhập lại đúng nội dung để dùng lại bản lưu cũ.
-- Chạm **Dừng** hoặc nhấn Back để mở menu. Chọn **Tạo bản lưu** cho mỗi mốc cần giữ. **Bản lưu** cho phép tải, đổi tên bản thủ công và xóa từng bản. **Chơi lại** khởi động lại ROM và giữ dữ liệu lưu trong game.
-- Khi đã chạy khung hình, app cập nhật ô tự động lúc tạm dừng, mất foreground hoặc mất surface. Thoát về thư viện hoàn tất việc đóng phiên. Hệ điều hành có thể kết thúc tiến trình đột ngột nên hãy tạo bản thủ công trước các mốc quan trọng.
-- Tua nhanh có 2×, 3×, 4× và mức tối đa theo khả năng thiết bị. Âm thanh tắt trong lúc tua. Chọn 1× để trở về tốc độ gốc.
+- Chọn **+ → Nhập từ tệp** trong tab **Game** hoặc **Skins**. Có thể chọn cùng lúc nhiều ROM, ZIP chứa ROM, `.gemskin` và `.deltaskin`. Sau khi nhập, kiểm tra số game mới, skin mới, mục trùng và lỗi. Chọn **Mở Skins** để xem hệ máy của skin vừa nhập.
+- Từ ứng dụng quản lý tệp, dùng **Mở bằng** hoặc **Chia sẻ** nếu GameEmu xuất hiện trong danh sách. Xác nhận nhập tại thư viện. Nếu đang chơi, tạm dừng và về thư viện trước. Các game vừa nhập không tự chạy.
+- Tìm theo tên, đuôi tệp hoặc hệ máy. Chạm thẻ để mở thông tin game, xem bản lưu, quản lý mã cheat, chọn skin, đặt tốc độ, chơi hoặc chơi lại. Nhấn giữ để chọn và gỡ nhiều game. Gỡ game chỉ xóa bản ROM trong ứng dụng. Nhập lại đúng nội dung để dùng lại bản lưu cũ.
+- Chạm nút menu trên tay cầm, chọn **Dừng** hoặc nhấn Back để mở menu. Chọn **Tạo bản lưu** cho mỗi mốc cần giữ. **Bản lưu** cho phép tải, đổi tên bản thủ công và xóa từng bản. **Chơi lại** khởi động lại ROM và giữ dữ liệu lưu trong game.
+- Chọn **Tạm dừng và về thư viện** để giữ phiên chơi trong bộ nhớ. Chọn **Tiếp tục** ở thông tin game để quay lại phiên đó. Chỉ một phiên được giữ. Mở game khác, tải một mốc cụ thể, chơi lại hoặc chọn **Kết thúc phiên chơi** sẽ đóng phiên cũ.
+- Sau khi đã chạy khung hình, app cập nhật ô tự động lúc tạm dừng, về nền hoặc mất bề mặt hiển thị. Khi không còn phiên trong bộ nhớ, **Tiếp tục** dùng ô tự động, sau đó mới đến ô cũ của phiên bản trước nếu thiếu ô tự động. Chọn bản lưu nhanh hoặc thủ công trong **Bản lưu**. Nên lưu thủ công trước các mốc quan trọng vì Android có thể dừng tiến trình đột ngột.
+- Đặt **Tua nhanh** ở thông tin game hoặc menu tạm dừng. Mức 1×, 2×, 3×, 4× hoặc **Tối đa** được lưu riêng cho từng hệ máy, GB và GBC dùng chung. Âm thanh tắt trong lúc tua. Chọn 1× để trở về tốc độ gốc. Phím tua trên skin chỉ đổi tốc độ tạm thời.
 - N64 có cần analog, D-pad, Z và các phím C. GLideN64 dùng OpenGL ES 3, RSP-HLE xử lý tác vụ RSP. Phiên bản này dùng trình thông dịch CPU.
 - DS dùng BIOS nội bộ của melonDS, khởi động trực tiếp và chạm ở màn dưới. Chưa hỗ trợ DSi, camera, micro, mạng hay slot 2. ROM lớn cần đủ bộ nhớ thiết bị.
-- Chưa hỗ trợ skin. Không đóng gói ROM trong APK.
+
+## Skins
+
+- Chọn hệ máy trong tab **Skins**, chạm ảnh để xem dọc hoặc ngang, rồi chọn **Áp dụng**. Dùng trái tim để lọc theo **Yêu thích**. Có thể mở **Chọn skin** từ thông tin game hoặc khi tạm dừng. Lựa chọn được lưu trên máy cho mọi game cùng hệ, GB và GBC dùng chung.
+- **+ → Nhập từ tệp** hỗ trợ nhiều tệp `.gemskin` và `.deltaskin`, tối đa 64 MiB mỗi tệp. Trong **Trình duyệt**, xác nhận tải rồi mở **Tệp tải xuống → Mở Skins** để đến đúng hệ máy. Chỉ nhập từ nguồn tin cậy. Nếu trùng mã skin, ứng dụng giữ bản đã có.
+- Nếu tay cầm có phím lưu nhanh, mỗi lần bấm sẽ cập nhật một **Bản lưu nhanh** riêng cho game. Phím tải nhanh mở lại đúng bản này. Phím tua tạm thời tăng tốc khi giữ và trả về tốc độ cũ khi thả. Một số mẫu dùng phím bật/tắt tua.
+- **Sửa** xuất hiện khi danh sách có skin tự nhập. Có thể chọn nhiều mục để gỡ. Gỡ skin đang dùng sẽ đưa hệ đó về mặc định. Tệp gốc và ROM vẫn giữ nguyên.
+- Thư mục `app/src/main/assets/skins` chứa bản ngoại tuyến của danh mục iOS ngày 30/12/2026. Có 28 mẫu từ danh mục chính (GBA 4, GBC 4, N64 5, NDS 5, NES 5, SNES 5), 7 mẫu Standard và 7 mẫu dự phòng ẩn. Dữ liệu ảnh được chuyển sang WebP. Bố cục ưu tiên iPhone edgeToEdge, sau đó là standard. Khi khởi động tiến trình, ứng dụng kiểm tra [danh mục CDN của iOS](https://cdn.roku-universal-remote-tv.com/GEM/new/catalog.json) ở nền. Không cần chờ tải để mở thư viện hoặc chơi.
+- Đồng bộ tải từng biến thể `standard` mới hoặc thay đổi. Mỗi gói phải khớp dung lượng, SHA-256, mã, tên và hệ máy trước khi thay thế. Bản đã có giữ nguyên nếu tải lỗi. Thư viện tự cập nhật và giữ lựa chọn cùng danh sách yêu thích theo mã skin. Không ghi đè skin nhập riêng, Standard và skin dự phòng.
+- Nếu CDN không phản hồi, ứng dụng dùng danh mục đã lưu và các mẫu trên máy. Khi mở lại, ứng dụng kiểm tra tệp đã cài và thử lại những mẫu lỗi. Gói đã gỡ khỏi danh mục trên máy chủ vẫn được giữ trên máy như iOS.
+- Mặc định là mẫu 01 nếu có, riêng Genesis dùng Standard. `gba_04` và `gbc_05` chỉ có chiều dọc. Khi xoay ngang, ứng dụng dùng mẫu dự phòng và giữ lựa chọn cũ khi quay lại. Chưa mô phỏng các bộ lọc Core Image, phản chiếu CRT hoặc bố cục Duo riêng của iOS.
 
 ## Tải game bằng trình duyệt
 
 - Mở **Trình duyệt** hoặc chọn **+ → Tìm game mới**. Nhập địa chỉ HTTPS hoặc từ khóa tìm kiếm Google. Biểu tượng đồng hồ mở lịch sử cục bộ gồm tối đa 60 trang. Có thể tìm, mở lại, xóa một mục hoặc xóa cả danh sách. Thao tác này giữ nguyên cookie và dữ liệu trang của WebView.
 - Khi mở liên kết ROM hoặc ZIP, kiểm tra tên tệp và tên miền trước khi xác nhận. Chỉ tải nội dung bạn có quyền sử dụng. App không yêu cầu quyền truy cập toàn bộ bộ nhớ. Chỉ gửi cookie của địa chỉ tải ở yêu cầu đầu tiên. Các liên kết yêu cầu đăng nhập lại, POST hoặc blob có thể không tải được.
 - **Tệp tải xuống** hiển thị tiến độ, cho hủy khi chờ hoặc đang tải và thử lại nếu lỗi. Tối đa hai tác vụ chạy đồng thời. Có thể đổi tab trong lúc tải. Hàng đợi thuộc phiên ứng dụng và sẽ mất khi Android kết thúc tiến trình. Tệp tạm còn sót được dọn khi tải lần sau.
-- ROM hợp lệ được thêm vào thư viện, không tự chạy. Game trùng nội dung giữ nguyên dữ liệu lưu. ZIP tải qua trình duyệt hỗ trợ tối đa 512 mục, 32 ROM, 512 MiB tệp tải và 512 MiB tổng dữ liệu ROM sau giải nén. Mỗi ROM vẫn theo giới hạn ở bảng trên. App bỏ qua tệp khác và không mở ZIP lồng nhau. **Nhập từ tệp** vẫn yêu cầu ROM đã giải nén.
+- ROM hợp lệ được thêm vào thư viện, không tự chạy. Game trùng nội dung giữ nguyên dữ liệu lưu. ZIP từ trình duyệt và trình chọn tệp hỗ trợ tối đa 512 mục, 32 ROM, 512 MiB tệp tải và 512 MiB tổng dữ liệu ROM sau giải nén. Mỗi ROM vẫn theo giới hạn ở bảng trên. App bỏ qua tệp khác và không mở ZIP lồng nhau. Chọn riêng tệp skin nếu muốn nhập cùng ROM.
 
 ## Công cụ trong menu tạm dừng
 
