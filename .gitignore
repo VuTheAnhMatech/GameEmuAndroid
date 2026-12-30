@@ -36,3 +36,8 @@ output.json
 .sdks/
 /app/monetization/
 /artifacts/
+
+# Keep local agent skills out of version control
+.codex/skills/
+.agents/skills/
+.claude/skills/

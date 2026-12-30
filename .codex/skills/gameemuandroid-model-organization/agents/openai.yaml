@@ -1,4 +1,0 @@
-interface:
-  display_name: "GameEmuAndroid Models"
-  short_description: "Place GameEmuAndroid models correctly."
-  default_prompt: "Use $gameemuandroid-model-organization to decide where this GameEmuAndroid model belongs and move it there."

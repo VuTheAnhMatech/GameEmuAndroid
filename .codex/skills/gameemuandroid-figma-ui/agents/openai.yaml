@@ -1,4 +1,0 @@
-interface:
-  display_name: "GameEmuAndroid Figma UI"
-  short_description: "Implement GameEmuAndroid UI from Figma."
-  default_prompt: "Use $gameemuandroid-figma-ui to implement this exact Figma node as a GameEmuAndroid Compose screen."

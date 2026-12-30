@@ -1,4 +1,0 @@
-interface:
-  display_name: "GameEmuAndroid IAP Flow"
-  short_description: "Build paywalls and monetized positions."
-  default_prompt: "Use $gameemuandroid-iap-flow to build or change this GameEmuAndroid paywall or position with FlowKit."

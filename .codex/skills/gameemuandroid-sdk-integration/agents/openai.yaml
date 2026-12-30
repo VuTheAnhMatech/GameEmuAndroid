@@ -1,4 +1,0 @@
-interface:
-  display_name: "GameEmuAndroid SDK Integration"
-  short_description: "Configure FlowKit, AdKit and PaymentKit."
-  default_prompt: "Use $gameemuandroid-sdk-integration to configure or upgrade FlowKit, AdKit or PaymentKit in this GameEmuAndroid app."
