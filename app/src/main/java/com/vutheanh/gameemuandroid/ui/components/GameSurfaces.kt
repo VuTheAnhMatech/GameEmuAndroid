@@ -4,8 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,7 +23,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.vutheanh.gameemuandroid.R
-import com.vutheanh.gameemuandroid.domain.model.skinLabel
 import com.vutheanh.gameemuandroid.emulator.Console
 import com.vutheanh.gameemuandroid.ui.theme.*
 
@@ -126,32 +123,6 @@ private fun consoleFilterIcon(system: Console?) = when (system) {
     Console.DS -> R.drawable.img_gem_filter_nds
     Console.NES -> R.drawable.img_gem_filter_nes
     else -> consoleArt(system)
-}
-
-@Composable
-internal fun ConsoleRail(systems: List<Console?>, selected: Console?, select: (Console?) -> Unit) {
-    val scroll = rememberScrollState()
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    LaunchedEffect(selected, scroll.maxValue, systems) {
-        val center = with(density) { (systems.indexOf(selected) * 52 + 26).dp.roundToPx() }
-        if (scroll.viewportSize > 0) scroll.animateScrollTo((center - scroll.viewportSize / 2).coerceIn(0, scroll.maxValue))
-    }
-    Column(Modifier.widthIn(min = 90.dp, max = 114.dp).verticalScroll(scroll).selectableGroup(),
-        verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        for (system in systems) {
-            val current = selected == system
-            val label = system?.skinLabel() ?: stringResource(R.string.all_systems)
-            Row(Modifier.heightIn(min = 48.dp).clip(GameShapes.pill)
-                .then(if (current) Modifier.background(GamePalette.glass).border(.75.dp, GamePalette.edge, GameShapes.pill)
-                    else Modifier).selectable(current, role = Role.RadioButton) { select(system) }
-                .padding(horizontal = 10.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
-                ConsoleFilterImage(system, current, Modifier.size(24.dp))
-                Text(label, style = if (label.all { it.code < 128 }) GameType.console else MaterialTheme.typography.labelLarge,
-                    color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(.68f))
-            }
-        }
-    }
 }
 
 @Composable
