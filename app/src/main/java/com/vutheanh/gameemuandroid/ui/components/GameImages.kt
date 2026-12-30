@@ -2,7 +2,7 @@ package com.vutheanh.gameemuandroid.ui.components
 
 import androidx.annotation.DrawableRes
 import com.vutheanh.gameemuandroid.R
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 
 private val avatars = intArrayOf(
     R.drawable.img_profile_1, R.drawable.img_profile_2, R.drawable.img_profile_3, R.drawable.img_profile_4,

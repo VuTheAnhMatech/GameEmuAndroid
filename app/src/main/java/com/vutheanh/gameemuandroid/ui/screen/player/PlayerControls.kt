@@ -1,4 +1,4 @@
-package com.vutheanh.gameemuandroid.ui.components
+package com.vutheanh.gameemuandroid.ui.screen.player
 
 import android.view.SurfaceHolder
 import android.view.HapticFeedbackConstants
@@ -11,7 +11,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntOffset
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,8 +26,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.vutheanh.gameemuandroid.R
-import com.vutheanh.gameemuandroid.emulator.GameSession
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.emulator.PlayerOutput
+import com.vutheanh.gameemuandroid.core.model.Key
 import com.vutheanh.gameemuandroid.ui.theme.PlayerColors
 
 private val LocalControls = compositionLocalOf { GamePreferences(opacity = 100) }
@@ -41,7 +41,7 @@ internal fun PlayerKeys(selected: Set<Key>, toggle: ((Key) -> Unit)? = null,
 }
 
 @Composable
-internal fun Display(session: GameSession, console: Console, modifier: Modifier, active: Boolean) {
+internal fun Display(session: PlayerOutput, console: Console, modifier: Modifier, active: Boolean) {
     Box(modifier, contentAlignment = Alignment.Center) {
         val input = Modifier.aspectRatio(console.aspect).pointerInput(session, console) {
             if (console != Console.DS) return@pointerInput
@@ -78,7 +78,7 @@ internal fun Display(session: GameSession, console: Console, modifier: Modifier,
 }
 
 @Composable
-private fun Stick(session: GameSession) {
+private fun Stick(session: PlayerOutput) {
     val choosing = LocalToggleKey.current != null
     val haptic = LocalControls.current.stickHaptics
     val view = LocalView.current
@@ -111,7 +111,7 @@ private fun Stick(session: GameSession) {
 }
 
 @Composable
-internal fun DirectionPad(session: GameSession, console: Console) {
+internal fun DirectionPad(session: PlayerOutput, console: Console) {
     Column(Modifier.width(144.dp).alpha(LocalControls.current.opacity / 100f), horizontalAlignment = Alignment.CenterHorizontally) {
         if (console == Console.N64) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -131,7 +131,7 @@ internal fun DirectionPad(session: GameSession, console: Console) {
 }
 
 @Composable
-internal fun ActionPad(session: GameSession, console: Console) {
+internal fun ActionPad(session: PlayerOutput, console: Console) {
     Column(Modifier.width(144.dp).alpha(LocalControls.current.opacity / 100f), horizontalAlignment = Alignment.CenterHorizontally) {
         when (console) {
             Console.N64 -> {
@@ -178,7 +178,7 @@ internal fun ActionPad(session: GameSession, console: Console) {
 }
 
 @Composable
-private fun PadButton(session: GameSession, key: Key, label: String, width: Int = 48) {
+private fun PadButton(session: PlayerOutput, key: Key, label: String, width: Int = 48) {
     var pressed by remember { mutableStateOf(false) }
     val toggle = LocalToggleKey.current
     val haptic = LocalControls.current.buttonHaptics

@@ -2,7 +2,7 @@ package com.vutheanh.gameemuandroid.domain.usecase
 
 import com.vutheanh.gameemuandroid.domain.model.GamePreferences
 import com.vutheanh.gameemuandroid.domain.repository.GamePreferencesRepository
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import kotlinx.coroutines.flow.first
 
 internal class GameSettings(private val repository: GamePreferencesRepository) {

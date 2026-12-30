@@ -1,6 +1,6 @@
 package com.vutheanh.gameemuandroid.data.sdk
 
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.domain.AccessPoint
 import com.vutheanh.gameemuandroid.domain.AccessTier
 import com.vutheanh.gameemuandroid.domain.FeatureAccess

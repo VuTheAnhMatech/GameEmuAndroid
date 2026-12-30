@@ -1,7 +1,7 @@
 package com.vutheanh.gameemuandroid.domain.usecase
 
 import com.vutheanh.gameemuandroid.domain.repository.CartridgeRepository
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import java.io.IOException
 
 internal data class ImportReport(
@@ -18,7 +18,7 @@ internal data class ImportReport(
 
 internal class GameLibrary(private val repository: CartridgeRepository) {
     suspend fun games() = repository.list()
-    suspend fun game(id: String) = games().find { it.id == id } ?: throw IOException("Missing cartridge")
+    suspend fun game(id: String) = repository.game(id) ?: throw IOException("Missing cartridge")
 
     suspend fun importFiles(sources: List<String>, progress: (Int) -> Unit): ImportReport {
         var report = ImportReport()

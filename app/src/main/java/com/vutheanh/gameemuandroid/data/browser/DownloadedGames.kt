@@ -3,7 +3,7 @@ package com.vutheanh.gameemuandroid.data.browser
 import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.data.RomFiles
 import com.vutheanh.gameemuandroid.domain.usecase.ImportReport
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import java.io.File
 import java.io.IOException
 import java.io.InputStream

@@ -2,7 +2,7 @@
 
 ## Tiến độ
 
-Các hệ dưới đây dùng chung màn chơi và API `GameSession`. Bản Dev Debug và Prod Release đóng gói thư viện native cho arm64-v8a và x86_64. Phần tích hợp chỉ nằm trong GameEmuAndroid.
+Các hệ dưới đây dùng chung màn chơi và API `PlayerSession`. Bản Dev Debug và Prod Release đóng gói thư viện native cho arm64-v8a và x86_64. Phần tích hợp chỉ nằm trong GameEmuAndroid.
 
 | Hệ | Tệp ROM | Tối đa | Engine | Kiểm thử trên Mac |
 |---|---|---:|---|---|
@@ -22,7 +22,7 @@ Dùng JDK 21 hoặc JBR phù hợp với Gradle của dự án, SDK 37.1, NDK 27
 
 ```sh
 git submodule update --init --recursive --jobs 4 -- cores
-./gradlew testDevDebugUnitTest lintDevDebug assembleDevDebug assembleProdRelease
+./gradlew :core:model:test testDevDebugUnitTest lintDevDebug assembleDevDebug assembleProdRelease
 ```
 
 Bản thử nghiệm nằm ở `app/build/outputs/apk/dev/debug/app-dev-debug.apk`. Bản Prod Release chưa ký. APK không kèm game của người dùng. Chỉ nhập ROM từ nguồn tin cậy mà bạn có quyền sử dụng. Trước khi phân phối, kiểm tra giấy phép từng engine và nghĩa vụ cung cấp mã nguồn, đặc biệt các điều khoản sử dụng phi thương mại của Genesis Plus GX và Snes9x.
@@ -86,20 +86,27 @@ DataStore lưu riêng trạng thái hoàn thành Intro, hướng dẫn, tên h�
 ## Điều khiển
 
 - Vào **Cài đặt** để chọn vị trí 1–4 cho cảm ứng và một tay cầm Bluetooth hoặc USB đã kết nối với Android. Chọn cùng vị trí để điều khiển chung. Với game hỗ trợ nhiều người chơi, có thể dùng hai vị trí khác nhau trên NES, SNES, Genesis hoặc N64. GBA, GB/GBC và DS luôn nhận cả hai nguồn ở vị trí 1.
+- Khi quay về thư viện rồi đổi vị trí người chơi, **Tiếp tục** vẫn giữ các cổng của phiên đang chạy. Thoát hẳn phiên chơi rồi mở lại game để áp dụng thay đổi.
 - D-pad hoặc cần trái điều hướng. Start, Select, A, B, X, Y, L1 và R1 dùng các nút tương ứng trên hệ có hỗ trợ. Trên Genesis, A/B/X điều khiển A/B/C và L1/Y/R1 điều khiển X/Y/Z. Trên N64, cần trái điều khiển analog, cần phải điều khiển nhóm C và L2 là Z.
 - Độ đậm nút cảm ứng mặc định 70%. Khi đặt 0%, nút vẫn nhận thao tác. Rung nút bấm và rung cần analog dùng phản hồi xúc giác của Android, phụ thuộc phần cứng và cài đặt hệ thống. Bật **Theo chế độ im lặng** để tắt âm thanh game khi điện thoại chuyển sang rung hoặc im lặng.
 
 ## Luồng xử lý
 
-`PlayerViewModel` gọi `OpenCartridgeUseCase` và lấy phiên chơi từ `PlayerSessionFactory`. `FileCartridgeRepository` đọc tệp theo luồng, kiểm tra định dạng và tính SHA-256. `RomFiles` liệt kê các ROM theo mã nội dung trong `files/roms/` và đọc cả `files/last.gba` từ bản cũ. Mỗi ROM mới có nhãn tên riêng. Sau khi engine mở thành công, app cập nhật thứ tự chơi gần đây và con trỏ `files/last.rom`. Thay game giữ các ROM đã nhập.
+Koin chỉ chia sẻ `PlayerSessionFactory`, không chia sẻ phiên chơi. Mỗi `PlayerViewModel` có một `PlayerSessionOwner` và một `PlayerSession`. Màn hình nhận `PlayerOutput` để điều khiển, hiển thị và tạm dừng khi mất foreground. Khi về thư viện, app đợi engine ghi xong bản lưu tự động rồi mới đọc lại lịch sử và cho phép giữ phiên. Tiếp tục từ entry còn trong bộ nhớ không mở lại ROM. Kết thúc phiên hoặc hủy ViewModel chỉ đóng phiên một lần.
+
+`PreparePlayerUseCase` kiểm tra quyền và ô lưu trước khi mở ROM. Khi khôi phục sau khi tiến trình bị hủy, app ưu tiên ô tự động, rồi ô cũ `-1`, cuối cùng mới dùng ô được yêu cầu. `PlayerSessionOwner` gọi `OpenCartridgeUseCase`. `FileCartridgeRepository` đọc tệp theo luồng, kiểm tra định dạng và tính SHA-256. `RomFiles` liệt kê các ROM theo mã nội dung trong `files/roms/` và đọc cả `files/last.gba` từ bản cũ. Mỗi ROM mới có nhãn tên riêng. Sau khi engine mở thành công, app cập nhật thứ tự chơi gần đây và con trỏ `files/last.rom`. Thay game giữ các ROM đã nhập.
+
+`RomIndex` lưu trong RAM theo mã nội dung, dùng chung cho nhập tệp, trình duyệt và Player. Lần đầu đọc hoặc khi thư mục ROM thay đổi bên ngoài, `RomFiles` dựng lại chỉ mục từ đĩa. Nhập thêm game cập nhật chỉ mục; gỡ game làm mất hiệu lực chỉ mục. Vị trí kiểm tra quyền vẫn theo thời gian nhập rồi mã nội dung, không theo thứ tự chơi gần đây. `game(id)` chỉ đọc tên và lịch sử của game cần tìm. Danh sách tệp lưu được kiểm tra lại để thấy các thay đổi từ native. Khi mở ROM, app vẫn kiểm tra header và SHA-256.
 
 Trong `files/saves/`, bản lưu cũ là `<id>.state`, bản tự động là `<id>.0.state`, bản thủ công mới là `<id>.<slot>.state`. Nhãn `.name` và ảnh `.jpg` đi cùng từng ô. Tệp pin và thư mục dữ liệu của từng core giữ nguyên đường dẫn. Xóa dữ liệu ứng dụng cũng xóa các bản lưu.
+
+Nếu chưa có thư mục lưu, game có thể bắt đầu với lịch sử trống. Nếu không liệt kê được thư mục đã tồn tại, Player báo lỗi thư viện và không mở ROM. Nếu engine dừng vì lỗi trong lúc tạm dừng để lưu, phiên chuyển sang trạng thái lỗi và không thể chơi tiếp.
 
 `GameSession` giữ một phiên native hoạt động. Dùng `open`, `setActive`, `key`, `stick`, `touch`, `save`, `load` và `close`. Phiên nhận tốc độ khung hình và tần số âm thanh từ engine. GBA giữ surface 240 × 160 và tên JNI cũ. Bốn engine Libretro nằm trong thư viện riêng để tránh trùng tên hàm. Gambatte, melonDS và Mupen64Plus có phần kết nối riêng trong `emulator/src/main/cpp/`.
 
 ## Smoke test trên Mac
 
-Với CMake 3.22+ trên PATH, chạy từ thư mục gốc của GameEmuAndroid.
+`PlayerViewModelTest` dùng `FakePlayerSession` trên JVM, không nạp JNI. Job `native-smoke` trên macOS kiểm tra riêng cả 7 engine bằng ROM thử. Để chạy tại máy, đặt CMake 3.22+ trên PATH rồi chạy từ thư mục gốc của GameEmuAndroid.
 
 ```sh
 cmake -S emulator/src/main/cpp -B build/native-test

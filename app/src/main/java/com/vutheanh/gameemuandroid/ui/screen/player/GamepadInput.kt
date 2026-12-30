@@ -1,4 +1,4 @@
-package com.vutheanh.gameemuandroid.ui.components
+package com.vutheanh.gameemuandroid.ui.screen.player
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -14,13 +14,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.emulator.GameSession
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.emulator.PlayerOutput
+import com.vutheanh.gameemuandroid.core.model.Key
 import kotlin.math.abs
 
 @Composable
-internal fun PlayerPlayback(session: GameSession, active: Boolean, respectSilent: Boolean) {
+internal fun PlayerPlayback(session: PlayerOutput, active: Boolean, respectSilent: Boolean) {
     val context = LocalContext.current
     LifecycleResumeEffect(session, active, respectSilent) {
         val audio = context.getSystemService(AudioManager::class.java)
@@ -81,8 +81,8 @@ internal fun axisMask(console: Console, x: Float, y: Float, hatX: Float, hatY: F
 }
 
 /** A single physical controller owns the assigned port. Release it on focus loss or unplug. */
-@android.annotation.SuppressLint("ViewConstructor") // Created only by AndroidView with its active GameSession.
-internal class GameSurface(context: Context, private val session: GameSession) :
+@android.annotation.SuppressLint("ViewConstructor") // Created only by AndroidView with its active PlayerOutput.
+internal class GameSurface(context: Context, private val session: PlayerOutput) :
     SurfaceView(context), InputManager.InputDeviceListener {
     private val input = context.getSystemService(InputManager::class.java)
     private val down = mutableSetOf<Int>()

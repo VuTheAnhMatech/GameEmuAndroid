@@ -8,7 +8,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import com.vutheanh.gameemuandroid.domain.model.*
 import com.vutheanh.gameemuandroid.domain.repository.SkinRepository
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import java.io.File
 import java.io.IOException
 import java.util.UUID

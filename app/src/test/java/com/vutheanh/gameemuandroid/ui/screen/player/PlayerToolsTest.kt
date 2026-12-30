@@ -5,8 +5,8 @@ import com.vutheanh.gameemuandroid.domain.model.GameCheat
 import com.vutheanh.gameemuandroid.domain.repository.PlayerToolsRepository
 import com.vutheanh.gameemuandroid.domain.usecase.PlayerTools
 import com.vutheanh.gameemuandroid.domain.usecase.activeCodes
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.core.model.Key
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test

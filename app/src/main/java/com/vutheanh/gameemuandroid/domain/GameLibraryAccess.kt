@@ -1,6 +1,6 @@
 package com.vutheanh.gameemuandroid.domain
 
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import kotlinx.coroutines.flow.Flow
 
 internal enum class AccessTier { Free, Reward, Vip }

@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.baselineprofile)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
     alias(libs.plugins.kotlin.compose)
@@ -135,23 +136,48 @@ android {
     }
 }
 
+val performanceTypes = setOf("benchmarkRelease", "nonMinifiedRelease")
+val performanceGoogleTasks = performanceTypes.map { "processDev${it.replaceFirstChar(Char::uppercase)}GoogleServices" }
+tasks.matching { it.name in performanceGoogleTasks }.configureEach { enabled = false }
+
+androidComponents {
+    finalizeDsl { extension ->
+        extension.buildTypes.filter { it.name in performanceTypes }.forEach { type ->
+            type.applicationIdSuffix = ".perf"
+            val sources = extension.sourceSets.getByName(type.name)
+            sources.kotlin.directories.add("src/performance/java")
+            sources.manifest.srcFile("src/performance/AndroidManifest.xml")
+        }
+    }
+    beforeVariants { variant ->
+        if (variant.buildType in performanceTypes && variant.flavorName != "dev") variant.enable = false
+    }
+}
+
+baselineProfile {
+    mergeIntoMain = true
+    automaticGenerationDuringBuild = false
+    warnings { disabledVariants = false }
+}
+
 room {
     schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
+    baselineProfile(project(":benchmark"))
+    implementation(libs.androidx.profileinstaller)
     for (variant in sdkBuildTypes) {
         add("${variant}Implementation", "com.codez:flowkit")
         add("${variant}Implementation", "com.codez.adkit:adkit-admob")
         add("${variant}Implementation", "com.codez.adkit:adkit-applovin")
     }
-    implementation(libs.androidx.room.runtime)
-    ksp(libs.androidx.room.compiler)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.moshi)
     implementation(libs.okhttp)
     implementation(libs.moshi)
     ksp(libs.moshi.kotlin.codegen)
+    implementation(project(":core:model"))
     implementation(project(":emulator"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -168,6 +194,8 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
     testImplementation(libs.junit)
+    testImplementation(libs.androidx.room.runtime)
+    add("kspTest", libs.androidx.room.compiler)
     testImplementation(libs.mockwebserver)
     testImplementation(platform(libs.koin.bom))
     testImplementation(libs.koin.test)

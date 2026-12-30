@@ -1,7 +1,11 @@
 package com.vutheanh.gameemuandroid.data
 
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -31,6 +35,50 @@ class RomFilesTest {
         assertArrayEquals(rom(1), catalog.read(first.id).file.readBytes())
         assertArrayEquals(rom(2), catalog.read(second.id).file.readBytes())
         assertNotEquals(first.position, second.position)
+    }
+
+    @Test fun invalidSaveDirectoryIsNotAnEmptyHistory() {
+        val files = RomFiles(root)
+        files.add("First.gba", rom(1).inputStream())
+        val game = files.list().single()
+        assertTrue(game.saves.isEmpty())
+        directory.newFile("saves")
+        assertThrows(IOException::class.java) { files.list() }
+        assertThrows(IOException::class.java) { files.game(game.id) }
+    }
+
+    @Test fun slowImportDoesNotBlockPlaybackOrPublishDuplicates() {
+        val files = RomFiles(root)
+        files.add("First.gba", rom(1).inputStream())
+        val cart = files.read(files.list().single().id)
+        val started = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val input = object : ByteArrayInputStream(rom(2)) {
+            override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+                started.countDown()
+                check(release.await(10, TimeUnit.SECONDS))
+                return super.read(buffer, offset, length)
+            }
+        }
+        val workers = Executors.newFixedThreadPool(2)
+        try {
+            val slow = workers.submit<Boolean> { files.add("Slow.gba", input) }
+            assertTrue(started.await(5, TimeUnit.SECONDS))
+            val other = workers.submit<Boolean> {
+                files.remember(cart)
+                assertEquals(cart.digest, files.list().single().id)
+                files.add("Fast.gba", rom(2).inputStream())
+            }
+            assertTrue(other.get(5, TimeUnit.SECONDS))
+            release.countDown()
+            assertFalse(slow.get(5, TimeUnit.SECONDS))
+            assertEquals(setOf("First", "Fast"), files.list().map { it.title }.toSet())
+            assertFalse(root.walk().any { it.extension == "part" })
+        } finally {
+            release.countDown()
+            workers.shutdownNow()
+            workers.awaitTermination(5, TimeUnit.SECONDS)
+        }
     }
 
     @Test fun discoversLegacyCartridgeAndSaveWithoutMovingEither() {
@@ -104,5 +152,52 @@ class RomFilesTest {
         files.read(game.id).file.writeBytes(rom(3))
         assertThrows(IOException::class.java) { files.read(game.id) }
         assertTrue(File(root, "roms").listFiles()!!.none { it.extension == "part" })
+    }
+
+    @Test fun indexedLookupPreservesAccessOrderAfterImportsPlaybackAndRemoval() {
+        val files = RomFiles(root)
+        files.add("First.gba", rom(1).inputStream())
+        val first = files.list().single()
+        files.add("Second.gba", rom(2).inputStream())
+        val before = RomFiles(root).list()
+        val second = before.single { it.id != first.id }
+        assertEquals(before.single { it.id == first.id }, files.game(first.id))
+        files.remember(files.read(first.id))
+        assertEquals(first.id, files.list().first().id)
+        assertEquals(before.associate { it.id to it.position }, files.list().associate { it.id to it.position })
+        assertEquals(files.list(), RomFiles(root).list())
+        files.remove(setOf(first.id))
+        assertNull(files.game(first.id))
+        assertEquals(1, files.game(second.id)?.position)
+        assertTrue(files.add("Reimported.gba", rom(1).inputStream()))
+        assertEquals("Reimported", files.game(first.id)?.title)
+        assertEquals(RomFiles(root).list(), files.list())
+    }
+
+    @Test fun indexedGameSeesNativeCheckpointsAndEditsWithoutReloadingOtherGames() {
+        val files = RomFiles(root)
+        files.add("Test.gba", rom(1).inputStream())
+        val game = files.list().single()
+        val saves = File(root, "saves").apply { mkdirs() }
+        val checkpoint = File(saves, "${game.id}.0.state").apply { writeText("first") }
+        assertEquals(0L, files.game(game.id)?.resumeSlot)
+        files.editSave(game.id, 0, "Round one")
+        assertEquals("Round one", files.game(game.id)?.saves?.single()?.name)
+        checkpoint.writeBytes(byteArrayOf())
+        assertEquals(game, files.game(game.id))
+        checkpoint.writeText("next")
+        assertEquals(files.list().single(), files.game(game.id))
+        files.editSave(game.id, 0, null)
+        assertEquals(game, files.game(game.id))
+        assertNull(files.game("../outside"))
+    }
+
+    @Test fun duplicateUpdatesMissingLegacyTitleWithoutAddingAnotherEntry() {
+        File(root, "last.gba").writeBytes(rom(4))
+        val files = RomFiles(root)
+        val old = files.list().single()
+        assertFalse(files.add("Recovered.gba", rom(4).inputStream()))
+        assertEquals(old.copy(title = "Recovered"), files.game(old.id))
+        assertEquals(files.game(old.id), files.list().single())
     }
 }

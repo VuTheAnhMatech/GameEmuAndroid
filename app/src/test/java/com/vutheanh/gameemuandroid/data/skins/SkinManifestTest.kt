@@ -1,8 +1,8 @@
 package com.vutheanh.gameemuandroid.data.skins
 
 import com.vutheanh.gameemuandroid.domain.model.*
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.core.model.Key
 import com.vutheanh.gameemuandroid.utils.images
 import org.junit.Assert.*
 import org.junit.Test

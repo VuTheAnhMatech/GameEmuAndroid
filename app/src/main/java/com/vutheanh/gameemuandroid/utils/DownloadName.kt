@@ -3,7 +3,7 @@ package com.vutheanh.gameemuandroid.utils
 import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.domain.model.GameDownload
 import com.vutheanh.gameemuandroid.domain.usecase.webHost
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import java.net.URI
 import java.net.URLDecoder
 

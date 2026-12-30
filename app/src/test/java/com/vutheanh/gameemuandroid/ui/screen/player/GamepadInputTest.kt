@@ -1,8 +1,8 @@
-package com.vutheanh.gameemuandroid.ui.components
+package com.vutheanh.gameemuandroid.ui.screen.player
 
 import android.view.KeyEvent
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.core.model.Key
 import org.junit.Assert.*
 import org.junit.Test
 

@@ -1,16 +1,10 @@
 <resources>
-    <string name="ads_privacy">Ad privacy options</string>
-    <string name="pay_close">Close</string>
     <string name="pay_upgrade">Upgrade to Premium</string>
     <string name="pay_active">Premium is active</string>
-    <string name="pay_continue">Continue</string>
-    <string name="pay_test">Test mode · No charge</string>
     <string name="pay_restore">Restore purchases</string>
     <string name="pay_restored">Purchases restored.</string>
     <string name="pay_none">No active purchases found.</string>
-    <string name="pay_pending">Payment pending approval.</string>
     <string name="pay_error">Couldn’t complete the request. Try again.</string>
-    <string name="pay_retry">Plans unavailable. Try again</string>
     <string name="pay_watch">Watch an ad to unlock</string>
     <string name="pay_required">Access not unlocked.</string>
 </resources>

@@ -1,17 +1,9 @@
 package com.vutheanh.gameemuandroid.ui.screen.home
 
-import android.text.format.Formatter
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,30 +13,24 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vutheanh.gameemuandroid.ui.components.startupReady
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.AccessTier
-import com.vutheanh.gameemuandroid.domain.model.LibraryGame
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.ui.components.*
 import com.vutheanh.gameemuandroid.ui.theme.*
-import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,8 +45,8 @@ internal fun HomeScreen(
     play: (String, Long?, Boolean) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    CollectEffects(viewModel.effects) { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+    ReportDrawnWhen { !state.loading }
+    CollectMessages(viewModel.effects)
     val anchors = LocalGuide.current
     SideEffect { anchors.ready = !state.loading && !state.searching }
     var ranking by rememberSaveable { mutableStateOf(false) }
@@ -79,7 +65,7 @@ internal fun HomeScreen(
     BackHandler(state.searching) { viewModel.closeSearch() }
     BackHandler(checked.isNotEmpty()) { checked = emptySet() }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().startupReady("startup_home_${state.games.size}", !state.loading && !state.error)) {
         if (checked.isNotEmpty()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).heightIn(min = 64.dp),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -220,156 +206,4 @@ internal fun HomeScreen(
             }
         }
     }
-}
-
-@Composable
-private fun GameCarousel(games: List<LibraryGame>, parked: String?, checked: Set<String>,
-                         toggle: (String) -> Unit, open: (LibraryGame) -> Unit) {
-    val list = rememberLazyListState()
-    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        val cardWidth = maxWidth.coerceAtMost(460.dp)
-        val height = when (games.size) {
-            1 -> cardWidth * 1.56f
-            2 -> cardWidth * .79f
-            else -> cardWidth * .56f
-        }.coerceAtMost(maxHeight * .85f).coerceAtLeast(108.dp)
-        val margin = ((maxHeight - height) / 2).coerceAtLeast(0.dp)
-        LazyColumn(state = list, modifier = Modifier.width(cardWidth).fillMaxHeight(),
-            contentPadding = PaddingValues(vertical = margin), verticalArrangement = Arrangement.spacedBy(16.dp),
-            flingBehavior = rememberSnapFlingBehavior(list)) {
-            itemsIndexed(games, key = { _, game -> game.id }) { index, game ->
-                val shape = MaterialTheme.shapes.large
-                Column(Modifier.fillMaxWidth().height(height).graphicsLayer {
-                    val info = list.layoutInfo
-                    val item = info.visibleItemsInfo.firstOrNull { it.index == index }
-                    val center = (info.viewportStartOffset + info.viewportEndOffset) / 2f
-                    val distance = if (item == null || games.size == 1) 0f else
-                        (abs(item.offset + item.size / 2f - center) / item.size.coerceAtLeast(1)).coerceAtMost(1f)
-                    scaleX = 1f - distance * .16f
-                    scaleY = 1f - distance * .14f
-                    alpha = 1f - distance * .33f
-                }.clip(shape).background(GamePalette.card).border(1.dp, GamePalette.edge, shape).combinedClickable(
-                    onClick = { if (checked.isNotEmpty()) toggle(game.id) else open(game) },
-                    onLongClickLabel = stringResource(R.string.select_games), onLongClick = { toggle(game.id) }
-                )) {
-                    GameArtwork(game, Modifier.fillMaxWidth().weight(1f))
-                    Row(Modifier.fillMaxWidth().background(GamePalette.glass).heightIn(min = 48.dp)
-                        .padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Text(game.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (checked.isNotEmpty()) Checkbox(game.id in checked, onCheckedChange = null)
-                        else if (cardWidth < 222.dp) {
-                            Icon(painterResource(R.drawable.ic_play),
-                                stringResource(if (game.id == parked || game.resumeSlot != null) R.string.resume else R.string.play_now),
-                                Modifier.background(GamePalette.edge, GameShapes.pill).padding(6.dp).size(18.dp))
-                        } else {
-                            Text(stringResource(if (game.id == parked || game.resumeSlot != null) R.string.resume else R.string.play_now),
-                                Modifier.background(GamePalette.edge, GameShapes.pill).padding(horizontal = 10.dp, vertical = 7.dp),
-                                maxLines = 1, style = MaterialTheme.typography.labelMedium)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun GameDetails(
-    game: LibraryGame, badge: AccessTier, skinPicker: @Composable (Console, () -> Unit) -> Unit,
-    parked: Boolean, state: HomeUiState, model: HomeViewModel, dismiss: () -> Unit, remove: () -> Unit,
-    edit: (Long, String?) -> Unit, play: (Long?, Boolean) -> Unit
-) {
-    var skins by rememberSaveable { mutableStateOf(false) }
-    var history by rememberSaveable { mutableStateOf(false) }
-    var restart by rememberSaveable { mutableStateOf(false) }
-    var pickingSpeed by rememberSaveable { mutableStateOf(false) }
-    val console = Console.forExtension(game.extension)
-    val speed = console?.let(state.preferences::speedFor) ?: 1
-    val cheats = state.cheatGame == game.id
-    val back = {
-        if (!state.editing) when {
-            cheats -> model.closeCheats()
-            history -> history = false
-            skins -> skins = false
-            else -> dismiss()
-        }
-    }
-    Dialog(onDismissRequest = back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        Box(Modifier.fillMaxSize().gameBackdrop().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-            if (cheats && console != null) {
-                CheatPanel(console, state.codes, { model.changeCheats(game, it) }, back)
-            } else if (skins && console != null) {
-                skinPicker(console) { skins = false }
-            } else if (history) {
-                SaveHistory(game, { play(it, false) }, edit, back)
-            } else {
-                val resume = parked || game.resumeSave != null
-                val overview: @Composable () -> Unit = {
-                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        val shape = MaterialTheme.shapes.large
-                        GameArtwork(game, Modifier.size(120.dp).clip(shape).border(.75.dp, GamePalette.edge, shape))
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(game.title, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
-                            Text(game.extension.uppercase() + "  ·  " + Formatter.formatFileSize(LocalContext.current, game.bytes),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-                            if (badge != AccessTier.Free) Text(stringResource(
-                                if (badge == AccessTier.Reward) R.string.pay_watch else R.string.pay_upgrade))
-                            if (resume) Text(if (parked) stringResource(R.string.paused_session)
-                                else stringResource(R.string.resume_from, gameDate(requireNotNull(game.resumeSave).savedAt)),
-                                color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall,
-                                textAlign = TextAlign.Center)
-                        }
-                        GlowAction(stringResource(if (resume) R.string.resume else R.string.play_now),
-                            { play(game.resumeSlot, parked) }, Modifier.width(224.dp), R.drawable.img_gem_resume)
-                        if (resume) GlowAction(stringResource(R.string.restart_game), { restart = true },
-                            Modifier.width(224.dp), R.drawable.img_gem_restart, secondary = true)
-                    }
-                }
-                val actions: @Composable () -> Unit = {
-                    GroupPanel {
-                        GameRow(R.drawable.img_gem_history, stringResource(R.string.history_title), game.saves.size.toString()) {
-                            history = true
-                        }
-                        if (console != null) {
-                            GameRow(R.drawable.img_gem_cheat, stringResource(R.string.cheat_title)) { model.openCheats(game) }
-                            GameRow(R.drawable.img_gem_fastforward, stringResource(R.string.fast_forward), speedTitle(speed)) {
-                                pickingSpeed = true
-                            }
-                            GameRow(R.drawable.img_gem_gameskin, stringResource(R.string.skin_choose)) { skins = true }
-                        }
-                        PlayOnTvRow()
-                        GameRow(R.drawable.img_gem_delete, stringResource(R.string.remove_library), last = true, onClick = remove)
-                    }
-                }
-                Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    RoundAction(R.drawable.ic_back, stringResource(R.string.back), Modifier.align(Alignment.Start).padding(top = 8.dp), back)
-                    BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                        if (maxWidth >= 680.dp && maxWidth > maxHeight) {
-                            Row(Modifier.widthIn(max = 900.dp).verticalScroll(rememberScrollState()).padding(vertical = 16.dp),
-                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(26.dp)) {
-                                Box(Modifier.weight(1f)) { overview() }
-                                Box(Modifier.weight(1f)) { actions() }
-                            }
-                        } else {
-                            Column(Modifier.widthIn(max = 350.dp).fillMaxHeight().verticalScroll(rememberScrollState())
-                                .padding(vertical = 20.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically)) {
-                                overview()
-                                actions()
-                            }
-                        }
-                    }
-                }
-            }
-            if (state.editing) LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
-        }
-    }
-    if (pickingSpeed && console != null) SpeedPicker(speed, { model.setSpeed(console, it); pickingSpeed = false },
-        { pickingSpeed = false })
-    if (restart) ConfirmGameAction(stringResource(R.string.restart_game), stringResource(R.string.restart_hint),
-        stringResource(R.string.restart_game), { restart = false }) { play(null, false) }
 }

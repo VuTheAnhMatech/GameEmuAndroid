@@ -7,11 +7,12 @@ import com.vutheanh.gameemuandroid.domain.model.ControllerSkin
 import com.vutheanh.gameemuandroid.domain.model.SkinLibrary
 import com.vutheanh.gameemuandroid.domain.repository.SkinRepository
 import com.vutheanh.gameemuandroid.domain.usecase.GameSkins
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
@@ -50,10 +51,9 @@ class SkinsViewModelTest {
             assertTrue(model.uiState.value.busy)
             decisions.single().complete(false)
             assertEquals(original, repo.library.value.selected(Console.GBA))
-            assertEquals(R.string.pay_required, model.uiState.value.message)
+            assertEquals(R.string.pay_required, model.effects.first().messageRes)
             assertNull(model.uiState.value.appliedId)
             assertFalse(model.uiState.value.busy)
-            model.dismiss()
             model.apply(other)
             assertEquals(2, decisions.size)
             decisions.last().complete(true)

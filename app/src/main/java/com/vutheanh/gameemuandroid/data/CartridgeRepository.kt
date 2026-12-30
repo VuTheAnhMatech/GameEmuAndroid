@@ -12,7 +12,7 @@ import com.vutheanh.gameemuandroid.domain.model.Cartridge
 import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.domain.repository.CartridgeRepository
 import com.vutheanh.gameemuandroid.domain.usecase.ImportReport
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -25,6 +25,7 @@ internal class FileCartridgeRepository(private val context: Context, private val
     private val files = context.filesDir
     internal val library = RomFiles(files)
     override suspend fun list() = withContext(Dispatchers.IO) { library.list() }
+    override suspend fun game(id: String) = withContext(Dispatchers.IO) { library.game(id) }
     override suspend fun read(id: String) = withContext(Dispatchers.IO) {
         library.read(id).also(::prepareDatabase)
     }

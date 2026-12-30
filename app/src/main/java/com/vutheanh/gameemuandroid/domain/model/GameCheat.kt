@@ -1,6 +1,6 @@
 package com.vutheanh.gameemuandroid.domain.model
 
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 
 internal data class GameCheat(
     val name: String,

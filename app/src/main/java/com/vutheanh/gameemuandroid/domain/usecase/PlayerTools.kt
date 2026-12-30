@@ -3,7 +3,7 @@ package com.vutheanh.gameemuandroid.domain.usecase
 import com.vutheanh.gameemuandroid.domain.model.CheatType
 import com.vutheanh.gameemuandroid.domain.model.GameCheat
 import com.vutheanh.gameemuandroid.domain.repository.PlayerToolsRepository
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 
 internal class PlayerTools(private val repository: PlayerToolsRepository) {
     suspend fun read(id: String, system: Console): List<GameCheat> {

@@ -1,4 +1,4 @@
-package com.vutheanh.gameemuandroid.ui.components
+package com.vutheanh.gameemuandroid.ui.screen.player
 
 import android.view.HapticFeedbackConstants
 import android.view.SurfaceHolder
@@ -18,13 +18,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.viewinterop.AndroidView
 import com.vutheanh.gameemuandroid.domain.model.*
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.emulator.GameSession
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.emulator.PlayerOutput
+import com.vutheanh.gameemuandroid.core.model.Key
+import com.vutheanh.gameemuandroid.ui.components.drawArt
+import com.vutheanh.gameemuandroid.ui.components.rememberSkinArt
 
 @Composable
 internal fun SkinController(
-    skin: ControllerSkin, layout: SkinLayout, session: GameSession, active: Boolean,
+    skin: ControllerSkin, layout: SkinLayout, session: PlayerOutput, active: Boolean,
     prefs: GamePreferences, held: Set<Key>, action: (SkinAction) -> Unit,
     holdSpeed: (Boolean) -> Unit, fallback: @Composable () -> Unit
 ) {
@@ -156,7 +158,7 @@ internal fun SkinController(
 }
 
 @Composable
-private fun ScreenSurface(session: GameSession, system: Console, modifier: Modifier,
+private fun ScreenSurface(session: PlayerOutput, system: Console, modifier: Modifier,
                           active: Boolean, split: Boolean, lower: Boolean) {
     AndroidView(modifier = modifier, factory = { context ->
         val surface = if (lower) SurfaceView(context) else GameSurface(context, session)

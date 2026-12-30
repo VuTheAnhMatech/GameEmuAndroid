@@ -13,6 +13,7 @@ import org.junit.Test
 class GameLibraryTest {
     private val repository = object : CartridgeRepository {
         override suspend fun list() = emptyList<LibraryGame>()
+        override suspend fun game(id: String) = error("unexpected lookup")
         override suspend fun read(id: String): Cartridge = error("unexpected open")
         override fun remember(cart: Cartridge) = error("unexpected launch")
         override suspend fun remove(ids: Set<String>) = error("unexpected removal")
@@ -22,7 +23,7 @@ class GameLibraryTest {
             "denied" -> throw SecurityException()
             "duplicate" -> ImportReport(duplicates = 1)
             "pack.zip" -> ImportReport(added = 2, duplicates = 1, rejected = 1)
-            "skin" -> ImportReport(added = 1, skinsAdded = 1, skinSystem = com.vutheanh.gameemuandroid.emulator.Console.GBA)
+            "skin" -> ImportReport(added = 1, skinsAdded = 1, skinSystem = com.vutheanh.gameemuandroid.core.model.Console.GBA)
             else -> ImportReport(added = 1)
         }
     }
@@ -34,7 +35,7 @@ class GameLibraryTest {
         assertEquals(1, report.skinsAdded)
         assertEquals(1, report.duplicates)
         assertEquals(2, report.rejected)
-        assertEquals(com.vutheanh.gameemuandroid.emulator.Console.GBA, report.skinSystem)
+        assertEquals(com.vutheanh.gameemuandroid.core.model.Console.GBA, report.skinSystem)
     }
 
     @Test fun importContinuesAfterInvalidOrInaccessibleDocuments() = runTest {

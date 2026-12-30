@@ -1,4 +1,4 @@
-package com.vutheanh.gameemuandroid.emulator
+package com.vutheanh.gameemuandroid.core.model
 
 // Explicit IDs match player::System in Player.h.
 enum class Console(val id: Int, val aspect: Float, val maxMiB: Int, vararg val formats: String) {

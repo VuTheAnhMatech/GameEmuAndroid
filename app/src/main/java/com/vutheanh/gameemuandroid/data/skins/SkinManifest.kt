@@ -2,8 +2,8 @@ package com.vutheanh.gameemuandroid.data.skins
 
 import com.squareup.moshi.JsonReader
 import com.vutheanh.gameemuandroid.domain.model.*
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.core.model.Key
 import okio.Buffer
 import java.io.IOException
 

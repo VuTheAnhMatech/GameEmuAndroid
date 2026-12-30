@@ -31,4 +31,4 @@ mtSdks {
 }
 
 rootProject.name = "GameEmuAndroid"
-include(":app", ":emulator")
+include(":app", ":benchmark", ":core:model", ":emulator")

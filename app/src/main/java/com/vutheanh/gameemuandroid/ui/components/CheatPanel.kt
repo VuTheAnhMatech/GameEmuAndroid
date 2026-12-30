@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.CheatType
 import com.vutheanh.gameemuandroid.domain.model.GameCheat
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 
 private fun CheatType.label() = when (this) {
     CheatType.CodeBreaker -> R.string.cheat_breaker

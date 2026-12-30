@@ -28,7 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.SkinAction
 import com.vutheanh.gameemuandroid.domain.model.SkinLibrary
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.ui.components.*
 import com.vutheanh.gameemuandroid.ui.theme.GamePalette
 import com.vutheanh.gameemuandroid.ui.theme.GameShapes
@@ -40,14 +40,13 @@ internal fun PlayerScreen(
     skinPicker: @Composable (Console, () -> Unit) -> Unit, park: () -> Unit, exit: () -> Unit
 ) {
     val state by model.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val session = model.session
+    val session = model.output
     // A restored navigation entry can outlive the process that owned the native session.
     var opened by rememberSaveable(gameId) { mutableStateOf(false) }
     LaunchedEffect(model) { model.start(gameId, slot, opened) }
     LaunchedEffect(state.playing) { if (state.playing) opened = true }
     LaunchedEffect(state.finished) { if (state.finished) exit() }
-    CollectEffects(model.effects) { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+    CollectMessages(model.effects)
     PlayerPlayback(session, state.active, state.preferences.respectSilent)
     if (state.finished) return
     BackHandler(state.playing) {
@@ -154,7 +153,7 @@ private fun PauseMenu(model: PlayerViewModel, state: PlayerUiState,
             } else if (state.panel == PlayerPanel.Cheats) {
                 CheatPanel(state.console, state.codes, model::changeCheats, back)
             } else if (state.panel == PlayerPanel.Hold) {
-                HoldPanel(state, model.session, model::hold, back)
+                HoldPanel(state, model.output, model::hold, back)
             } else if (state.panel == PlayerPanel.History) {
                 SaveHistory(game, model::load, model::editSave, back, model::save)
             } else {

@@ -153,7 +153,7 @@
     <string name="touch_controller">Touch controls</string>
     <string name="physical_controller">Gamepad</string>
     <string name="player_number">Player %1$d</string>
-    <string name="port_hint">Connect one Bluetooth or USB gamepad in Android. Choose different players to play together in supported games. GB, GBC, GBA and DS always use Player 1.</string>
+    <string name="port_hint">Quit and reopen the game to apply player changes. Resuming keeps the current players. Connect a Bluetooth or USB gamepad and choose different players to play together in supported games. GB, GBC, GBA and DS always use Player 1.</string>
     <string name="stick_vibration">Stick vibration</string>
     <string name="support_heading">Help and information</string>
     <string name="contact_support">Contact support</string>

@@ -1,7 +1,7 @@
 package com.vutheanh.gameemuandroid.domain.model
 
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.core.model.Key
 
 internal val skinSystems = listOf(Console.N64, Console.DS, Console.GBA, Console.NES, Console.SNES, Console.GB, Console.GENESIS)
 internal fun Console.skinLabel() = when (this) {

@@ -1,6 +1,8 @@
 package com.vutheanh.gameemuandroid.di
 
-import com.vutheanh.gameemuandroid.ui.components.PlayerSessionFactory
+import com.vutheanh.gameemuandroid.domain.usecase.PreparePlayerUseCase
+import com.vutheanh.gameemuandroid.ui.screen.player.NativePlayerSessionFactory
+import com.vutheanh.gameemuandroid.ui.screen.player.PlayerSessionFactory
 import com.vutheanh.gameemuandroid.ui.screen.browser.BrowserViewModel
 import com.vutheanh.gameemuandroid.ui.screen.intro.IntroViewModel
 import com.vutheanh.gameemuandroid.ui.screen.home.HomeViewModel
@@ -45,7 +47,8 @@ internal val browserModule = module {
 internal val skinsModule = module { viewModelOf(::SkinsViewModel) }
 
 internal val playerModule = module {
-    single { PlayerSessionFactory(androidContext()) }
+    factory { PreparePlayerUseCase(get(), get(), get()) }
+    single<PlayerSessionFactory> { NativePlayerSessionFactory(androidContext()) }
     viewModelOf(::PlayerViewModel)
 }
 

@@ -4,7 +4,7 @@ import com.vutheanh.gameemuandroid.domain.AccessPoint
 import com.vutheanh.gameemuandroid.domain.AccessTier
 import com.vutheanh.gameemuandroid.domain.FeatureAccess
 import com.vutheanh.gameemuandroid.domain.GameLibraryAccess
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.squareup.moshi.JsonClass
 import com.squareup.moshi.Moshi
 import kotlinx.coroutines.flow.Flow

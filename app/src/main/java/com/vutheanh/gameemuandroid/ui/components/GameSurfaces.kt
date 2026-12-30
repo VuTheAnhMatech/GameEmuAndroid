@@ -23,7 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.vutheanh.gameemuandroid.R
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.ui.theme.*
 
 internal fun Modifier.gameBackdrop() = composed {

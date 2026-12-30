@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.get
 import com.vutheanh.gameemuandroid.domain.model.*
-import com.vutheanh.gameemuandroid.emulator.Key
+import com.vutheanh.gameemuandroid.core.model.Key
 import com.vutheanh.gameemuandroid.utils.openArt
 import java.io.IOException
 import kotlin.math.roundToInt

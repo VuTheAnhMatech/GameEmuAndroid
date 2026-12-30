@@ -2,6 +2,10 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
+dependencies {
+    api(project(":core:model"))
+}
+
 android {
     namespace = "com.vutheanh.gameemuandroid.emulator"
     compileSdk { version = release(37) { minorApiLevel = 1 } }

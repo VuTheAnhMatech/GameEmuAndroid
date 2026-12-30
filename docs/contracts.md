@@ -1,6 +1,6 @@
 # GameEmuAndroid contracts
 
-The app uses Clean Architecture + MVVM with the ProjMaker layout. See [the app guide](../README.md) for Koin modules,
+The app uses Clean Architecture + MVVM with the ProjMaker layout. See [the app guide](development.md) for Koin modules,
 screen packages, typed navigation and the SDK setup. [Player](gba.md) covers the native cores.
 
 - Keep ROM access behind the domain cartridge contract. Store ordinary preferences with
@@ -9,7 +9,8 @@ screen packages, typed navigation and the SDK setup. [Player](gba.md) covers the
 - Import an uncompressed cartridge through the system picker. Validate the format and size before opening.
   Update the recent cartridge after the engine accepts it. Preserve `last.gba` for GBA and
   use `last.rom` for other systems. Keep saves under `files/saves` keyed by ROM hash.
-- Pause the active session on foreground or surface loss. Release it when the player is popped.
+- Pause on foreground or surface loss. Keep one paused session per saved player entry;
+  close it once on quit or when the entry's ViewModel is cleared.
 - Keep UI messages in English and Vietnamese resources. Report import, save and audio failures
   with local messages. Never show raw exceptions or include ROM contents in logs.
 - Keep the native smoke test and JVM checks green. Cross-platform save compatibility

@@ -4,7 +4,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.vutheanh.gameemuandroid.domain.model.GamePreferences
 import com.vutheanh.gameemuandroid.domain.model.playerName
 import com.vutheanh.gameemuandroid.domain.usecase.GameSettings
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*

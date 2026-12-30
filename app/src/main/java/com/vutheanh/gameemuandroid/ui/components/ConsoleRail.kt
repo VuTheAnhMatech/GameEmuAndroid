@@ -22,7 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.skinLabel
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.ui.theme.GamePalette
 import com.vutheanh.gameemuandroid.ui.theme.GameShapes
 import com.vutheanh.gameemuandroid.ui.theme.GameType

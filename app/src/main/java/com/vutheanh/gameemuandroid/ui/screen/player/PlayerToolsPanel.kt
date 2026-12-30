@@ -12,11 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.vutheanh.gameemuandroid.R
-import com.vutheanh.gameemuandroid.emulator.GameSession
-import com.vutheanh.gameemuandroid.emulator.Key
-import com.vutheanh.gameemuandroid.ui.components.ActionPad
-import com.vutheanh.gameemuandroid.ui.components.DirectionPad
-import com.vutheanh.gameemuandroid.ui.components.PlayerKeys
+import com.vutheanh.gameemuandroid.emulator.PlayerOutput
+import com.vutheanh.gameemuandroid.core.model.Key
 import com.vutheanh.gameemuandroid.ui.components.ToolsHeading
 
 internal fun toggleButton(selected: Set<Key>, key: Key): Set<Key> {
@@ -32,7 +29,7 @@ internal fun toggleButton(selected: Set<Key>, key: Key): Set<Key> {
 }
 
 @Composable
-internal fun HoldPanel(state: PlayerUiState, session: GameSession, apply: (Set<Key>) -> Unit, back: () -> Unit) {
+internal fun HoldPanel(state: PlayerUiState, session: PlayerOutput, apply: (Set<Key>) -> Unit, back: () -> Unit) {
     var mask by rememberSaveable { mutableIntStateOf(state.held.fold(0) { bits, key -> bits or (1 shl key.id) }) }
     val selected = Key.entries.filter { mask and (1 shl it.id) != 0 }.toSet()
     Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState())

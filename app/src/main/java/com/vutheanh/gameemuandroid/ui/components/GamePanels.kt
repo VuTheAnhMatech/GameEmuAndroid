@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.GameSave
 import com.vutheanh.gameemuandroid.domain.model.LibraryGame
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

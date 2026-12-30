@@ -1,6 +1,5 @@
 package com.vutheanh.gameemuandroid.ui.screen.browser
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.BrowserVisit
@@ -10,18 +9,17 @@ import com.vutheanh.gameemuandroid.domain.usecase.BrowseGames
 import com.vutheanh.gameemuandroid.domain.usecase.ImportReport
 import com.vutheanh.gameemuandroid.domain.usecase.browserDestination
 import com.vutheanh.gameemuandroid.domain.usecase.webHost
+import com.vutheanh.gameemuandroid.ui.common.BaseViewModel
+import com.vutheanh.gameemuandroid.ui.common.UiMessage
 import com.vutheanh.gameemuandroid.utils.downloadRequest
-import kotlinx.coroutines.ensureActive
+import java.io.IOException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import java.io.IOException
 
 internal enum class BrowserPanel { History, Downloads }
 
@@ -47,11 +45,8 @@ internal data class BrowserUiState(
     val downloads: List<Transfer> = emptyList()
 )
 
-internal class BrowserViewModel(private val games: BrowseGames) : ViewModel() {
-    private val state = MutableStateFlow(BrowserUiState())
-    val uiState = state.asStateFlow()
-    private val messages = Channel<Int>(Channel.BUFFERED)
-    val notices = messages.receiveAsFlow()
+internal class BrowserViewModel(private val games: BrowseGames) :
+    BaseViewModel<BrowserUiState, UiMessage>(BrowserUiState()) {
     private val imports = Channel<Unit>(Channel.CONFLATED)
     val libraryChanges = imports.receiveAsFlow()
     private val slots = Semaphore(2)
@@ -59,18 +54,18 @@ internal class BrowserViewModel(private val games: BrowseGames) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            games.history.collect { visits -> state.update { it.copy(history = visits) } }
+            games.history.collect { visits -> setState { copy(history = visits) } }
         }
     }
 
-    fun panel(panel: BrowserPanel?) = state.update { it.copy(panel = panel) }
-    fun edit(text: String) = state.update { it.copy(query = text.take(4096)) }
-    fun start() = state.update { it.copy(page = null, query = "", panel = null) }
+    fun panel(panel: BrowserPanel?) = setState { copy(panel = panel) }
+    fun edit(text: String) = setState { copy(query = text.take(4096)) }
+    fun start() = setState { copy(page = null, query = "", panel = null) }
 
     fun open(text: String) {
         val url = browserDestination(text)
         if (url == null) {
-            messages.trySend(R.string.browser_invalid)
+            sendEffect(UiMessage(R.string.browser_invalid))
             return
         }
         panel(null)
@@ -79,65 +74,65 @@ internal class BrowserViewModel(private val games: BrowseGames) : ViewModel() {
             offer(file)
             return
         }
-        state.update { it.copy(page = url, query = url, navigation = it.navigation + 1) }
+        setState { copy(page = url, query = url, navigation = navigation + 1) }
     }
 
     fun current(url: String) {
         if (webHost(url) == null) return
-        state.update { if (it.page == null) it else it.copy(page = url, query = url) }
+        setState { if (page == null) this else copy(page = url, query = url) }
     }
 
-    fun pauseHistory(paused: Boolean) = state.update { it.copy(historyPaused = paused) }
+    fun pauseHistory(paused: Boolean) = setState { copy(historyPaused = paused) }
 
     fun record(url: String, title: String?) {
-        if (!state.value.historyPaused) historyChange { games.visit(url, title) }
+        if (!currentState.historyPaused) historyChange { games.visit(url, title) }
     }
     fun remove(url: String?) = historyChange { games.remove(url) }
 
     private fun historyChange(change: suspend () -> Unit) {
         viewModelScope.launch {
-            try { change() } catch (_: IOException) { messages.trySend(R.string.browser_storage_error) }
+            try { change() } catch (_: IOException) { sendEffect(UiMessage(R.string.browser_storage_error)) }
         }
     }
 
     fun offer(file: GameDownload?) {
-        if (file == null) messages.trySend(R.string.browser_unsupported)
-        else if (state.value.pending == null && state.value.panel == null) state.update { it.copy(pending = file) }
+        if (file == null) sendEffect(UiMessage(R.string.browser_unsupported))
+        else if (currentState.pending == null && currentState.panel == null) setState { copy(pending = file) }
     }
 
-    fun dismiss() = state.update { it.copy(pending = null, query = it.page ?: it.query) }
+    fun dismiss() = setState { copy(pending = null, query = page ?: query) }
     fun confirm(cookie: String?) {
-        val request = state.value.pending ?: return
-        state.update { it.copy(pending = null, panel = BrowserPanel.Downloads, query = it.page.orEmpty()) }
+        val request = currentState.pending ?: return
+        setState { copy(pending = null, panel = BrowserPanel.Downloads, query = page.orEmpty()) }
         enqueue(request, cookie)
     }
 
     fun cancel(url: String) {
-        if (state.value.downloads.any { it.request.url == url && it.cancellable }) {
+        if (currentState.downloads.any { it.request.url == url && it.cancellable }) {
             jobs[url]?.cancel()
             change(url) { it.copy(phase = DownloadPhase.Cancelled) }
         }
     }
 
-    fun clearFinished() = state.update { it.copy(downloads = it.downloads.filter(Transfer::active)) }
+    fun clearFinished() = setState { copy(downloads = downloads.filter(Transfer::active)) }
 
     private fun change(url: String, transform: (Transfer) -> Transfer) {
-        state.update { s ->
-            s.copy(downloads = s.downloads.map { if (it.request.url == url) transform(it) else it })
+        setState {
+            copy(downloads = downloads.map { if (it.request.url == url) transform(it) else it })
         }
     }
 
     fun retry(request: GameDownload, cookie: String?) {
-        if (state.value.downloads.any { it.request == request && !it.active }) enqueue(request, cookie)
+        if (currentState.downloads.any { it.request == request && !it.active }) enqueue(request, cookie)
     }
 
     private fun enqueue(request: GameDownload, cookie: String?) {
         val url = request.url
         if (jobs[url]?.isCompleted == false) return
         jobs.entries.removeAll { it.value.isCompleted }
-        state.update { s ->
-            val rest = s.downloads.filterNot { it.request.url == url }
-            s.copy(downloads = listOf(Transfer(request)) + rest.filter(Transfer::active) +
+        setState {
+            val rest = downloads.filterNot { it.request.url == url }
+            copy(downloads = listOf(Transfer(request)) + rest.filter(Transfer::active) +
                 rest.filterNot(Transfer::active).take(29))
         }
         jobs[url] = viewModelScope.launch {

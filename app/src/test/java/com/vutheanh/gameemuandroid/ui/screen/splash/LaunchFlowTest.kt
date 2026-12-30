@@ -9,7 +9,7 @@ import com.vutheanh.gameemuandroid.domain.repository.StartupRepository
 import com.vutheanh.gameemuandroid.domain.usecase.GameSettings
 import com.vutheanh.gameemuandroid.domain.usecase.PrepareAppUseCase
 import com.vutheanh.gameemuandroid.ui.screen.intro.IntroViewModel
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

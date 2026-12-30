@@ -152,7 +152,7 @@
     <string name="touch_controller">Nút cảm ứng</string>
     <string name="physical_controller">Tay cầm ngoài</string>
     <string name="player_number">Người chơi %1$d</string>
-    <string name="port_hint">Kết nối một tay cầm Bluetooth hoặc USB với Android. Chọn hai vị trí khác nhau để chơi cùng nhau nếu game hỗ trợ. GB, GBC, GBA và DS luôn dùng vị trí 1.</string>
+    <string name="port_hint">Thoát và mở lại game để đổi vị trí người chơi. Chơi tiếp sẽ giữ vị trí cũ. Kết nối tay cầm Bluetooth hoặc USB và chọn hai vị trí khác nhau để chơi cùng nhau nếu game hỗ trợ. GB, GBC, GBA và DS luôn dùng vị trí 1.</string>
     <string name="stick_vibration">Rung khi di chuyển cần</string>
     <string name="support_heading">Hỗ trợ và thông tin</string>
     <string name="contact_support">Liên hệ hỗ trợ</string>

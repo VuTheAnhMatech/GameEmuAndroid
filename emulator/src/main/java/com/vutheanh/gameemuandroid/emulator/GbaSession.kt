@@ -6,6 +6,8 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.view.SurfaceHolder
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.core.model.Key
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -16,21 +18,14 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
-enum class Key(val id: Int) {
-    B(0), Y(1), SELECT(2), START(3), UP(4), DOWN(5), LEFT(6), RIGHT(7),
-    A(8), X(9), L(10), R(11), C_LEFT(12), C_RIGHT(13)
-}
-
-enum class Result { OPENED, INVALID, SAVED, LOADED, SAVE_ERROR, LOAD_ERROR, AUDIO_ERROR, RESTORE_ERROR, CHEAT_ERROR }
-
-class GameSession(private val directory: File, private val notify: (Result) -> Unit) {
+class GameSession(private val directory: File, private val notify: (Result) -> Unit) : PlayerSession {
     // All native engines own process-wide state, including during activity teardown.
     private companion object {
         val worker = Executors.newSingleThreadScheduledExecutor()
         var owner: GameSession? = null
     }
 
-    @Volatile var console = Console.GBA
+    @Volatile override var console = Console.GBA
         private set
     private var bitmap: Bitmap? = null
     private val video = ByteBuffer.allocateDirect(640 * 576 * 2)
@@ -40,9 +35,9 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
     private val physical = AtomicInteger()
     private var muted = false
 
-    fun setGamepad(mask: Int) = physical.set(mask)
+    override fun setGamepad(mask: Int) = physical.set(mask)
 
-    fun setMuted(value: Boolean) = worker.execute {
+    override fun setMuted(value: Boolean) = worker.execute {
         if (muted != value) {
             muted = value
             if (running) updateAudio()
@@ -66,7 +61,7 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
     private var dirty = false
 
     // 0 runs without the frame limiter. Do not queue stale PCM at high speed.
-    fun setSpeed(multiplier: Int) {
+    override fun setSpeed(multiplier: Int) {
         require(multiplier in 0..4)
         worker.execute {
             speed = multiplier
@@ -74,17 +69,17 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         }
     }
 
-    fun key(key: Key, down: Boolean) {
+    override fun key(key: Key, down: Boolean) {
         val bit = 1 shl key.id
         keys.updateAndGet { if (down) it or bit else it and bit.inv() }
     }
 
     // Keep latched buttons separate so releasing a finger never releases a held key.
-    fun hold(buttons: Set<Key>) {
+    override fun hold(buttons: Set<Key>) {
         held.set(buttons.fold(0) { mask, key -> mask or (1 shl key.id) })
     }
 
-    suspend fun setCodes(lines: List<String>): Boolean = suspendCoroutine { result ->
+    override suspend fun setCodes(lines: List<String>): Boolean = suspendCoroutine { result ->
         val next = lines.toTypedArray()
         worker.execute {
             val ok = owner === this && NativeGba.cheats(next)
@@ -93,7 +88,7 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         }
     }
 
-    suspend fun capture(): ByteArray? = suspendCoroutine { result ->
+    override suspend fun capture(): ByteArray? = suspendCoroutine { result ->
         worker.execute {
             val frame = bitmap
             val data = if (owner !== this || frame == null) null else try {
@@ -104,17 +99,17 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         }
     }
 
-    fun stick(x: Float, y: Float) {
+    override fun stick(x: Float, y: Float) {
         val horizontal = (x.coerceIn(-1f, 1f) * 80).toInt() and 255
         val vertical = (y.coerceIn(-1f, 1f) * 80).toInt() and 255
         keys.updateAndGet { (it and 0xffff) or (horizontal shl 16) or (vertical shl 24) }
     }
 
-    fun touch(x: Int = -1, y: Int = -1) {
+    override fun touch(x: Int, y: Int) {
         stylus.set(if (x in 0..255 && y in 0..191) y * 256 + x else -1)
     }
 
-    fun attach(holder: SurfaceHolder, split: Boolean = false, lower: Boolean = false) = worker.execute {
+    override fun attach(holder: SurfaceHolder, split: Boolean, lower: Boolean) = worker.execute {
         if (lower) lowerSurface = holder else {
             surface = holder
             splitScreens = split
@@ -123,7 +118,7 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         reconcile()
     }
 
-    fun detach(holder: SurfaceHolder) = worker.execute {
+    override fun detach(holder: SurfaceHolder) = worker.execute {
         if (lowerSurface === holder) lowerSurface = null
         if (surface === holder) {
             surface = null
@@ -131,14 +126,14 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         }
     }
 
-    fun setActive(value: Boolean, done: () -> Unit = {}) = worker.execute {
+    override fun setActive(value: Boolean, done: () -> Unit) = worker.execute {
         active = value
         reconcile()
         done()
     }
 
-    fun open(file: File, digest: String, restore: Long? = null, cheats: List<String> = emptyList(),
-             screenPort: Int = 0, padPort: Int = 0, accepted: () -> Unit = {}) = worker.execute {
+    override fun open(file: File, digest: String, restore: Long?, cheats: List<String>,
+             screenPort: Int, padPort: Int, accepted: () -> Unit) = worker.execute {
         owner?.finish()
         val system = Console.forExtension(file.extension)
         val base = File(directory, digest)
@@ -173,13 +168,12 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         reconcile()
     }
 
-    fun save(slot: Long = -1) = worker.execute {
-        if (owner === this) notify(if (checkpoint(slot)) Result.SAVED else Result.SAVE_ERROR)
+    override fun save(slot: Long) = worker.execute {
+        notify(if (owner === this && checkpoint(slot)) Result.SAVED else Result.SAVE_ERROR)
     }
 
-    fun load(slot: Long = -1) = worker.execute {
-        if (owner !== this) return@execute
-        val loaded = NativeGba.state(false, slot)
+    override fun load(slot: Long) = worker.execute {
+        val loaded = owner === this && NativeGba.state(false, slot)
         if (loaded) {
             dirty = false
             if (!NativeGba.cheats(codes)) notify(Result.CHEAT_ERROR)
@@ -204,7 +198,7 @@ class GameSession(private val directory: File, private val notify: (Result) -> U
         return true
     }
 
-    fun close(done: () -> Unit = {}) = worker.execute {
+    override fun close(done: () -> Unit) = worker.execute {
         if (owner === this) finish()
         done()
     }

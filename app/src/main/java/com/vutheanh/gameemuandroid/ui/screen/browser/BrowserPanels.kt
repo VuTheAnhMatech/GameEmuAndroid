@@ -1,6 +1,6 @@
 package com.vutheanh.gameemuandroid.ui.screen.browser
 
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import android.text.format.Formatter
 import android.webkit.CookieManager

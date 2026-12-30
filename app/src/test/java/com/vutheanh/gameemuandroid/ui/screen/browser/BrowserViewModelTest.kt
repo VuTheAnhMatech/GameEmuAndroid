@@ -1,5 +1,6 @@
 package com.vutheanh.gameemuandroid.ui.screen.browser
 
+import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.*
 import com.vutheanh.gameemuandroid.domain.repository.BrowserRepository
 import com.vutheanh.gameemuandroid.domain.usecase.*
@@ -26,6 +27,14 @@ class BrowserViewModelTest {
     }
 
     @After fun cleanup() = Dispatchers.resetMain()
+
+    @Test fun invalidAddressEmitsAMessageWithoutChangingThePage() = runTest(dispatcher) {
+        model.open("games.test")
+        val before = model.uiState.value
+        model.open("javascript:alert(1)")
+        assertEquals(R.string.browser_invalid, model.effects.first().messageRes)
+        assertEquals(before, model.uiState.value)
+    }
 
     @Test fun addressesAndSearchAreHttpsOnly() {
         assertEquals("https://games.test:443/a%20b", browserDestination("http://games.test:443/a b"))

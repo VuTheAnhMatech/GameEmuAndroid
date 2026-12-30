@@ -2,7 +2,6 @@ package com.vutheanh.gameemuandroid.ui.screen.browser
 
 import android.text.format.Formatter
 import android.webkit.CookieManager
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -32,8 +31,8 @@ import com.vutheanh.gameemuandroid.R
 import com.vutheanh.gameemuandroid.domain.model.BrowserVisit
 import com.vutheanh.gameemuandroid.domain.model.isSkinFile
 import com.vutheanh.gameemuandroid.domain.usecase.webHost
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.ui.components.CollectEffects
+import com.vutheanh.gameemuandroid.core.model.Console
+import com.vutheanh.gameemuandroid.ui.components.CollectMessages
 import com.vutheanh.gameemuandroid.ui.components.GameHeader
 import com.vutheanh.gameemuandroid.ui.theme.GamePalette
 import com.vutheanh.gameemuandroid.ui.theme.GameShapes
@@ -54,7 +53,7 @@ internal fun BrowserScreen(viewModel: BrowserViewModel, settings: () -> Unit, sk
         focus.clearFocus()
         viewModel.open(text)
     }
-    CollectEffects(viewModel.notices) { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+    CollectMessages(viewModel.effects)
     BackHandler(state.page == null && state.query.isNotEmpty()) { viewModel.start() }
 
     if (state.page == null) {

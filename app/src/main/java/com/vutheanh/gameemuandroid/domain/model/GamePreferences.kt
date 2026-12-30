@@ -1,6 +1,6 @@
 package com.vutheanh.gameemuandroid.domain.model
 
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 
 internal data class GamePreferences(
     val name: String = "NewPlayer",

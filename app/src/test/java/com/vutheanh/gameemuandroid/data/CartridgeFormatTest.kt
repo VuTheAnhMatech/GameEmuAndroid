@@ -1,6 +1,6 @@
 package com.vutheanh.gameemuandroid.data
 
-import com.vutheanh.gameemuandroid.emulator.Console
+import com.vutheanh.gameemuandroid.core.model.Console
 import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

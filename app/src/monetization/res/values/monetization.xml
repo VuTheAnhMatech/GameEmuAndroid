@@ -1,0 +1,8 @@
+<resources>
+    <string name="ads_privacy">Ad privacy options</string>
+    <string name="pay_close">Close</string>
+    <string name="pay_continue">Continue</string>
+    <string name="pay_test">Test mode · No charge</string>
+    <string name="pay_pending">Payment pending approval.</string>
+    <string name="pay_retry">Plans unavailable. Try again</string>
+</resources>

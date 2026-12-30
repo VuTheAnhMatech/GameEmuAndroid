@@ -2,9 +2,11 @@ package com.vutheanh.gameemuandroid.ui.screen.intro
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.ReportDrawn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import com.vutheanh.gameemuandroid.ui.components.GlowAction
+import com.vutheanh.gameemuandroid.ui.components.IntroVideo
 import com.vutheanh.gameemuandroid.ui.components.gameBackdrop
 import com.vutheanh.gameemuandroid.ui.theme.GamePalette
 import androidx.compose.foundation.layout.*
@@ -25,9 +27,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vutheanh.gameemuandroid.R
-import com.vutheanh.gameemuandroid.emulator.Console
-import com.vutheanh.gameemuandroid.ui.components.IntroVideo
+import com.vutheanh.gameemuandroid.core.model.Console
 import com.vutheanh.gameemuandroid.ui.components.consoleArt
+import com.vutheanh.gameemuandroid.ui.components.startupReady
 import kotlinx.coroutines.launch
 
 private data class Page(val title: Int, val body: Int, val movie: Int = 0, val image: Int = 0)
@@ -40,6 +42,7 @@ private val pages = listOf(
 
 @Composable
 internal fun IntroScreen(viewModel: IntroViewModel, onFinished: () -> Unit) {
+    ReportDrawn()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val finish by rememberUpdatedState(onFinished)
     val context = LocalContext.current
@@ -60,7 +63,7 @@ internal fun IntroScreen(viewModel: IntroViewModel, onFinished: () -> Unit) {
 
     Scaffold(Modifier.gameBackdrop(), containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0f),
         contentColor = MaterialTheme.colorScheme.onSurface) { insets ->
-        Column(Modifier.fillMaxSize().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxSize().padding(insets).startupReady("startup_intro"), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 if (index > 0) IconButton({ go(index - 1) }) {

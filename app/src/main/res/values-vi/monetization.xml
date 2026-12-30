@@ -1,16 +1,10 @@
 <resources>
-    <string name="ads_privacy">Quyền riêng tư quảng cáo</string>
-    <string name="pay_close">Đóng</string>
     <string name="pay_upgrade">Nâng cấp Premium</string>
     <string name="pay_active">Premium đang hoạt động</string>
-    <string name="pay_continue">Tiếp tục</string>
-    <string name="pay_test">Chế độ thử nghiệm · Không thu phí</string>
     <string name="pay_restore">Khôi phục giao dịch</string>
     <string name="pay_restored">Đã khôi phục giao dịch.</string>
     <string name="pay_none">Không tìm thấy giao dịch còn hiệu lực.</string>
-    <string name="pay_pending">Giao dịch đang chờ duyệt.</string>
     <string name="pay_error">Chưa thể hoàn tất. Vui lòng thử lại.</string>
-    <string name="pay_retry">Chưa tải được gói. Thử lại</string>
     <string name="pay_watch">Xem quảng cáo để mở khóa</string>
     <string name="pay_required">Chưa mở khóa tính năng này.</string>
 </resources>
